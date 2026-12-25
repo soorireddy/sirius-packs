@@ -1,13 +1,10 @@
 {
   "id": "sirius.starter",
-  "modules": [
-    "builder",
-    "core"
-  ],
-  "name": "Starter",
-  "sirius": {
-    "minimum": "0.0.14"
+  "modules": {
+    "builder": ">=0.0.14",
+    "core": ">=0.0.14"
   },
+  "name": "Starter",
   "summary": "Organisations and their contacts: a first pack to install, read and copy.",
   "version": "1.0.0"
 }

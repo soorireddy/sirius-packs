@@ -34,8 +34,7 @@ Install Starter before CRM or Service desk; Assets installs on its own.
 | `id` | yes | `publisher.name` in lower case, the same as the folder name |
 | `name`, `summary` | yes | what the catalogue shows |
 | `version` | yes | `major.minor.patch` |
-| `modules` | yes | the Sirius modules its content runs on: `core`, `connectors`, `ai`, `builder`, `intake` |
-| `sirius` | yes | the Sirius versions it works on: `{"minimum": "0.0.14", "below": "1.0.0"}` (`below` optional) |
+| `modules` | yes | each Sirius module its content runs on (`core`, `connectors`, `ai`, `builder`, `intake`) with the versions it works on: `{"core": ">=0.0.14", "ai": ">0.0.10, <0.1.0"}`; clauses `>=`, `>`, `<=`, `<`, `==` joined by commas, `*` for any version |
 | `packs` | no | packs it needs, installed first |
 | `setup` | no | what a tenant fills in after installing: `[{"key", "kind", "label", "hint"}]` |
 | `demo` | no | `true` when the pack brings demo records |
@@ -72,4 +71,4 @@ Do not write the JSON by hand. Build in the product, then export:
   or customisations need attention.
 - An upgrade adds new items, replaces changed ones and removes the ones a version drops.
   It never touches demo records once a tenant has them.
-- Raise `sirius.minimum` when the pack needs a newer Sirius.
+- Raise a module's range (`"core": ">=0.0.15"`) when the pack needs a newer version of it.
