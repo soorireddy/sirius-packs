@@ -1,0 +1,11 @@
+{
+  "refs": {
+    "category": "service_category.hardware",
+    "requester": "contact.desk-sam-okafor"
+  },
+  "values": {
+    "priority": "3",
+    "state": "new",
+    "title": "Second floor printer jams on every job"
+  }
+}

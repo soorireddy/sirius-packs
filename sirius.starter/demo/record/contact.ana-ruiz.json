@@ -1,0 +1,9 @@
+{
+  "refs": {
+    "organisation": "organisation.blue-harbour"
+  },
+  "values": {
+    "email": "ana.ruiz@example.com",
+    "name": "Ana Ruiz"
+  }
+}

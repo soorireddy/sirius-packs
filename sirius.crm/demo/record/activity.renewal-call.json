@@ -1,0 +1,11 @@
+{
+  "refs": {
+    "opportunity": "opportunity.riverstone-renewal"
+  },
+  "values": {
+    "done": true,
+    "kind": "call",
+    "notes": "Agreed to a two-year term.",
+    "subject": "Renewal pricing call"
+  }
+}

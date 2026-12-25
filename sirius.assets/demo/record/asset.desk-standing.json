@@ -1,0 +1,11 @@
+{
+  "refs": {
+    "location": "location.warehouse"
+  },
+  "values": {
+    "kind": "furniture",
+    "name": "Standing desk",
+    "serial": "DK-0001",
+    "state": "in_stock"
+  }
+}

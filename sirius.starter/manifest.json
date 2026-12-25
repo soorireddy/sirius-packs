@@ -1,4 +1,5 @@
 {
+  "demo": true,
   "id": "sirius.starter",
   "modules": {
     "builder": ">=0.0.14",

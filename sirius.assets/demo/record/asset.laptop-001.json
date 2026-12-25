@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "location": "location.head-office"
+  },
+  "values": {
+    "cost": 1450,
+    "kind": "hardware",
+    "name": "Laptop 14-inch",
+    "purchased": "2026-02-10",
+    "serial": "LT-0001",
+    "state": "in_use"
+  }
+}

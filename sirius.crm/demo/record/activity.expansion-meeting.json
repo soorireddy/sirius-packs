@@ -1,0 +1,10 @@
+{
+  "refs": {
+    "opportunity": "opportunity.riverstone-expansion"
+  },
+  "values": {
+    "done": false,
+    "kind": "meeting",
+    "subject": "Second region discovery"
+  }
+}

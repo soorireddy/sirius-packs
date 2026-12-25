@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "contact": "contact.crm-lena-park",
+    "organisation": "organisation.crm-riverstone"
+  },
+  "values": {
+    "amount": 48000,
+    "close_date": "2027-03-31",
+    "name": "Riverstone annual renewal",
+    "probability": 70,
+    "stage": "negotiate"
+  }
+}

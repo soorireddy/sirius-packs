@@ -1,0 +1,9 @@
+{
+  "refs": {
+    "organisation": "organisation.crm-riverstone"
+  },
+  "values": {
+    "email": "lena.park@example.com",
+    "name": "Lena Park"
+  }
+}

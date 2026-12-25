@@ -1,0 +1,12 @@
+{
+  "refs": {
+    "organisation": "organisation.crm-riverstone"
+  },
+  "values": {
+    "amount": 22000,
+    "close_date": "2027-06-30",
+    "name": "Riverstone second region",
+    "probability": 20,
+    "stage": "qualify"
+  }
+}

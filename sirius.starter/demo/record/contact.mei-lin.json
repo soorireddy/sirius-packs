@@ -1,0 +1,9 @@
+{
+  "refs": {
+    "organisation": "organisation.cedar-point"
+  },
+  "values": {
+    "email": "mei.lin@example.com",
+    "name": "Mei Lin"
+  }
+}

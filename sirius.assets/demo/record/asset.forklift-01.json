@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "location": "location.warehouse"
+  },
+  "values": {
+    "cost": 23500,
+    "kind": "vehicle",
+    "name": "Electric forklift",
+    "purchased": "2025-09-01",
+    "serial": "FL-0001",
+    "state": "in_use"
+  }
+}

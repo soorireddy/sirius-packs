@@ -16,7 +16,9 @@ This repository is private: packs are the product's domain content.
 | `sirius.service-desk` Service desk | Starter | service_category, ticket |
 | `sirius.assets` Assets | none | location, asset |
 
-Install Starter before CRM or Service desk; Assets installs on its own.
+Install Starter before CRM or Service desk; Assets installs on its own. Every pack offers
+demo data: each pack's demo records stand on their own, so they install whether or not
+the packs before it brought theirs.
 
 ## Layout
 
@@ -36,6 +38,7 @@ Install Starter before CRM or Service desk; Assets installs on its own.
 | `version` | yes | `major.minor.patch` |
 | `modules` | yes | each Sirius module its content runs on (`core`, `connectors`, `ai`, `builder`, `intake`) with the versions it works on: `{"core": ">=0.0.14", "ai": ">0.0.10, <0.1.0"}`; clauses `>=`, `>`, `<=`, `<`, `==` joined by commas, `*` for any version |
 | `packs` | no | packs it needs, installed first |
+| `demo` | no | `true` when the pack carries demo records under `demo/` |
 | `setup` | no | what a tenant fills in after installing: `[{"key", "kind", "label", "hint"}]` |
 | `demo` | no | `true` when the pack brings demo records |
 
@@ -47,6 +50,7 @@ deployment installs.
 | Kind | Module | File content |
 |---|---|---|
 | `table` | builder | `{"label", "description", "spec"}`: the spec as the table builder publishes it |
+| `record` | builder | demo only, `demo/record/<table>.<name>.json`: `{"values": {...}, "refs": {"<column>": "<table>.<name>"}}`, a reference naming another demo record |
 
 An item may need others of its kind (a table extends or references another); the install
 puts them first.

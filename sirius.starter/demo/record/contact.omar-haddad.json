@@ -1,0 +1,9 @@
+{
+  "refs": {
+    "organisation": "organisation.granite-peak"
+  },
+  "values": {
+    "email": "omar.haddad@example.com",
+    "name": "Omar Haddad"
+  }
+}
