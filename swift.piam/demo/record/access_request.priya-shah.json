@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "zone": "access_zone.data-hall-a"
+  },
+  "values": {
+    "reason": "Rack installation for the storage refresh",
+    "requester": "Priya Shah",
+    "requester_email": "priya.shah@swift.example",
+    "status": "pending",
+    "valid_from": "2026-12-08",
+    "valid_to": "2026-12-12"
+  }
+}

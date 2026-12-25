@@ -1,0 +1,14 @@
+{
+  "refs": {
+    "fleet": "fleet.northwind-logistics-uk"
+  },
+  "values": {
+    "make": "Volkswagen",
+    "model": "Transporter",
+    "registered_on": "2021-03-15",
+    "usage": "business",
+    "value": 32500.0,
+    "vin": "WVWZZZ1KZAW000001",
+    "year": 2021
+  }
+}

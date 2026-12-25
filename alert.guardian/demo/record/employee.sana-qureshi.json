@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "department": "department.finance"
+  },
+  "values": {
+    "email": "sana.qureshi@alert.example",
+    "employment_type": "contract",
+    "full_name": "Sana Qureshi",
+    "job_title": "Analyst",
+    "start_date": "2026-12-01",
+    "status": "active"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "employee": "employee.arjun-mehta"
+  },
+  "values": {
+    "days": 2.0,
+    "from_date": "2026-12-15",
+    "leave_type": "annual",
+    "reason": "Family event",
+    "status": "pending",
+    "to_date": "2026-12-16"
+  }
+}

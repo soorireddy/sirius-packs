@@ -1,0 +1,10 @@
+{
+  "refs": {
+    "site": "site.swift-data-centre-slough"
+  },
+  "values": {
+    "escort_required": true,
+    "name": "Data hall A",
+    "security_level": "secure"
+  }
+}

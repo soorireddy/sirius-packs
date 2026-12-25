@@ -1,0 +1,10 @@
+{
+  "refs": {
+    "site": "site.swift-manchester-office"
+  },
+  "values": {
+    "escort_required": false,
+    "name": "Manchester office floor",
+    "security_level": "public"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "description": "Groups of vehicles a customer insures together",
+  "label": "Fleets",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "label": "Fleet name",
+        "max_length": 80,
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "unique": true
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "United Kingdom",
+            "order": 1,
+            "value": "uk"
+          },
+          {
+            "active": true,
+            "label": "Europe",
+            "order": 2,
+            "value": "eu"
+          },
+          {
+            "active": true,
+            "label": "United States",
+            "order": 3,
+            "value": "us"
+          }
+        ],
+        "default": "uk",
+        "label": "Region",
+        "name": "region",
+        "type": "choice"
+      },
+      {
+        "hint": "Who manages the fleet",
+        "label": "Contact email",
+        "name": "contact_email",
+        "type": "email"
+      },
+      {
+        "default": true,
+        "label": "Active",
+        "name": "active",
+        "type": "boolean"
+      }
+    ],
+    "display_column": "name"
+  }
+}

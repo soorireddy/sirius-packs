@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "site": "site.swift-hq-london"
+  },
+  "values": {
+    "badge_number": "V-1042",
+    "company": "Contoso Audit",
+    "full_name": "Sofia Martins",
+    "host": "Tom Ellis",
+    "status": "on_site",
+    "visit_date": "2026-12-04"
+  }
+}

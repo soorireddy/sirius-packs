@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "zone": "access_zone.hq-executive-floor"
+  },
+  "values": {
+    "reason": "New executive assistant",
+    "requester": "Tom Ellis",
+    "requester_email": "tom.ellis@swift.example",
+    "status": "pending",
+    "valid_from": "2026-12-05",
+    "valid_to": "2027-06-30"
+  }
+}

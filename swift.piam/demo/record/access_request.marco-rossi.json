@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "zone": "access_zone.data-hall-a"
+  },
+  "values": {
+    "reason": "Vendor maintenance without escort",
+    "requester": "Marco Rossi",
+    "requester_email": "marco.rossi@vendor.example",
+    "status": "rejected",
+    "valid_from": "2026-11-28",
+    "valid_to": "2026-11-29"
+  }
+}

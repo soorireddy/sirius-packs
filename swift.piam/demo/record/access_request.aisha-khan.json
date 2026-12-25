@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "zone": "access_zone.network-operations-centre"
+  },
+  "values": {
+    "reason": "On-call network engineer",
+    "requester": "Aisha Khan",
+    "requester_email": "aisha.khan@swift.example",
+    "status": "approved",
+    "valid_from": "2026-11-20",
+    "valid_to": "2027-11-20"
+  }
+}

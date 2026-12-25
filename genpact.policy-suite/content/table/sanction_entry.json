@@ -1,0 +1,137 @@
+{
+  "description": "OFAC SDN and Consolidated list entries, loaded daily by the Sanctions list daily sync flow",
+  "label": "Sanctions list entries",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {}
+    },
+    "columns": [
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "OFAC SDN",
+            "order": 1,
+            "value": "sdn"
+          },
+          {
+            "active": true,
+            "label": "OFAC Consolidated (non-SDN)",
+            "order": 2,
+            "value": "consolidated"
+          }
+        ],
+        "hint": "Which published list the entry comes from",
+        "label": "Source list",
+        "name": "source_list",
+        "required": true,
+        "type": "choice"
+      },
+      {
+        "hint": "The entry's identifier on its list",
+        "label": "OFAC UID",
+        "max_length": 20,
+        "name": "uid",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "hint": "Last name of a person, or the full name of an entity, vessel or aircraft",
+        "label": "Name",
+        "max_length": 500,
+        "name": "last_name",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "First name",
+        "max_length": 500,
+        "name": "first_name",
+        "type": "string"
+      },
+      {
+        "hint": "Individual, Entity, Vessel or Aircraft",
+        "label": "Type",
+        "max_length": 40,
+        "name": "sdn_type",
+        "type": "string"
+      },
+      {
+        "label": "Title",
+        "max_length": 500,
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "hint": "Sanctions programmes, e.g. CUBA, SDGT",
+        "label": "Programs",
+        "max_length": 100000,
+        "name": "program_list",
+        "type": "json"
+      },
+      {
+        "label": "Also known as",
+        "max_length": 100000,
+        "name": "aka_list",
+        "type": "json"
+      },
+      {
+        "label": "Addresses",
+        "max_length": 100000,
+        "name": "address_list",
+        "type": "json"
+      },
+      {
+        "label": "Identity documents",
+        "max_length": 100000,
+        "name": "id_list",
+        "type": "json"
+      },
+      {
+        "label": "Nationalities",
+        "max_length": 100000,
+        "name": "nationality_list",
+        "type": "json"
+      },
+      {
+        "label": "Citizenships",
+        "max_length": 100000,
+        "name": "citizenship_list",
+        "type": "json"
+      },
+      {
+        "label": "Dates of birth",
+        "max_length": 100000,
+        "name": "date_of_birth_list",
+        "type": "json"
+      },
+      {
+        "label": "Places of birth",
+        "max_length": 100000,
+        "name": "place_of_birth_list",
+        "type": "json"
+      },
+      {
+        "label": "Vessel",
+        "max_length": 100000,
+        "name": "vessel_info",
+        "type": "json"
+      },
+      {
+        "label": "Remarks",
+        "max_length": 2000,
+        "name": "remarks",
+        "type": "text"
+      }
+    ],
+    "display_column": "last_name"
+  }
+}

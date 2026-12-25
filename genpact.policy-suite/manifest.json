@@ -1,0 +1,11 @@
+{
+  "demo": true,
+  "id": "genpact.policy-suite",
+  "modules": {
+    "builder": ">=0.0.14",
+    "core": ">=0.0.14"
+  },
+  "name": "Policy Suite",
+  "summary": "Insured fleets, vehicles and trucks, and the sanctions list entries screening reads.",
+  "version": "1.0.0"
+}

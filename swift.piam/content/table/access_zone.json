@@ -1,0 +1,70 @@
+{
+  "description": "Areas of a site with their own access rule",
+  "label": "Access zones",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "label": "Zone",
+        "max_length": 80,
+        "name": "name",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Site",
+        "name": "site",
+        "reference": "site",
+        "required": true,
+        "type": "reference"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Public",
+            "order": 1,
+            "value": "public"
+          },
+          {
+            "active": true,
+            "label": "Restricted",
+            "order": 2,
+            "value": "restricted"
+          },
+          {
+            "active": true,
+            "label": "Secure",
+            "order": 3,
+            "value": "secure"
+          }
+        ],
+        "default": "restricted",
+        "label": "Security level",
+        "name": "security_level",
+        "type": "choice"
+      },
+      {
+        "default": false,
+        "label": "Escort required",
+        "name": "escort_required",
+        "type": "boolean"
+      }
+    ],
+    "display_column": "name"
+  }
+}

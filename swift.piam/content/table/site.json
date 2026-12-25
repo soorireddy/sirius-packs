@@ -1,0 +1,49 @@
+{
+  "description": "Buildings and data centres people get access to",
+  "label": "Sites",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "label": "Site",
+        "max_length": 80,
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "unique": true
+      },
+      {
+        "label": "City",
+        "max_length": 60,
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "label": "Address",
+        "max_length": 400,
+        "name": "address",
+        "type": "text"
+      },
+      {
+        "label": "Reception",
+        "name": "reception_phone",
+        "type": "phone"
+      }
+    ],
+    "display_column": "name"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "site": "site.swift-data-centre-slough"
+  },
+  "values": {
+    "badge_number": "V-1031",
+    "company": "Tailspin Networks",
+    "full_name": "Ravi Menon",
+    "host": "Aisha Khan",
+    "status": "left",
+    "visit_date": "2026-11-30"
+  }
+}

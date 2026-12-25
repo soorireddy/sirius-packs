@@ -1,0 +1,10 @@
+{
+  "refs": {
+    "site": "site.swift-hq-london"
+  },
+  "values": {
+    "escort_required": false,
+    "name": "HQ executive floor",
+    "security_level": "restricted"
+  }
+}

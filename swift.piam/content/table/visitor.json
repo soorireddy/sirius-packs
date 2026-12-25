@@ -1,0 +1,100 @@
+{
+  "description": "People visiting a site, and who hosts them",
+  "label": "Visitors",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "label": "Visitor",
+        "max_length": 80,
+        "name": "full_name",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Company",
+        "max_length": 80,
+        "name": "company",
+        "type": "string"
+      },
+      {
+        "label": "Host",
+        "max_length": 80,
+        "name": "host",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Site",
+        "name": "site",
+        "reference": "site",
+        "required": true,
+        "type": "reference"
+      },
+      {
+        "label": "Visit date",
+        "name": "visit_date",
+        "required": true,
+        "type": "date"
+      },
+      {
+        "label": "Badge",
+        "max_length": 20,
+        "name": "badge_number",
+        "type": "string"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Expected",
+            "order": 1,
+            "value": "expected"
+          },
+          {
+            "active": true,
+            "label": "On site",
+            "order": 2,
+            "value": "on_site"
+          },
+          {
+            "active": true,
+            "label": "Left",
+            "order": 3,
+            "value": "left"
+          },
+          {
+            "active": true,
+            "label": "Cancelled",
+            "order": 4,
+            "value": "cancelled"
+          }
+        ],
+        "default": "expected",
+        "label": "Status",
+        "name": "status",
+        "type": "choice"
+      }
+    ],
+    "display_column": "full_name",
+    "numbering": {
+      "digits": 7,
+      "prefix": "VIS",
+      "start": 1
+    }
+  }
+}

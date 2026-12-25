@@ -1,0 +1,7 @@
+{
+  "values": {
+    "max_days": 365,
+    "requires_end_date": false,
+    "security_level": "public"
+  }
+}

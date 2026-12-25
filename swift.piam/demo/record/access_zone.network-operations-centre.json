@@ -1,0 +1,10 @@
+{
+  "refs": {
+    "site": "site.swift-data-centre-slough"
+  },
+  "values": {
+    "escort_required": false,
+    "name": "Network operations centre",
+    "security_level": "secure"
+  }
+}

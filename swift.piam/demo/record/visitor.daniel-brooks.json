@@ -1,0 +1,12 @@
+{
+  "refs": {
+    "site": "site.swift-data-centre-slough"
+  },
+  "values": {
+    "company": "Northwind Cooling",
+    "full_name": "Daniel Brooks",
+    "host": "Priya Shah",
+    "status": "expected",
+    "visit_date": "2026-12-08"
+  }
+}

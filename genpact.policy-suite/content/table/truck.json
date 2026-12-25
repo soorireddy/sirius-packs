@@ -1,0 +1,38 @@
+{
+  "description": "Heavy goods vehicles: a vehicle with weight and cargo",
+  "label": "Trucks",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "label": "Gross weight (kg)",
+        "min_value": 3500,
+        "name": "gross_weight_kg",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "default": false,
+        "label": "Hazardous goods",
+        "name": "hazardous_goods",
+        "type": "boolean"
+      }
+    ],
+    "display_column": "vin",
+    "extends": "vehicle"
+  }
+}

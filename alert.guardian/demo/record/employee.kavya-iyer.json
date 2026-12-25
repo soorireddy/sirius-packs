@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "department": "department.people"
+  },
+  "values": {
+    "email": "kavya.iyer@alert.example",
+    "employment_type": "permanent",
+    "full_name": "Kavya Iyer",
+    "job_title": "Head of People",
+    "start_date": "2020-02-03",
+    "status": "active"
+  }
+}

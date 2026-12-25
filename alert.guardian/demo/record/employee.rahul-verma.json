@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "department": "department.engineering"
+  },
+  "values": {
+    "email": "rahul.verma@alert.example",
+    "employment_type": "permanent",
+    "full_name": "Rahul Verma",
+    "job_title": "Senior Engineer",
+    "start_date": "2021-07-12",
+    "status": "on_leave"
+  }
+}

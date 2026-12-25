@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "site": "site.swift-data-centre-slough"
+  },
+  "values": {
+    "badge_number": "V-1043",
+    "company": "Fabrikam Security",
+    "full_name": "James Okafor",
+    "host": "Aisha Khan",
+    "status": "on_site",
+    "visit_date": "2026-12-04"
+  }
+}

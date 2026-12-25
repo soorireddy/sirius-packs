@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "department": "department.finance"
+  },
+  "values": {
+    "email": "arjun.mehta@alert.example",
+    "employment_type": "permanent",
+    "full_name": "Arjun Mehta",
+    "job_title": "Finance Director",
+    "start_date": "2018-01-08",
+    "status": "active"
+  }
+}

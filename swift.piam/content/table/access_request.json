@@ -1,0 +1,97 @@
+{
+  "description": "Requests for badge access to a zone",
+  "label": "Access requests",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "label": "Requester",
+        "max_length": 80,
+        "name": "requester",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Email",
+        "name": "requester_email",
+        "type": "email"
+      },
+      {
+        "label": "Zone",
+        "name": "zone",
+        "reference": "access_zone",
+        "required": true,
+        "type": "reference"
+      },
+      {
+        "label": "From",
+        "name": "valid_from",
+        "required": true,
+        "type": "date"
+      },
+      {
+        "label": "To",
+        "name": "valid_to",
+        "type": "date"
+      },
+      {
+        "label": "Reason",
+        "max_length": 1000,
+        "name": "reason",
+        "type": "text"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Pending",
+            "order": 1,
+            "value": "pending"
+          },
+          {
+            "active": true,
+            "label": "Approved",
+            "order": 2,
+            "value": "approved"
+          },
+          {
+            "active": true,
+            "label": "Rejected",
+            "order": 3,
+            "value": "rejected"
+          },
+          {
+            "active": true,
+            "label": "Revoked",
+            "order": 4,
+            "value": "revoked"
+          }
+        ],
+        "default": "pending",
+        "label": "Status",
+        "name": "status",
+        "type": "choice"
+      }
+    ],
+    "display_column": "requester",
+    "numbering": {
+      "digits": 7,
+      "prefix": "ARQ",
+      "start": 1
+    }
+  }
+}

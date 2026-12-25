@@ -1,0 +1,44 @@
+{
+  "description": "Departments with their cost centre and head",
+  "label": "Departments",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "label": "Department",
+        "max_length": 80,
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "unique": true
+      },
+      {
+        "label": "Cost centre",
+        "max_length": 20,
+        "name": "cost_centre",
+        "type": "string"
+      },
+      {
+        "label": "Head",
+        "max_length": 80,
+        "name": "head",
+        "type": "string"
+      }
+    ],
+    "display_column": "name"
+  }
+}

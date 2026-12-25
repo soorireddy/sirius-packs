@@ -1,0 +1,68 @@
+{
+  "description": "How long access to each security level may last, and whether it must end",
+  "label": "Access policies",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "create": [
+          "admin"
+        ],
+        "delete": [
+          "admin"
+        ],
+        "update": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Public",
+            "order": 1,
+            "value": "public"
+          },
+          {
+            "active": true,
+            "label": "Restricted",
+            "order": 2,
+            "value": "restricted"
+          },
+          {
+            "active": true,
+            "label": "Secure",
+            "order": 3,
+            "value": "secure"
+          }
+        ],
+        "label": "Security level",
+        "name": "security_level",
+        "required": true,
+        "type": "choice",
+        "unique": true
+      },
+      {
+        "label": "Longest access (days)",
+        "name": "max_days",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "label": "Must have an end date",
+        "name": "requires_end_date",
+        "type": "boolean"
+      }
+    ],
+    "display_column": "security_level"
+  }
+}

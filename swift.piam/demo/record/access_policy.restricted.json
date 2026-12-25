@@ -1,0 +1,7 @@
+{
+  "values": {
+    "max_days": 90,
+    "requires_end_date": true,
+    "security_level": "restricted"
+  }
+}

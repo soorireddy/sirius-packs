@@ -1,0 +1,12 @@
+{
+  "refs": {
+    "site": "site.swift-manchester-office"
+  },
+  "values": {
+    "company": "Litware Recruiting",
+    "full_name": "Hannah Weber",
+    "host": "Lena Novak",
+    "status": "expected",
+    "visit_date": "2026-12-09"
+  }
+}

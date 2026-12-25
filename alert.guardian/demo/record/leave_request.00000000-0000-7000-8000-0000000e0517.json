@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "employee": "employee.dev-patel"
+  },
+  "values": {
+    "days": 3.0,
+    "from_date": "2026-12-10",
+    "leave_type": "unpaid",
+    "reason": "Personal travel",
+    "status": "rejected",
+    "to_date": "2026-12-12"
+  }
+}

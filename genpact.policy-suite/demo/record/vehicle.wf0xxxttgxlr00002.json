@@ -1,0 +1,14 @@
+{
+  "refs": {
+    "fleet": "fleet.northwind-logistics-uk"
+  },
+  "values": {
+    "make": "Ford",
+    "model": "Transit Custom",
+    "registered_on": "2022-06-01",
+    "usage": "hire",
+    "value": 29800.0,
+    "vin": "WF0XXXTTGXLR00002",
+    "year": 2022
+  }
+}
