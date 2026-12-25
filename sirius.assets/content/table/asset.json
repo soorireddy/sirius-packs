@@ -1,0 +1,91 @@
+{
+  "description": "A piece of equipment, its place and its value.",
+  "label": "Asset",
+  "spec": {
+    "columns": [
+      {
+        "label": "Name",
+        "max_length": 200,
+        "name": "name",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Serial number",
+        "max_length": 100,
+        "name": "serial",
+        "type": "string",
+        "unique": true
+      },
+      {
+        "choices": [
+          {
+            "label": "Hardware",
+            "value": "hardware"
+          },
+          {
+            "label": "Vehicle",
+            "value": "vehicle"
+          },
+          {
+            "label": "Furniture",
+            "value": "furniture"
+          },
+          {
+            "label": "Other",
+            "value": "other"
+          }
+        ],
+        "default": "hardware",
+        "label": "Kind",
+        "name": "kind",
+        "type": "choice"
+      },
+      {
+        "label": "Location",
+        "name": "location",
+        "reference": "location",
+        "type": "reference"
+      },
+      {
+        "label": "Purchased",
+        "name": "purchased",
+        "type": "date"
+      },
+      {
+        "label": "Cost",
+        "name": "cost",
+        "type": "currency"
+      },
+      {
+        "choices": [
+          {
+            "label": "In use",
+            "value": "in_use"
+          },
+          {
+            "label": "In stock",
+            "value": "in_stock"
+          },
+          {
+            "label": "In repair",
+            "value": "repair"
+          },
+          {
+            "label": "Retired",
+            "value": "retired"
+          }
+        ],
+        "default": "in_stock",
+        "label": "State",
+        "name": "state",
+        "type": "choice"
+      }
+    ],
+    "display_column": "name",
+    "numbering": {
+      "digits": 5,
+      "prefix": "AST"
+    }
+  }
+}

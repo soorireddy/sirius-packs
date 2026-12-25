@@ -7,6 +7,17 @@ tenant installs packs from the catalogue.
 
 This repository is private: packs are the product's domain content.
 
+## Packs
+
+| Pack | Needs | Tables |
+|---|---|---|
+| `sirius.starter` Starter | none | organisation, contact |
+| `sirius.crm` CRM | Starter | opportunity, activity |
+| `sirius.service-desk` Service desk | Starter | service_category, ticket |
+| `sirius.assets` Assets | none | location, asset |
+
+Install Starter before CRM or Service desk; Assets installs on its own.
+
 ## Layout
 
 ```text

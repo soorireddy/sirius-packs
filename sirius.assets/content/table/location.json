@@ -1,0 +1,26 @@
+{
+  "description": "A site, building or room where assets are kept.",
+  "label": "Location",
+  "spec": {
+    "columns": [
+      {
+        "label": "Name",
+        "max_length": 120,
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "unique": true
+      },
+      {
+        "label": "Address",
+        "name": "address",
+        "type": "text"
+      }
+    ],
+    "display_column": "name",
+    "numbering": {
+      "digits": 5,
+      "prefix": "LOC"
+    }
+  }
+}

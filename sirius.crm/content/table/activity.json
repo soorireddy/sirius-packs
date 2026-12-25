@@ -1,0 +1,63 @@
+{
+  "description": "Calls, meetings and emails logged against an opportunity.",
+  "label": "Activity",
+  "spec": {
+    "columns": [
+      {
+        "label": "Subject",
+        "max_length": 200,
+        "name": "subject",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "choices": [
+          {
+            "label": "Call",
+            "value": "call"
+          },
+          {
+            "label": "Email",
+            "value": "email"
+          },
+          {
+            "label": "Meeting",
+            "value": "meeting"
+          }
+        ],
+        "default": "call",
+        "label": "Kind",
+        "name": "kind",
+        "type": "choice"
+      },
+      {
+        "label": "Opportunity",
+        "name": "opportunity",
+        "reference": "opportunity",
+        "required": true,
+        "type": "reference"
+      },
+      {
+        "label": "Due",
+        "name": "due",
+        "type": "date_time"
+      },
+      {
+        "default": false,
+        "label": "Done",
+        "name": "done",
+        "type": "boolean"
+      },
+      {
+        "label": "Notes",
+        "name": "notes",
+        "type": "text"
+      }
+    ],
+    "display_column": "subject",
+    "numbering": {
+      "digits": 5,
+      "prefix": "ACT"
+    }
+  }
+}

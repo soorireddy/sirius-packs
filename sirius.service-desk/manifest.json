@@ -1,0 +1,16 @@
+{
+  "id": "sirius.service-desk",
+  "modules": [
+    "builder",
+    "core"
+  ],
+  "name": "Service desk",
+  "packs": [
+    "sirius.starter"
+  ],
+  "sirius": {
+    "minimum": "0.0.14"
+  },
+  "summary": "Tickets raised by contacts, sorted into categories and worked to closure.",
+  "version": "1.0.0"
+}

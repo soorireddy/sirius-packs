@@ -1,0 +1,13 @@
+{
+  "id": "sirius.assets",
+  "modules": [
+    "builder",
+    "core"
+  ],
+  "name": "Assets",
+  "sirius": {
+    "minimum": "0.0.14"
+  },
+  "summary": "Equipment the tenant owns and where it is: a pack that stands alone.",
+  "version": "1.0.0"
+}

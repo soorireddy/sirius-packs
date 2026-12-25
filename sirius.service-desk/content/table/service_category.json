@@ -1,0 +1,26 @@
+{
+  "description": "What a ticket is about; routes it to the right people.",
+  "label": "Service category",
+  "spec": {
+    "columns": [
+      {
+        "label": "Name",
+        "max_length": 120,
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "unique": true
+      },
+      {
+        "label": "Description",
+        "name": "description",
+        "type": "text"
+      }
+    ],
+    "display_column": "name",
+    "numbering": {
+      "digits": 5,
+      "prefix": "CAT"
+    }
+  }
+}

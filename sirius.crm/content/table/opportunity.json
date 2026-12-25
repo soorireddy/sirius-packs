@@ -1,0 +1,77 @@
+{
+  "description": "A deal in progress with an organisation.",
+  "label": "Opportunity",
+  "spec": {
+    "columns": [
+      {
+        "label": "Name",
+        "max_length": 200,
+        "name": "name",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Organisation",
+        "name": "organisation",
+        "reference": "organisation",
+        "required": true,
+        "type": "reference"
+      },
+      {
+        "label": "Main contact",
+        "name": "contact",
+        "reference": "contact",
+        "type": "reference"
+      },
+      {
+        "label": "Amount",
+        "name": "amount",
+        "type": "currency"
+      },
+      {
+        "choices": [
+          {
+            "label": "Qualify",
+            "value": "qualify"
+          },
+          {
+            "label": "Propose",
+            "value": "propose"
+          },
+          {
+            "label": "Negotiate",
+            "value": "negotiate"
+          },
+          {
+            "label": "Won",
+            "value": "won"
+          },
+          {
+            "label": "Lost",
+            "value": "lost"
+          }
+        ],
+        "default": "qualify",
+        "label": "Stage",
+        "name": "stage",
+        "required": true,
+        "type": "choice"
+      },
+      {
+        "label": "Probability",
+        "name": "probability",
+        "type": "percent"
+      },
+      {
+        "label": "Expected close",
+        "name": "close_date",
+        "type": "date"
+      }
+    ],
+    "display_column": "name",
+    "numbering": {
+      "digits": 5,
+      "prefix": "OPP"
+    }
+  }
+}

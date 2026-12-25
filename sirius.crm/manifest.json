@@ -1,0 +1,16 @@
+{
+  "id": "sirius.crm",
+  "modules": [
+    "builder",
+    "core"
+  ],
+  "name": "CRM",
+  "packs": [
+    "sirius.starter"
+  ],
+  "sirius": {
+    "minimum": "0.0.14"
+  },
+  "summary": "Opportunities and the activities that move them, on top of Starter.",
+  "version": "1.0.0"
+}

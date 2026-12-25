@@ -1,0 +1,97 @@
+{
+  "description": "A request or a problem raised by a contact.",
+  "label": "Ticket",
+  "spec": {
+    "columns": [
+      {
+        "label": "Title",
+        "max_length": 200,
+        "name": "title",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Description",
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "label": "Requester",
+        "name": "requester",
+        "reference": "contact",
+        "required": true,
+        "type": "reference"
+      },
+      {
+        "label": "Category",
+        "name": "category",
+        "reference": "service_category",
+        "type": "reference"
+      },
+      {
+        "choices": [
+          {
+            "label": "Critical",
+            "value": "1"
+          },
+          {
+            "label": "High",
+            "value": "2"
+          },
+          {
+            "label": "Moderate",
+            "value": "3"
+          },
+          {
+            "label": "Low",
+            "value": "4"
+          }
+        ],
+        "default": "3",
+        "label": "Priority",
+        "name": "priority",
+        "required": true,
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "label": "New",
+            "value": "new"
+          },
+          {
+            "label": "In progress",
+            "value": "in_progress"
+          },
+          {
+            "label": "On hold",
+            "value": "on_hold"
+          },
+          {
+            "label": "Resolved",
+            "value": "resolved"
+          },
+          {
+            "label": "Closed",
+            "value": "closed"
+          }
+        ],
+        "default": "new",
+        "label": "State",
+        "name": "state",
+        "required": true,
+        "type": "choice"
+      },
+      {
+        "label": "Due",
+        "name": "due",
+        "type": "date_time"
+      }
+    ],
+    "display_column": "title",
+    "numbering": {
+      "digits": 5,
+      "prefix": "TKT"
+    }
+  }
+}
