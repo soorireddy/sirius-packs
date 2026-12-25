@@ -1,0 +1,64 @@
+# Sirius content packs
+
+The one place Sirius content packs are kept. A pack is data only: tables, menus, roles,
+pages, flows, task types, agents, systems and demo records. It never holds code. A
+deployment reads this repository through one setting, `SIRIUS_CONTENT_PACKS_PATH`, and a
+tenant installs packs from the catalogue.
+
+This repository is private: packs are the product's domain content.
+
+## Layout
+
+```text
+<publisher>.<name>/              one folder per pack, named by its id
+  manifest.json                  what the pack is and what it needs
+  content/<kind>/<key>.json      what the pack owns, one file per item
+  demo/<kind>/<key>.json         demo records (only when the manifest says "demo": true)
+```
+
+`manifest.json`:
+
+| Field | Required | Meaning |
+|---|---|---|
+| `id` | yes | `publisher.name` in lower case, the same as the folder name |
+| `name`, `summary` | yes | what the catalogue shows |
+| `version` | yes | `major.minor.patch` |
+| `modules` | yes | the Sirius modules its content runs on: `core`, `connectors`, `ai`, `builder`, `intake` |
+| `sirius` | yes | the Sirius versions it works on: `{"minimum": "0.0.14", "below": "1.0.0"}` (`below` optional) |
+| `packs` | no | packs it needs, installed first |
+| `setup` | no | what a tenant fills in after installing: `[{"key", "kind", "label", "hint"}]` |
+| `demo` | no | `true` when the pack brings demo records |
+
+## Item kinds
+
+Each Sirius module installs its own kinds. `GET /api/v1/content-packs` lists the kinds a
+deployment installs.
+
+| Kind | Module | File content |
+|---|---|---|
+| `table` | builder | `{"label", "description", "spec"}`: the spec as the table builder publishes it |
+
+An item may need others of its kind (a table extends or references another); the install
+puts them first.
+
+## Building a pack
+
+Do not write the JSON by hand. Build in the product, then export:
+
+1. Run Sirius locally with `SIRIUS_CONTENT_PACKS_PATH` pointing at this folder.
+2. Build the tables and other content in a development tenant.
+3. Export: `GET /api/v1/content-packs/exportable` lists what can go in a pack, and
+   `POST /api/v1/content-packs/export` with the manifest, the items and `"save": true`
+   writes the pack folder here. Files are sorted, stable JSON, so Git shows only real
+   changes.
+4. Check: `sirius-admin pack-check <folder>` lists every problem.
+5. Install it into a fresh tenant from the catalogue, then commit.
+
+## Versions
+
+- A released version is never edited: every change gets a new version.
+- Patch for fixes, minor for new items or new optional fields, major when a tenant's data
+  or customisations need attention.
+- An upgrade adds new items, replaces changed ones and removes the ones a version drops.
+  It never touches demo records once a tenant has them.
+- Raise `sirius.minimum` when the pack needs a newer Sirius.

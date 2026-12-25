@@ -1,0 +1,47 @@
+{
+  "description": "Companies and other organisations the tenant works with.",
+  "label": "Organisation",
+  "spec": {
+    "columns": [
+      {
+        "label": "Name",
+        "max_length": 200,
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "unique": true
+      },
+      {
+        "label": "Website",
+        "max_length": 300,
+        "name": "website",
+        "type": "string"
+      },
+      {
+        "choices": [
+          {
+            "label": "Customer",
+            "value": "customer"
+          },
+          {
+            "label": "Partner",
+            "value": "partner"
+          },
+          {
+            "label": "Supplier",
+            "value": "supplier"
+          }
+        ],
+        "default": "customer",
+        "label": "Relationship",
+        "name": "relationship",
+        "type": "choice"
+      }
+    ],
+    "display_column": "name",
+    "numbering": {
+      "digits": 5,
+      "prefix": "ORG"
+    }
+  }
+}
