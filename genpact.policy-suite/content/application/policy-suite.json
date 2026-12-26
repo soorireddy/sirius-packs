@@ -1,0 +1,39 @@
+{
+  "description": "Insured fleets, vehicles, trucks and the sanctions list.",
+  "icon": "shield-check",
+  "menu": [
+    {
+      "icon": "briefcase-business",
+      "label": "Fleets",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "target": "/builder/tables/fleet/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "package",
+      "label": "Vehicles",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "target": "/builder/tables/vehicle/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "package",
+      "label": "Trucks",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "target": "/builder/tables/truck/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "shield-alert",
+      "label": "Sanctions list",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "target": "/builder/tables/sanction_entry/records",
+      "target_kind": "route"
+    }
+  ],
+  "name": "Policy Suite"
+}

@@ -1,0 +1,23 @@
+{
+  "description": "Equipment the tenant owns and where it is.",
+  "icon": "package",
+  "menu": [
+    {
+      "icon": "package",
+      "label": "Assets",
+      "module": "Assets",
+      "permission": "record.read",
+      "target": "/builder/tables/asset/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "building-2",
+      "label": "Locations",
+      "module": "Assets",
+      "permission": "record.read",
+      "target": "/builder/tables/location/records",
+      "target_kind": "route"
+    }
+  ],
+  "name": "Assets"
+}

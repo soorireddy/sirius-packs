@@ -1,0 +1,31 @@
+{
+  "description": "Visitors, their hosts and sites.",
+  "icon": "badge-check",
+  "menu": [
+    {
+      "icon": "users-round",
+      "label": "Visitors",
+      "module": "Visitor Management",
+      "permission": "record.read",
+      "target": "/builder/tables/visitor/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "users",
+      "label": "Hosts",
+      "module": "Visitor Management",
+      "permission": "record.read",
+      "target": "/builder/tables/host/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "building-2",
+      "label": "Sites",
+      "module": "Visitor Management",
+      "permission": "record.read",
+      "target": "/builder/tables/site/records",
+      "target_kind": "route"
+    }
+  ],
+  "name": "Visitor Management"
+}

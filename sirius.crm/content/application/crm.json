@@ -1,0 +1,23 @@
+{
+  "description": "Deals in progress and the activities that move them.",
+  "icon": "briefcase-business",
+  "menu": [
+    {
+      "icon": "briefcase-business",
+      "label": "Opportunities",
+      "module": "CRM",
+      "permission": "record.read",
+      "target": "/builder/tables/opportunity/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "calendar-clock",
+      "label": "Activities",
+      "module": "CRM",
+      "permission": "record.read",
+      "target": "/builder/tables/activity/records",
+      "target_kind": "route"
+    }
+  ],
+  "name": "CRM"
+}

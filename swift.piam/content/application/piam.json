@@ -1,0 +1,47 @@
+{
+  "description": "Sites, access zones, policies, visitors and their access requests.",
+  "icon": "key-round",
+  "menu": [
+    {
+      "icon": "list-checks",
+      "label": "Access requests",
+      "module": "PIAM",
+      "permission": "record.read",
+      "target": "/builder/tables/access_request/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "users-round",
+      "label": "Visitors",
+      "module": "PIAM",
+      "permission": "record.read",
+      "target": "/builder/tables/visitor/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "building-2",
+      "label": "Sites",
+      "module": "PIAM",
+      "permission": "record.read",
+      "target": "/builder/tables/site/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "key-round",
+      "label": "Access zones",
+      "module": "PIAM",
+      "permission": "record.read",
+      "target": "/builder/tables/access_zone/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "shield-check",
+      "label": "Access policies",
+      "module": "PIAM",
+      "permission": "record.read",
+      "target": "/builder/tables/access_policy/records",
+      "target_kind": "route"
+    }
+  ],
+  "name": "PIAM"
+}

@@ -1,0 +1,23 @@
+{
+  "description": "Tickets raised by contacts, worked to closure.",
+  "icon": "list-checks",
+  "menu": [
+    {
+      "icon": "list-checks",
+      "label": "Tickets",
+      "module": "Service desk",
+      "permission": "record.read",
+      "target": "/builder/tables/ticket/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "package",
+      "label": "Categories",
+      "module": "Service desk",
+      "permission": "record.read",
+      "target": "/builder/tables/service_category/records",
+      "target_kind": "route"
+    }
+  ],
+  "name": "Service desk"
+}

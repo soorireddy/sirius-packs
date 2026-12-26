@@ -3,9 +3,9 @@
   "id": "sirius.starter",
   "modules": {
     "builder": ">=0.0.14",
-    "core": ">=0.0.14"
+    "core": ">=0.0.18"
   },
   "name": "Starter",
   "summary": "Organisations and their contacts: a first pack to install, read and copy.",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

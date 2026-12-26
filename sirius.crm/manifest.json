@@ -3,12 +3,12 @@
   "id": "sirius.crm",
   "modules": {
     "builder": ">=0.0.14",
-    "core": ">=0.0.14"
+    "core": ">=0.0.18"
   },
   "name": "CRM",
   "packs": [
     "sirius.starter"
   ],
   "summary": "Opportunities and the activities that move them, on top of Starter.",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

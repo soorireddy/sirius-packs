@@ -1,0 +1,23 @@
+{
+  "description": "Organisations and the people you work with.",
+  "icon": "users",
+  "menu": [
+    {
+      "icon": "building-2",
+      "label": "Organisations",
+      "module": "Customers",
+      "permission": "record.read",
+      "target": "/builder/tables/organisation/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "users-round",
+      "label": "Contacts",
+      "module": "Customers",
+      "permission": "record.read",
+      "target": "/builder/tables/contact/records",
+      "target_kind": "route"
+    }
+  ],
+  "name": "Customers"
+}
