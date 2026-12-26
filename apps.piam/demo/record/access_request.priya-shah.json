@@ -5,7 +5,7 @@
   "values": {
     "reason": "Rack installation for the storage refresh",
     "requester": "Priya Shah",
-    "requester_email": "priya.shah@swift.example",
+    "requester_email": "priya.shah@example.com",
     "status": "pending",
     "valid_from": "2026-12-08",
     "valid_to": "2026-12-12"

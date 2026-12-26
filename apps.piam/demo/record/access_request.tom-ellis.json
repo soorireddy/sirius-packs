@@ -5,7 +5,7 @@
   "values": {
     "reason": "New executive assistant",
     "requester": "Tom Ellis",
-    "requester_email": "tom.ellis@swift.example",
+    "requester_email": "tom.ellis@example.com",
     "status": "pending",
     "valid_from": "2026-12-05",
     "valid_to": "2027-06-30"

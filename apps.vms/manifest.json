@@ -1,14 +1,15 @@
 {
   "demo": true,
-  "id": "alert.visitor-management",
+  "id": "apps.vms",
+  "layer": "application",
   "modules": {
     "builder": ">=0.0.14",
-    "core": ">=0.0.19"
+    "core": ">=0.0.20"
   },
   "name": "Visitor Management",
   "packs": [
     "sirius.builder-starter"
   ],
   "summary": "Visitors, their hosts and sites, from invitation to check-out.",
-  "version": "1.2.0"
+  "version": "1.3.0"
 }

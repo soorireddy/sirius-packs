@@ -5,7 +5,7 @@
   "values": {
     "reason": "On-call network engineer",
     "requester": "Aisha Khan",
-    "requester_email": "aisha.khan@swift.example",
+    "requester_email": "aisha.khan@example.com",
     "status": "approved",
     "valid_from": "2026-11-20",
     "valid_to": "2027-11-20"

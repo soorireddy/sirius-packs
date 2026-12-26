@@ -5,7 +5,7 @@
   "values": {
     "reason": "Joined the Manchester team",
     "requester": "Lena Novak",
-    "requester_email": "lena.novak@swift.example",
+    "requester_email": "lena.novak@example.com",
     "status": "approved",
     "valid_from": "2026-12-01"
   }

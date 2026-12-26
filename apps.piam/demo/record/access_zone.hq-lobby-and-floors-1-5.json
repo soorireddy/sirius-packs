@@ -1,6 +1,6 @@
 {
   "refs": {
-    "site": "site.swift-hq-london"
+    "site": "site.hq-london"
   },
   "values": {
     "escort_required": false,
