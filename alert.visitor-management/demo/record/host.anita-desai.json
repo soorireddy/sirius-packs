@@ -1,0 +1,10 @@
+{
+  "refs": {
+    "site": "site.head-office"
+  },
+  "values": {
+    "department": "Facilities",
+    "email": "anita.desai@example.com",
+    "full_name": "Anita Desai"
+  }
+}

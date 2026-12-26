@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "host": "host.leela-menon",
+    "site": "site.operations-centre"
+  },
+  "values": {
+    "company": "Litware Recruiting",
+    "full_name": "Samir Khan",
+    "purpose": "meeting",
+    "status": "cancelled",
+    "visit_date": "2026-12-05"
+  }
+}

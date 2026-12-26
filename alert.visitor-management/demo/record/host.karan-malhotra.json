@@ -1,0 +1,10 @@
+{
+  "refs": {
+    "site": "site.head-office"
+  },
+  "values": {
+    "department": "Finance",
+    "email": "karan.malhotra@example.com",
+    "full_name": "Karan Malhotra"
+  }
+}

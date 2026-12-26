@@ -1,0 +1,16 @@
+{
+  "refs": {
+    "host": "host.vikram-sethi",
+    "site": "site.operations-centre"
+  },
+  "values": {
+    "badge_number": "V-2035",
+    "checked_in": 1796209500000,
+    "checked_out": 1796211000000,
+    "company": "Northwind Logistics",
+    "full_name": "Peter Lang",
+    "purpose": "delivery",
+    "status": "left",
+    "visit_date": "2026-12-02"
+  }
+}

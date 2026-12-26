@@ -1,0 +1,12 @@
+{
+  "refs": {
+    "host": "host.leela-menon",
+    "site": "site.operations-centre"
+  },
+  "values": {
+    "full_name": "Nina Rossi",
+    "purpose": "interview",
+    "status": "expected",
+    "visit_date": "2026-12-09"
+  }
+}

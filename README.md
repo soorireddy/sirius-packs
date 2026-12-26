@@ -17,10 +17,10 @@ This repository is private: packs are the product's domain content.
 | `sirius.assets` Assets | none | location, asset |
 | `genpact.policy-suite` Policy Suite (IPS) | none | fleet, vehicle, truck, sanction_entry |
 | `swift.piam` PIAM (Swift) | none | site, access_zone, access_request, visitor, access_policy |
-| `alert.guardian` Guardian (Alert) | none | department, employee, leave_request, leave_policy |
+| `alert.visitor-management` Visitor Management (Alert) | none | site, host, visitor |
 
 Install Starter before CRM or Service desk; the others install on their own. The
-application packs (Policy Suite, PIAM, Guardian) carry the applications' tables and demo
+application packs (Policy Suite, PIAM, Visitor Management) carry the applications' tables and demo
 records today; their menus, roles, pages and flows follow as Sirius adds those kinds. Every pack offers
 demo data: each pack's demo records stand on their own, so they install whether or not
 the packs before it brought theirs.

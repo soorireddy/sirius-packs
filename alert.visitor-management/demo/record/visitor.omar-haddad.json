@@ -1,0 +1,16 @@
+{
+  "refs": {
+    "host": "host.anita-desai",
+    "site": "site.head-office"
+  },
+  "values": {
+    "badge_number": "V-2038",
+    "checked_in": 1796286600000,
+    "checked_out": 1796316300000,
+    "company": "Fabrikam Facilities",
+    "full_name": "Omar Haddad",
+    "purpose": "contractor",
+    "status": "left",
+    "visit_date": "2026-12-03"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "refs": {
+    "site": "site.operations-centre"
+  },
+  "values": {
+    "department": "People",
+    "email": "leela.menon@example.com",
+    "full_name": "Leela Menon"
+  }
+}

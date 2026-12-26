@@ -1,6 +1,6 @@
 {
-  "description": "Departments with their cost centre and head",
-  "label": "Departments",
+  "description": "Offices and buildings that receive visitors",
+  "label": "Sites",
   "spec": {
     "access": {
       "api": true,
@@ -19,7 +19,7 @@
     },
     "columns": [
       {
-        "label": "Department",
+        "label": "Site",
         "max_length": 80,
         "name": "name",
         "required": true,
@@ -27,16 +27,21 @@
         "unique": true
       },
       {
-        "label": "Cost centre",
-        "max_length": 20,
-        "name": "cost_centre",
+        "label": "City",
+        "max_length": 60,
+        "name": "city",
         "type": "string"
       },
       {
-        "label": "Head",
-        "max_length": 80,
-        "name": "head",
-        "type": "string"
+        "label": "Address",
+        "max_length": 400,
+        "name": "address",
+        "type": "text"
+      },
+      {
+        "label": "Reception",
+        "name": "reception_phone",
+        "type": "phone"
       }
     ],
     "display_column": "name"

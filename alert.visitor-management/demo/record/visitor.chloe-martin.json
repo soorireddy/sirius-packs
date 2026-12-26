@@ -1,0 +1,15 @@
+{
+  "refs": {
+    "host": "host.karan-malhotra",
+    "site": "site.head-office"
+  },
+  "values": {
+    "badge_number": "V-2041",
+    "checked_in": 1796375400000,
+    "company": "Contoso Audit",
+    "full_name": "Chloe Martin",
+    "purpose": "audit",
+    "status": "on_site",
+    "visit_date": "2026-12-04"
+  }
+}

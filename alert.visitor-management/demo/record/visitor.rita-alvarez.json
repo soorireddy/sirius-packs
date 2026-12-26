@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "host": "host.vikram-sethi",
+    "site": "site.operations-centre"
+  },
+  "values": {
+    "company": "Tailspin Consulting",
+    "full_name": "Rita Alvarez",
+    "purpose": "meeting",
+    "status": "expected",
+    "visit_date": "2026-12-10"
+  }
+}

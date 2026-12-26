@@ -1,0 +1,51 @@
+{
+  "description": "Employees who invite and receive visitors",
+  "label": "Hosts",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "label": "Host",
+        "max_length": 80,
+        "name": "full_name",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Email",
+        "name": "email",
+        "required": true,
+        "type": "email",
+        "unique": true
+      },
+      {
+        "label": "Department",
+        "max_length": 60,
+        "name": "department",
+        "type": "string"
+      },
+      {
+        "label": "Site",
+        "name": "site",
+        "reference": "site",
+        "required": true,
+        "type": "reference"
+      }
+    ],
+    "display_column": "full_name"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "demo": true,
+  "id": "alert.visitor-management",
+  "modules": {
+    "builder": ">=0.0.14",
+    "core": ">=0.0.14"
+  },
+  "name": "Visitor Management",
+  "summary": "Visitors, their hosts and sites, from invitation to check-out.",
+  "version": "1.0.0"
+}

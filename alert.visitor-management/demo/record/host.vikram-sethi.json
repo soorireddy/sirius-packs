@@ -1,0 +1,10 @@
+{
+  "refs": {
+    "site": "site.operations-centre"
+  },
+  "values": {
+    "department": "Operations",
+    "email": "vikram.sethi@example.com",
+    "full_name": "Vikram Sethi"
+  }
+}
