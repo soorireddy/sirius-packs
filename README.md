@@ -9,19 +9,24 @@ This repository is private: packs are the product's domain content.
 
 ## Packs
 
-| Pack | Needs | Tables |
-|---|---|---|
-| `sirius.starter` Starter | none | organisation, contact |
-| `sirius.crm` CRM | Starter | opportunity, activity |
-| `sirius.service-desk` Service desk | Starter | service_category, ticket |
-| `sirius.assets` Assets | none | location, asset |
-| `genpact.policy-suite` Policy Suite (IPS) | none | fleet, vehicle, truck, sanction_entry |
-| `swift.piam` PIAM (Swift) | none | site, access_zone, access_request, visitor, access_policy |
-| `alert.visitor-management` Visitor Management (Alert) | none | site, host, visitor |
+| Pack | Layer | Needs | Tables | Top menu |
+|---|---|---|---|---|
+| `sirius.starter` Starter | core | none | organisation, contact | Customers |
+| `sirius.crm` CRM | domain | Starter | opportunity, activity | CRM |
+| `sirius.service-desk` Service desk | domain | Starter | service_category, ticket | Service desk |
+| `sirius.assets` Assets | domain | none | location, asset | Assets |
+| `genpact.policy-suite` Policy Suite (IPS) | application | none | fleet, vehicle, truck, sanction_entry | Policy Suite |
+| `swift.piam` PIAM (Swift) | application | none | site, access_zone, access_request, visitor, access_policy | PIAM |
+| `alert.visitor-management` Visitor Management (Alert) | application | none | site, host, visitor | Visitor Management |
 
-Install Starter before CRM or Service desk; the others install on their own. The
-application packs (Policy Suite, PIAM, Visitor Management) carry the applications' tables and demo
-records today; their menus, roles, pages and flows follow as Sirius adds those kinds. Every pack offers
+Layers: **core** packs every tenant starts from; **module** packs bring the flows and
+pages of one licensed Sirius module (a pack naming `ai` or `intake` in `modules` installs
+only while the license covers that module); **domain** packs build one business area on
+the core packs; **application** packs are one customer's application.
+
+Install Starter before CRM or Service desk; the others install on their own. Each pack
+brings its own top menu, opening its tables' record lists; pages and flows join as they are
+built in the product and exported. Every pack offers
 demo data: each pack's demo records stand on their own, so they install whether or not
 the packs before it brought theirs.
 
@@ -45,7 +50,6 @@ the packs before it brought theirs.
 | `packs` | no | packs it needs, installed first |
 | `demo` | no | `true` when the pack carries demo records under `demo/` |
 | `setup` | no | what a tenant fills in after installing: `[{"key", "kind", "label", "hint"}]` |
-| `demo` | no | `true` when the pack brings demo records |
 
 ## Item kinds
 
@@ -55,6 +59,9 @@ deployment installs.
 | Kind | Module | File content |
 |---|---|---|
 | `table` | builder | `{"label", "description", "spec"}`: the spec as the table builder publishes it |
+| `flow` | builder | `{"kind", "description", "design", "sample"}`: a flow, subflow, activity or playbook; installed through the publish gate, evaluated on `sample` |
+| `page` | builder | the same shape as `flow`, for a page |
+| `application` | core | `{"name", "description", "icon", "home_page", "menu": [{"label", "icon", "target_kind", "target", "section", "module", "permission"}]}`: the top menu, installed last |
 | `record` | builder | demo only, `demo/record/<table>.<name>.json`: `{"values": {...}, "refs": {"<column>": "<table>.<name>"}}`, a reference naming another demo record |
 
 An item may need others of its kind (a table extends or references another); the install
