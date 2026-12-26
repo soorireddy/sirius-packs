@@ -1,0 +1,14 @@
+{
+  "demo": true,
+  "id": "sirius.customers",
+  "modules": {
+    "builder": ">=0.0.14",
+    "core": ">=0.0.19"
+  },
+  "name": "Customers",
+  "packs": [
+    "sirius.builder-starter"
+  ],
+  "summary": "Organisations and their contacts: what CRM and the service desk build on.",
+  "version": "1.2.0"
+}

@@ -3,12 +3,13 @@
   "id": "sirius.service-desk",
   "modules": {
     "builder": ">=0.0.14",
-    "core": ">=0.0.18"
+    "core": ">=0.0.19"
   },
   "name": "Service desk",
   "packs": [
-    "sirius.starter"
+    "sirius.builder-starter",
+    "sirius.customers"
   ],
   "summary": "Tickets raised by contacts, sorted into categories and worked to closure.",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

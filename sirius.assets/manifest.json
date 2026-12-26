@@ -3,9 +3,12 @@
   "id": "sirius.assets",
   "modules": {
     "builder": ">=0.0.14",
-    "core": ">=0.0.18"
+    "core": ">=0.0.19"
   },
   "name": "Assets",
+  "packs": [
+    "sirius.builder-starter"
+  ],
   "summary": "Equipment the tenant owns and where it is: a pack that stands alone.",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

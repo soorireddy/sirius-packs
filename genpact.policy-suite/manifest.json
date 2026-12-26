@@ -3,9 +3,12 @@
   "id": "genpact.policy-suite",
   "modules": {
     "builder": ">=0.0.14",
-    "core": ">=0.0.18"
+    "core": ">=0.0.19"
   },
   "name": "Policy Suite",
+  "packs": [
+    "sirius.builder-starter"
+  ],
   "summary": "Insured fleets, vehicles and trucks, and the sanctions list entries screening reads.",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

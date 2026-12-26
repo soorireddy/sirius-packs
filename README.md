@@ -11,24 +11,37 @@ This repository is private: packs are the product's domain content.
 
 | Pack | Layer | Needs | Tables | Top menu |
 |---|---|---|---|---|
-| `sirius.starter` Starter | core | none | organisation, contact | Customers |
-| `sirius.crm` CRM | domain | Starter | opportunity, activity | CRM |
-| `sirius.service-desk` Service desk | domain | Starter | service_category, ticket | Service desk |
-| `sirius.assets` Assets | domain | none | location, asset | Assets |
-| `genpact.policy-suite` Policy Suite (IPS) | application | none | fleet, vehicle, truck, sanction_entry | Policy Suite |
-| `swift.piam` PIAM (Swift) | application | none | site, access_zone, access_request, visitor, access_policy | PIAM |
-| `alert.visitor-management` Visitor Management (Alert) | application | none | site, host, visitor | Visitor Management |
+| `sirius.customers` Customers | domain | builder | organisation, contact | Customers |
+| `sirius.crm` CRM | domain | builder, Customers | opportunity, activity | CRM |
+| `sirius.service-desk` Service desk | domain | builder, Customers | service_category, ticket | Service desk |
+| `sirius.assets` Assets | domain | builder | location, asset | Assets |
+| `genpact.policy-suite` Policy Suite (IPS) | application | builder | fleet, vehicle, truck, sanction_entry | Policy Suite |
+| `swift.piam` PIAM (Swift) | application | builder | site, access_zone, access_request, visitor, access_policy | PIAM |
+| `alert.visitor-management` Visitor Management (Alert) | application | builder | site, host, visitor | Visitor Management |
 
-Layers: **core** packs every tenant starts from; **module** packs bring the flows and
-pages of one licensed Sirius module (a pack naming `ai` or `intake` in `modules` installs
-only while the license covers that module); **domain** packs build one business area on
-the core packs; **application** packs are one customer's application.
+"builder" is `sirius.builder-starter`: the builder module's starter pack.
 
-Install Starter before CRM or Service desk; the others install on their own. Each pack
-brings its own top menu, opening its tables' record lists; pages and flows join as they are
-built in the product and exported. Every pack offers
-demo data: each pack's demo records stand on their own, so they install whether or not
-the packs before it brought theirs.
+## Layers
+
+A module installs; a content pack enables.
+
+1. **Starter packs** (`sirius.<module>-starter`): one per Sirius module, built into the
+   module itself, never kept here. Each tenant gets the starters of the modules it may use
+   (licensed and, in SaaS, entitled by the platform administrator); a starter can be
+   disabled, never removed, and a disabled starter switches its module off for the tenant.
+2. **Domain packs** build one business area on the modules (`sirius.customers`,
+   `sirius.crm`).
+3. **Application packs** are one customer's application.
+
+A pack names the starters it needs in `packs` (every pack here holds tables, so each needs
+`sirius.builder-starter`): it installs only for a tenant whose module is on. Install
+Customers before CRM or Service desk; the others install on their own. Each pack brings
+its own top menu, opening its tables' record lists; pages and flows join as they are built
+in the product and exported. Every pack offers demo data: each pack's demo records stand
+on their own, so they install whether or not the packs before it brought theirs.
+
+`sirius.customers` was `sirius.starter` up to 1.1.0. A tenant that installed
+`sirius.starter` keeps its tables; new tenants install `sirius.customers`.
 
 ## Layout
 
@@ -47,7 +60,7 @@ the packs before it brought theirs.
 | `name`, `summary` | yes | what the catalogue shows |
 | `version` | yes | `major.minor.patch` |
 | `modules` | yes | each Sirius module its content runs on (`core`, `connectors`, `ai`, `builder`, `intake`) with the versions it works on: `{"core": ">=0.0.14", "ai": ">0.0.10, <0.1.0"}`; clauses `>=`, `>`, `<=`, `<`, `==` joined by commas, `*` for any version |
-| `packs` | no | packs it needs, installed first |
+| `packs` | no | packs it needs, installed first; a module's starter (`sirius.builder-starter`) when its content needs the module on |
 | `demo` | no | `true` when the pack carries demo records under `demo/` |
 | `setup` | no | what a tenant fills in after installing: `[{"key", "kind", "label", "hint"}]` |
 
