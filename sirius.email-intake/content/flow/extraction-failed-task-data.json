@@ -1,0 +1,149 @@
+{
+  "name": "Extraction failed task data",
+  "description": "Reads what the Extraction failed task shows, each time it opens: the email the documents came with and the email's documents as they are now. It only reads.",
+  "kind": "subflow",
+  "sample": {
+    "email_id": "00000000-0000-7000-8000-000000000001",
+    "reason": "A document could not be classified or extracted.",
+    "documents": [
+      {
+        "id": "00000000-0000-7000-8000-000000000004",
+        "name": "application.pdf"
+      }
+    ],
+    "task_id": "00000000-0000-7000-8000-000000000009",
+    "task_number": "HT0000001"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "extraction-failed-task-data",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Task opens",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "email_id",
+            "type": "string",
+            "required": true,
+            "description": "The email the documents came with"
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "required": false,
+            "description": "Why a person has to act"
+          },
+          {
+            "name": "documents",
+            "type": "list",
+            "required": false,
+            "description": "The documents the task is about"
+          },
+          {
+            "name": "task_id",
+            "type": "string",
+            "required": false,
+            "description": "The task"
+          },
+          {
+            "name": "task_number",
+            "type": "string",
+            "required": false,
+            "description": "The task's number"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "facts",
+            "type": "list",
+            "value": "[{'label': 'Why', 'value': event.reason}, {'label': 'Subject', 'value': outputs.read_email.data.subject}, {'label': 'From', 'value': outputs.read_email.data.sender}, {'label': 'Case', 'value': outputs.read_email.data.intake_case_number}]",
+            "description": "Why the task exists and which email it is about"
+          },
+          {
+            "name": "documents",
+            "type": "list",
+            "value": "outputs.docs.records.map(r, {'id': r.id, 'file_name': r.data.file_name, 'status': r.data.status, 'classification': r.data.classification_status, 'document_type': type(r.data.document_type) == string ? r.data.document_type : ''})",
+            "description": "The email's documents as they are now"
+          }
+        ]
+      },
+      {
+        "id": "read_email",
+        "kind": "record",
+        "label": "Read the email",
+        "table": "email",
+        "operation": "read",
+        "record_ref": "event.email_id",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "docs",
+        "kind": "record",
+        "label": "Look up the email's documents",
+        "table": "document",
+        "operation": "lookup",
+        "values": {
+          "email_id": "event.email_id"
+        },
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "done",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Email could not be read",
+        "x": 620,
+        "y": 340
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-read_email",
+        "source": "start",
+        "target": "read_email",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_email-docs",
+        "source": "read_email",
+        "target": "docs",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_email-unread",
+        "source": "read_email",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      },
+      {
+        "id": "docs-done",
+        "source": "docs",
+        "target": "done",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "docs-unread",
+        "source": "docs",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ]
+  }
+}

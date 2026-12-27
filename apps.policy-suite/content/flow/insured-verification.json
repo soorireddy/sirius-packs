@@ -1,0 +1,111 @@
+{
+  "description": "Confirms who the insured is: matches the legal name, address and tax ID with the party registry and public business sources before anyone prices the risk.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "insured-verification",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Insured Verification",
+      "icon": "badge-check",
+      "color": "amber",
+      "subflow": "Insured Verification",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "parties",
+          "kind": "record-grid",
+          "title": "Parties on the submission",
+          "props": {
+            "columns": [
+              {
+                "key": "name",
+                "label": "Name"
+              },
+              {
+                "key": "role",
+                "label": "Role"
+              },
+              {
+                "key": "address",
+                "label": "Address"
+              },
+              {
+                "key": "matches",
+                "label": "Matches",
+                "type": "number"
+              },
+              {
+                "key": "status",
+                "label": "Status",
+                "type": "tone",
+                "tones": {
+                  "Verified": "success",
+                  "Not found": "warning"
+                }
+              }
+            ],
+            "details": true,
+            "exportable": true
+          },
+          "bind": {
+            "rows": "outputs.parties"
+          }
+        },
+        {
+          "id": "match",
+          "kind": "match-review",
+          "title": "Primary named insured",
+          "subtitle": "Choose the record that identifies the insured",
+          "props": {
+            "decisions": [
+              {
+                "value": "verified",
+                "label": "Use this record",
+                "tone": "success"
+              },
+              {
+                "value": "rejected",
+                "label": "Not this insured",
+                "tone": "danger",
+                "needsRationale": true
+              }
+            ]
+          },
+          "bind": {
+            "candidates": "outputs.match",
+            "subject": "outputs.match_subject"
+          }
+        }
+      ]
+    }
+  }
+}

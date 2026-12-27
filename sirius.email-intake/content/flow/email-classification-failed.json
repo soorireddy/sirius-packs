@@ -1,0 +1,189 @@
+{
+  "name": "Email classification failed",
+  "description": "Classifying an email failed: retry it while the failure is temporary (the attempt limit ends the loop); when it failed for good, a Classify email task asks a person for the request type, the fields or context for the classifier (the flow waits). A person's confirmation is stored as the classification, so Email classified continues.",
+  "sample": {
+    "request_type": null,
+    "classification_status": "failed",
+    "decision_source": "ai",
+    "reason_code": "assessment_attempts_exhausted",
+    "missing_fields": [],
+    "field_names": [],
+    "requires_review": true,
+    "attempt": 3,
+    "email_id": "00000000-0000-7000-8000-000000000001"
+  },
+  "design": {
+    "name": "email-classification-failed",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Email classification failed",
+        "event_type": "email.assessment_failed",
+        "x": 480,
+        "y": 24
+      },
+      {
+        "id": "final",
+        "kind": "condition",
+        "label": "Failed for good?",
+        "expression": "event.reason_code != 'temporary_assessment_error'",
+        "x": 480,
+        "y": 168
+      },
+      {
+        "id": "retry",
+        "kind": "classify_email",
+        "label": "Classify email again",
+        "x": 640,
+        "y": 256
+      },
+      {
+        "id": "retried",
+        "kind": "end",
+        "label": "Retried",
+        "x": 568,
+        "y": 352
+      },
+      {
+        "id": "retry_failed",
+        "kind": "end",
+        "label": "Retry failed",
+        "x": 712,
+        "y": 352
+      },
+      {
+        "id": "read_email",
+        "kind": "record",
+        "label": "Read the email",
+        "table": "email",
+        "operation": "read",
+        "record_ref": "event.email_id",
+        "x": 280,
+        "y": 256
+      },
+      {
+        "id": "classify",
+        "kind": "human_task",
+        "label": "Classify email",
+        "reference": "intake.email_classification",
+        "question": "Classify email",
+        "values": {
+          "intake_case_id": "flow.subject_id",
+          "email": "{'subject': outputs.read_email.data.subject, 'from': outputs.read_email.data.sender, 'excerpt': outputs.read_email.data.body_text}",
+          "reason": "'Automatic classification failed for good. Choose the request type and fill the fields, or add context and let the classifier try again.'"
+        },
+        "once_per": "{'case': flow.subject_id, 'attempt': event.attempt}",
+        "x": 120,
+        "y": 352
+      },
+      {
+        "id": "done",
+        "kind": "end",
+        "label": "Classified by a person",
+        "x": 56,
+        "y": 560
+      },
+      {
+        "id": "sender_asked",
+        "kind": "end",
+        "label": "Sender asked",
+        "x": 112,
+        "y": 688
+      },
+      {
+        "id": "not_ours",
+        "kind": "end",
+        "label": "Not for us",
+        "x": 232,
+        "y": 608
+      },
+      {
+        "id": "already_open",
+        "kind": "end",
+        "label": "Already being classified",
+        "x": -8,
+        "y": 496
+      },
+      {
+        "id": "failed",
+        "kind": "end",
+        "label": "Not opened",
+        "x": 416,
+        "y": 448
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-final",
+        "source": "start",
+        "target": "final"
+      },
+      {
+        "id": "final-retry",
+        "source": "final",
+        "target": "retry",
+        "outcome": "failure",
+        "label": "Temporary"
+      },
+      {
+        "id": "retry-done",
+        "source": "retry",
+        "target": "retried"
+      },
+      {
+        "id": "retry-failed",
+        "source": "retry",
+        "target": "retry_failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "final-read",
+        "source": "final",
+        "target": "read_email",
+        "label": "Yes"
+      },
+      {
+        "id": "read-classify",
+        "source": "read_email",
+        "target": "classify"
+      },
+      {
+        "id": "read-failed",
+        "source": "read_email",
+        "target": "failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "classify-done",
+        "source": "classify",
+        "target": "done",
+        "label": "classified"
+      },
+      {
+        "id": "classify-asked",
+        "source": "classify",
+        "target": "sender_asked",
+        "label": "ask_sender"
+      },
+      {
+        "id": "classify-rejected",
+        "source": "classify",
+        "target": "not_ours",
+        "label": "rejected"
+      },
+      {
+        "id": "classify-open",
+        "source": "classify",
+        "target": "already_open",
+        "label": "already_open"
+      },
+      {
+        "id": "classify-failed",
+        "source": "classify",
+        "target": "failed",
+        "outcome": "failure"
+      }
+    ]
+  }
+}

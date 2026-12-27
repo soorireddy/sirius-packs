@@ -1,0 +1,67 @@
+{
+  "name": "Doc Extraction",
+  "kind": "subflow",
+  "description": "For each item: request one document's extraction (the document worker extracts it and the document's record.updated reports the result).",
+  "sample": {
+    "item": {
+      "id": "00000000-0000-7000-8000-000000000004",
+      "table": "document",
+      "data": {
+        "email_id": "00000000-0000-7000-8000-000000000001"
+      }
+    },
+    "index": 0
+  },
+  "design": {
+    "name": "doc-extraction",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Each document",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "request",
+        "kind": "doc_extraction",
+        "label": "Doc Extraction",
+        "x": 300,
+        "y": 160
+      },
+      {
+        "id": "done",
+        "kind": "end",
+        "label": "Requested",
+        "x": 220,
+        "y": 260
+      },
+      {
+        "id": "refused",
+        "kind": "end",
+        "label": "Not requested",
+        "x": 400,
+        "y": 260
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-request",
+        "source": "start",
+        "target": "request"
+      },
+      {
+        "id": "request-done",
+        "source": "request",
+        "target": "done"
+      },
+      {
+        "id": "request-refused",
+        "source": "request",
+        "target": "refused",
+        "outcome": "failure"
+      }
+    ]
+  }
+}

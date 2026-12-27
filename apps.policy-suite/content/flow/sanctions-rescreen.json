@@ -1,0 +1,89 @@
+{
+  "description": "Screens every party again on the day of binding, because the lists may have changed since clearance.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "sanctions-rescreen",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Sanctions Rescreen",
+      "icon": "shield-alert",
+      "color": "purple",
+      "subflow": "Sanctions Rescreen",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "kpis",
+          "kind": "kpi-cards",
+          "props": {},
+          "bind": {
+            "items": "outputs.kpis"
+          }
+        },
+        {
+          "id": "parties",
+          "kind": "record-grid",
+          "title": "Screening before bind",
+          "props": {
+            "search": false,
+            "details": true,
+            "columns": [
+              {
+                "key": "name",
+                "label": "Name"
+              },
+              {
+                "key": "role",
+                "label": "Role"
+              },
+              {
+                "key": "list",
+                "label": "List"
+              },
+              {
+                "key": "result",
+                "label": "Result",
+                "type": "tone",
+                "tones": {
+                  "No hit": "success",
+                  "Prior false hit": "info"
+                }
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.parties"
+          }
+        }
+      ]
+    }
+  }
+}

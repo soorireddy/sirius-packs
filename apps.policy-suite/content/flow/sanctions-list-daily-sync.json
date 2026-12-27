@@ -1,0 +1,154 @@
+{
+  "name": "Sanctions list daily sync",
+  "description": "Every day at 06:00 UTC: downloads the OFAC SDN and Consolidated lists as files and loads them into the Sanctions list entries table (changed entries updated, new ones added, delisted ones removed).",
+  "retired": false,
+  "sample": {},
+  "design": {
+    "name": "sanctions-daily-sync",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "schedule",
+        "label": "Every day at 06:00 UTC",
+        "cron": "0 6 * * *",
+        "time_zone": "UTC",
+        "x": 296,
+        "y": 40
+      },
+      {
+        "id": "download_sdn",
+        "kind": "connector",
+        "label": "Download SDN list",
+        "action": "ofac.sdn_xml",
+        "values": {},
+        "x": 296,
+        "y": 112
+      },
+      {
+        "id": "load_sdn",
+        "kind": "tool",
+        "label": "Load SDN entries",
+        "reference": "load_xml",
+        "values": {
+          "file_uri": "outputs.download_sdn.file.uri",
+          "table": "'sanction_entry'",
+          "record_element": "'sdnEntry'",
+          "keys": "['uid']",
+          "values": "{'source_list': 'sdn'}"
+        },
+        "x": 192,
+        "y": 208
+      },
+      {
+        "id": "download_consolidated",
+        "kind": "connector",
+        "label": "Download Consolidated list",
+        "action": "ofac.consolidated_xml",
+        "values": {},
+        "x": 96,
+        "y": 304
+      },
+      {
+        "id": "load_consolidated",
+        "kind": "tool",
+        "label": "Load Consolidated entries",
+        "reference": "load_xml",
+        "values": {
+          "file_uri": "outputs.download_consolidated.file.uri",
+          "table": "'sanction_entry'",
+          "record_element": "'sdnEntry'",
+          "keys": "['uid']",
+          "values": "{'source_list': 'consolidated'}"
+        },
+        "x": -24,
+        "y": 400
+      },
+      {
+        "id": "summary",
+        "kind": "log",
+        "label": "Log the counts",
+        "expression": "'SDN: ' + string(outputs.load_sdn.result.read) + ' read, ' + string(outputs.load_sdn.result.inserted) + ' added, ' + string(outputs.load_sdn.result.updated) + ' changed, ' + string(outputs.load_sdn.result.removed) + ' removed. Consolidated: ' + string(outputs.load_consolidated.result.read) + ' read, ' + string(outputs.load_consolidated.result.inserted) + ' added, ' + string(outputs.load_consolidated.result.updated) + ' changed, ' + string(outputs.load_consolidated.result.removed) + ' removed.'",
+        "x": -120,
+        "y": 504
+      },
+      {
+        "id": "done",
+        "kind": "end",
+        "label": "Lists synced",
+        "x": -120,
+        "y": 608
+      },
+      {
+        "id": "failed",
+        "kind": "end",
+        "label": "Sync failed",
+        "x": 416,
+        "y": 504
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-download_sdn",
+        "source": "start",
+        "target": "download_sdn"
+      },
+      {
+        "id": "download_sdn-load_sdn",
+        "source": "download_sdn",
+        "target": "load_sdn"
+      },
+      {
+        "id": "download_sdn-failed",
+        "source": "download_sdn",
+        "target": "failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "load_sdn-download_consolidated",
+        "source": "load_sdn",
+        "target": "download_consolidated"
+      },
+      {
+        "id": "load_sdn-failed",
+        "source": "load_sdn",
+        "target": "failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "download_consolidated-load_consolidated",
+        "source": "download_consolidated",
+        "target": "load_consolidated"
+      },
+      {
+        "id": "download_consolidated-failed",
+        "source": "download_consolidated",
+        "target": "failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "load_consolidated-summary",
+        "source": "load_consolidated",
+        "target": "summary"
+      },
+      {
+        "id": "load_consolidated-failed",
+        "source": "load_consolidated",
+        "target": "failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "summary-done",
+        "source": "summary",
+        "target": "done"
+      }
+    ],
+    "resources": [
+      {
+        "id": "load_xml",
+        "kind": "tool",
+        "name": "tables.load_xml",
+        "description": "Loads an XML file from file storage into a table: file_uri, table, record_element, keys, values (fixed fields that scope the load)."
+      }
+    ]
+  }
+}

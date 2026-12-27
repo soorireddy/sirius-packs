@@ -1,0 +1,100 @@
+{
+  "description": "Looks for signs of misrepresentation across identity, documents, claims, imagery and broker patterns, with the reason for each signal.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "fraud-signals",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Fraud Detection",
+      "icon": "fingerprint",
+      "color": "blue",
+      "subflow": "Fraud Detection",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "summary",
+          "kind": "ai-note",
+          "props": {},
+          "bind": {
+            "text": "outputs.summary",
+            "confidence": "outputs.summary_confidence"
+          }
+        },
+        {
+          "id": "signals",
+          "kind": "findings-list",
+          "title": "Signals",
+          "subtitle": "Open a signal for its evidence",
+          "props": {
+            "resolutions": [
+              "Request documents",
+              "Explained – no action",
+              "Refer to SIU"
+            ]
+          },
+          "bind": {
+            "findings": "outputs.signals"
+          }
+        },
+        {
+          "id": "decision",
+          "kind": "decision-card",
+          "props": {
+            "prompt": "Fraud review outcome",
+            "options": [
+              {
+                "value": "clear",
+                "label": "Clear",
+                "tone": "success"
+              },
+              {
+                "value": "clear_followup",
+                "label": "Clear with follow-up",
+                "tone": "info",
+                "description": "Request acquisition documents before binding."
+              },
+              {
+                "value": "siu",
+                "label": "Refer to SIU",
+                "tone": "danger",
+                "needsRationale": true
+              }
+            ]
+          },
+          "bind": {
+            "recommended": "outputs.decision"
+          }
+        }
+      ]
+    }
+  }
+}

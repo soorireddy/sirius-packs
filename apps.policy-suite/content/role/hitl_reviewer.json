@@ -1,0 +1,11 @@
+{
+  "permissions": [
+    "email.inbox.read",
+    "review.extraction.read",
+    "review.extraction.write",
+    "review.task.read",
+    "review.task.write",
+    "task.record.read",
+    "task.record.write"
+  ]
+}

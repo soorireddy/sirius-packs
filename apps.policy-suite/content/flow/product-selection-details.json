@@ -1,0 +1,334 @@
+{
+  "name": "Product Selection Details",
+  "description": "Scores the carrier's products against the risk and the requested terms and recommends the best fit.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "product-fit",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Product Selection Details",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "products",
+            "type": "list",
+            "value": "vars.products",
+            "description": "Products: options"
+          },
+          {
+            "name": "products_value",
+            "type": "string",
+            "value": "vars.products_value",
+            "description": "Products: the value"
+          },
+          {
+            "name": "compare",
+            "type": "list",
+            "value": "vars.compare",
+            "description": "Coverage comparison: options"
+          },
+          {
+            "name": "compare_attributes",
+            "type": "list",
+            "value": "vars.compare_attributes",
+            "description": "Coverage comparison: compared attributes"
+          },
+          {
+            "name": "compare_selected",
+            "type": "string",
+            "value": "vars.compare_selected",
+            "description": "Coverage comparison: the option offered"
+          },
+          {
+            "name": "addons",
+            "type": "list",
+            "value": "vars.addons",
+            "description": "Add-ons: options"
+          },
+          {
+            "name": "addons_value",
+            "type": "list",
+            "value": "vars.addons_value",
+            "description": "Add-ons: the value"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Collect the products",
+        "expression": "'Product Selection Details: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "products",
+        "type": "list",
+        "default": [
+          {
+            "value": "EP-STD-26",
+            "label": "Energy Property – Standard Plan",
+            "price": "USD 280K – 310K",
+            "badge": "AI Recommended · fit 92%",
+            "features": [
+              "Matches industry: energy storage and distribution",
+              "Covers key risks: fire, explosion, named storm, machinery",
+              "Within underwriting guidelines once CL380 is added",
+              "Fits the 75% line with a USD 25M named-storm sublimit"
+            ]
+          },
+          {
+            "value": "EP-ENH-26",
+            "label": "Energy Property – Enhanced",
+            "price": "USD 340K – 375K",
+            "badge": "Higher Protection · fit 78%",
+            "features": [
+              "Full flood limit and contingent business interruption",
+              "Lower deductibles (USD 150K)",
+              "24-month BI indemnity period"
+            ]
+          },
+          {
+            "value": "CP-PKG-26",
+            "label": "Commercial Property – Package",
+            "price": "USD 240K – 260K",
+            "badge": "Lower Premium · fit 61%",
+            "features": [
+              "Lowest premium option",
+              "Simple package wording"
+            ]
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "products_value",
+        "type": "string",
+        "default": "EP-STD-26",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "compare",
+        "type": "list",
+        "default": [
+          {
+            "id": "std",
+            "name": "Standard",
+            "status": "Recommended",
+            "tone": "success",
+            "premium": "USD 280K – 310K"
+          },
+          {
+            "id": "enh",
+            "name": "Enhanced",
+            "status": "Alternative",
+            "tone": "neutral",
+            "premium": "USD 340K – 375K"
+          },
+          {
+            "id": "pkg",
+            "name": "Package",
+            "status": "Alternative",
+            "tone": "neutral",
+            "premium": "USD 240K – 260K"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "compare_attributes",
+        "type": "list",
+        "default": [
+          {
+            "label": "Property damage limit",
+            "values": [
+              "USD 50M",
+              "USD 50M",
+              "USD 50M"
+            ]
+          },
+          {
+            "label": "Business interruption",
+            "values": [
+              "18 months",
+              "24 months",
+              "12 months"
+            ]
+          },
+          {
+            "label": "Named storm",
+            "values": [
+              "Sublimit USD 25M",
+              "Full limit",
+              "Excluded (Tier 1)"
+            ]
+          },
+          {
+            "label": "Flood",
+            "values": [
+              "Sublimit USD 10M",
+              "Full limit",
+              "Sublimit USD 5M"
+            ]
+          },
+          {
+            "label": "Equipment breakdown",
+            "values": [
+              "Included",
+              "Included",
+              "Add-on"
+            ]
+          },
+          {
+            "label": "Contingent BI",
+            "values": [
+              "Add-on",
+              "Included",
+              "Not available"
+            ]
+          },
+          {
+            "label": "Deductible",
+            "values": [
+              "USD 250K",
+              "USD 150K",
+              "USD 250K"
+            ]
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "compare_selected",
+        "type": "string",
+        "default": "std",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "addons",
+        "type": "list",
+        "default": [
+          {
+            "value": "ns",
+            "label": "Named-storm deductible buy-down",
+            "price": "USD 8.2K",
+            "description": "Reduces the 2% named-storm deductible to 1% for Gulf Coast sites"
+          },
+          {
+            "value": "spoil",
+            "label": "Spoilage / refrigeration breakdown",
+            "price": "USD 3.6K",
+            "description": "Survey flagged refrigeration at Denver cold storage"
+          },
+          {
+            "value": "cbi",
+            "label": "Contingent business interruption",
+            "price": "USD 6.9K",
+            "description": "Key supplier concentration at Houston Ship Channel"
+          },
+          {
+            "value": "coc",
+            "label": "Course of construction",
+            "price": "USD 4.4K",
+            "description": "2 locations under construction (guideline 4.1)"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "addons_value",
+        "type": "list",
+        "default": [
+          "spoil"
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

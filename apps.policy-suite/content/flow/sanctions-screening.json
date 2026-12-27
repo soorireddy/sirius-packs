@@ -1,0 +1,129 @@
+{
+  "description": "Screens the insured, owners and additional interests against the OFAC, UK HMT, EU and UN lists and records who cleared each possible match.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "sanctions-screening",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Check for Sanctions",
+      "icon": "shield-alert",
+      "color": "amber",
+      "subflow": "Check for Sanctions",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "kpis",
+          "kind": "kpi-cards",
+          "props": {},
+          "bind": {
+            "items": "outputs.kpis"
+          }
+        },
+        {
+          "id": "parties",
+          "kind": "record-grid",
+          "title": "Screening results",
+          "props": {
+            "details": true,
+            "groupable": [
+              "type",
+              "disposition"
+            ],
+            "columns": [
+              {
+                "key": "name",
+                "label": "Name"
+              },
+              {
+                "key": "role",
+                "label": "Role"
+              },
+              {
+                "key": "provider",
+                "label": "Provider"
+              },
+              {
+                "key": "list",
+                "label": "Sanction list"
+              },
+              {
+                "key": "score",
+                "label": "Match score",
+                "align": "end"
+              },
+              {
+                "key": "disposition",
+                "label": "Disposition",
+                "type": "tone",
+                "tones": {
+                  "Pending": "warning",
+                  "False Hit": "success",
+                  "True Hit": "danger",
+                  "No Hit": "success"
+                }
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.parties"
+          }
+        },
+        {
+          "id": "hit",
+          "kind": "match-review",
+          "title": "Potential hit",
+          "subtitle": "Decide each hit; a true hit stops the submission",
+          "props": {
+            "decisions": [
+              {
+                "value": "false_hit",
+                "label": "False hit",
+                "tone": "success",
+                "needsRationale": true
+              },
+              {
+                "value": "true_hit",
+                "label": "True hit",
+                "tone": "danger",
+                "needsRationale": true
+              }
+            ]
+          },
+          "bind": {
+            "candidates": "outputs.hit",
+            "subject": "outputs.hit_subject"
+          }
+        }
+      ]
+    }
+  }
+}

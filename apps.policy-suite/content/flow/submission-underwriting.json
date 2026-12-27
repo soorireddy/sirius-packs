@@ -1,0 +1,491 @@
+{
+  "name": "Submission underwriting",
+  "description": "Clearance, risk, exposure and quote & bind for a submission case.",
+  "kind": "playbook",
+  "sample": {
+    "table": "case",
+    "record_id": "00000000-0000-7000-8000-000000000010",
+    "action": "created",
+    "data": {
+      "case_type": "submission"
+    },
+    "changed_fields": [
+      "case_type"
+    ]
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "submission_underwriting",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "record_created",
+        "label": "Submission case created",
+        "table": "case",
+        "conditions": [
+          {
+            "field": "case_type",
+            "op": "eq",
+            "value": "submission",
+            "join": "and"
+          }
+        ],
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Playbook started",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "playbook": {
+      "assignee": "",
+      "restartable": true,
+      "stages": [
+        {
+          "id": "clearance",
+          "name": "Submission Clearance",
+          "after": [],
+          "activities": [
+            {
+              "id": "clearance-initiate-submission-request",
+              "activity": "submission-intake",
+              "label": "Initiate Submission Request",
+              "after": [],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "clearance-extract",
+              "activity": "submission-extraction",
+              "label": "Extract",
+              "after": [
+                "clearance-initiate-submission-request"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              },
+              "applies": {
+                "conditions": [
+                  {
+                    "field": "channel",
+                    "op": "ne",
+                    "value": "phone"
+                  }
+                ],
+                "expression": ""
+              }
+            },
+            {
+              "id": "clearance-insured-verification",
+              "activity": "insured-verification",
+              "label": "Insured Verification",
+              "after": [
+                "clearance-extract"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              },
+              "mandatory": {
+                "conditions": [
+                  {
+                    "field": "priority",
+                    "op": "lte",
+                    "value": 2
+                  }
+                ],
+                "expression": ""
+              }
+            },
+            {
+              "id": "clearance-check-for-duplicates",
+              "activity": "duplicate-check",
+              "label": "Check for Duplicates",
+              "after": [
+                "clearance-insured-verification"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "clearance-check-for-sanctions",
+              "activity": "sanctions-screening",
+              "label": "Check for Sanctions",
+              "after": [
+                "clearance-check-for-duplicates"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "clearance-confirm-data-review",
+              "activity": "data-review",
+              "label": "Confirm Data Review",
+              "after": [
+                "clearance-check-for-sanctions"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "clearance-quality-assurance",
+              "activity": "clearance-qa",
+              "label": "Quality Assurance",
+              "after": [
+                "clearance-confirm-data-review"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "clearance-end-submission-clearance",
+              "activity": "clearance-summary",
+              "label": "End Submission Clearance",
+              "after": [
+                "clearance-quality-assurance"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            }
+          ]
+        },
+        {
+          "id": "risk",
+          "name": "Submission Risk",
+          "after": [
+            "clearance"
+          ],
+          "activities": [
+            {
+              "id": "risk-initiate-risk-assessment",
+              "activity": "risk-assessment-start",
+              "label": "Initiate Risk Assessment",
+              "after": [],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "risk-letter-of-authority",
+              "activity": "authority-check",
+              "label": "Letter Of Authority",
+              "after": [
+                "risk-initiate-risk-assessment"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "risk-underwriting-guidelines",
+              "activity": "guideline-evaluation",
+              "label": "Underwriting Guidelines",
+              "after": [
+                "risk-letter-of-authority"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "risk-benchmarking",
+              "activity": "peer-benchmarking",
+              "label": "Benchmarking",
+              "after": [
+                "risk-underwriting-guidelines"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "risk-survey-results",
+              "activity": "survey-analysis",
+              "label": "Survey Results",
+              "after": [
+                "risk-benchmarking"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "risk-loss-prediction",
+              "activity": "loss-forecast",
+              "label": "Loss Prediction",
+              "after": [
+                "risk-survey-results"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "risk-bind-propensity",
+              "activity": "bind-propensity",
+              "label": "Bind Propensity",
+              "after": [
+                "risk-loss-prediction"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "risk-exposure-data",
+              "activity": "location-perils",
+              "label": "Exposure Data",
+              "after": [
+                "risk-bind-propensity"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "risk-fraud-detection",
+              "activity": "fraud-signals",
+              "label": "Fraud Detection",
+              "after": [
+                "risk-exposure-data"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "risk-underwriter-narrative",
+              "activity": "narrative-draft",
+              "label": "Underwriter Narrative",
+              "after": [
+                "risk-fraud-detection"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "risk-risk-summary",
+              "activity": "risk-summary",
+              "label": "Risk Summary",
+              "after": [
+                "risk-underwriter-narrative"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            }
+          ]
+        },
+        {
+          "id": "exposure",
+          "name": "Submission Exposure",
+          "after": [
+            "risk"
+          ],
+          "activities": [
+            {
+              "id": "exposure-initiate-exposure-management",
+              "activity": "exposure-start",
+              "label": "Initiate Exposure Management",
+              "after": [],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "exposure-extract",
+              "activity": "sov-extraction",
+              "label": "Extract",
+              "after": [
+                "exposure-initiate-exposure-management"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "exposure-geo-mapping",
+              "activity": "geocoding",
+              "label": "Geo Mapping",
+              "after": [
+                "exposure-extract"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "exposure-catastrophe-modelling",
+              "activity": "cat-model-run",
+              "label": "Catastrophe Modelling",
+              "after": [
+                "exposure-geo-mapping"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "exposure-capacity-management",
+              "activity": "capacity-check",
+              "label": "Capacity management",
+              "after": [
+                "exposure-catastrophe-modelling"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "exposure-concentration-analysis",
+              "activity": "accumulation-analysis",
+              "label": "Concentration Analysis",
+              "after": [
+                "exposure-capacity-management"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "exposure-portfolio-optimization",
+              "activity": "portfolio-impact",
+              "label": "Portfolio Optimization",
+              "after": [
+                "exposure-concentration-analysis"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "exposure-exposure-management-summary",
+              "activity": "exposure-summary",
+              "label": "Exposure Management Summary",
+              "after": [
+                "exposure-portfolio-optimization"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            }
+          ]
+        },
+        {
+          "id": "quote",
+          "name": "Submission Quote",
+          "after": [
+            "exposure"
+          ],
+          "activities": [
+            {
+              "id": "quote-initiate-q-b",
+              "activity": "quote-start",
+              "label": "Initiate Q&B",
+              "after": [],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "quote-extract",
+              "activity": "quote-terms-extraction",
+              "label": "Extract",
+              "after": [
+                "quote-initiate-q-b"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "quote-product-selection-details",
+              "activity": "product-fit",
+              "label": "Product Selection Details",
+              "after": [
+                "quote-extract"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "quote-quote-workspace",
+              "activity": "quote-rating",
+              "label": "Quote Workspace",
+              "after": [
+                "quote-product-selection-details"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "quote-underwriting-decisions",
+              "activity": "decision-support",
+              "label": "Underwriting Decisions",
+              "after": [
+                "quote-quote-workspace"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "quote-broker-decision",
+              "activity": "broker-response",
+              "label": "Broker Decision",
+              "after": [
+                "quote-underwriting-decisions"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "quote-check-for-sanctions",
+              "activity": "sanctions-rescreen",
+              "label": "Check for Sanctions",
+              "after": [
+                "quote-broker-decision"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            },
+            {
+              "id": "quote-bind-details",
+              "activity": "bind-policy",
+              "label": "Bind Details",
+              "after": [
+                "quote-check-for-sanctions"
+              ],
+              "inputs": {
+                "case_number": "record.number"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

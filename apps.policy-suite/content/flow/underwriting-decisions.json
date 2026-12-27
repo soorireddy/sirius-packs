@@ -1,0 +1,250 @@
+{
+  "name": "Underwriting Decisions",
+  "description": "Gathers every signal the decision depends on and records the underwriter's decision with its reasons.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "decision-support",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Underwriting Decisions",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "signals",
+            "type": "list",
+            "value": "vars.signals",
+            "description": "Items"
+          },
+          {
+            "name": "conditions",
+            "type": "list",
+            "value": "vars.conditions",
+            "description": "Conditions of offer: records"
+          },
+          {
+            "name": "approvals",
+            "type": "list",
+            "value": "vars.approvals",
+            "description": "Approval chain: items"
+          },
+          {
+            "name": "decision",
+            "type": "string",
+            "value": "vars.decision",
+            "description": "Recommended choice"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Gather the decision signals",
+        "expression": "'Underwriting Decisions: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "signals",
+        "type": "list",
+        "default": [
+          {
+            "label": "Guidelines: 12 / 15 pass",
+            "value": "12 / 15 pass",
+            "delta": "3 resolved with overrides",
+            "tone": "success"
+          },
+          {
+            "label": "Fraud score: 28 / 100",
+            "value": "28 / 100",
+            "delta": "Low · 1 flag followed up",
+            "tone": "success"
+          },
+          {
+            "label": "Expected loss ratio: 41%",
+            "value": "41%",
+            "delta": "target below 55%",
+            "tone": "success"
+          },
+          {
+            "label": "1-in-100 PML: USD 38.6M",
+            "value": "USD 38.6M",
+            "delta": "below USD 50M limit",
+            "tone": "warning"
+          },
+          {
+            "label": "Gulf Coast capacity: 94%",
+            "value": "94%",
+            "delta": "after this risk at 75% line",
+            "tone": "warning"
+          },
+          {
+            "label": "Price adequacy: 104%",
+            "value": "104%",
+            "delta": "of technical premium",
+            "tone": "success"
+          },
+          {
+            "label": "Bind probability: 68%",
+            "value": "68%",
+            "delta": "portfolio average 41%",
+            "tone": "success"
+          },
+          {
+            "label": "Authority: Tier 3 approved",
+            "value": "Tier 3 approved",
+            "delta": "Sally Smothers · CAT breach",
+            "tone": "info"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "conditions",
+        "type": "list",
+        "default": [
+          {
+            "id": "c0",
+            "type": "Subjectivity",
+            "condition": "Houston terminal flood mitigation plan within 30 days"
+          },
+          {
+            "id": "c1",
+            "type": "Subjectivity",
+            "condition": "Grand Junction roof replacement schedule"
+          },
+          {
+            "id": "c2",
+            "type": "Warranty",
+            "condition": "Hot-work permit program in force at all locations"
+          },
+          {
+            "id": "c3",
+            "type": "Exclusion",
+            "condition": "Institute War and Civil War Exclusion Clause (CL380)"
+          },
+          {
+            "id": "c4",
+            "type": "Subjectivity",
+            "condition": "Acquisition documents for Grand Junction and Pueblo sites"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "approvals",
+        "type": "list",
+        "default": [
+          {
+            "id": "a1",
+            "label": "Tier 3 approval for the CAT breach",
+            "system": true,
+            "detail": "Sally Smothers · 2026-09-29"
+          },
+          {
+            "id": "a2",
+            "label": "Rate at or above 100% of technical",
+            "system": true,
+            "detail": "104%"
+          },
+          {
+            "id": "a3",
+            "label": "Subjectivities agreed with the broker"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "decision",
+        "type": "string",
+        "default": "offer_conditions",
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

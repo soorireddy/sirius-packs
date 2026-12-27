@@ -1,0 +1,184 @@
+{
+  "description": "Compares limits, total insured value and hazard classes with the underwriter's letter of authority and says when a referral is needed.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "authority-check",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Letter Of Authority",
+      "icon": "key",
+      "color": "blue",
+      "subflow": "Letter Of Authority",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "header",
+          "kind": "activity-header",
+          "props": {
+            "name": "LOA",
+            "actions": [
+              {
+                "id": "download",
+                "label": "Download evidence"
+              }
+            ]
+          },
+          "bind": {
+            "versions": "outputs.header",
+            "created": "outputs.header_created",
+            "trigger": "outputs.header_trigger",
+            "status": "outputs.header_status"
+          }
+        },
+        {
+          "id": "facts",
+          "kind": "key-facts",
+          "props": {},
+          "bind": {
+            "items": "outputs.facts"
+          }
+        },
+        {
+          "id": "why",
+          "kind": "ai-note",
+          "props": {
+            "title": "Why this submission exceeds authority",
+            "tone": "danger"
+          },
+          "bind": {
+            "text": "outputs.why"
+          }
+        },
+        {
+          "id": "checks",
+          "kind": "record-grid",
+          "title": "Authority evidence",
+          "span": "half",
+          "props": {
+            "search": false,
+            "columns": [
+              {
+                "key": "attribute",
+                "label": "Attribute"
+              },
+              {
+                "key": "exposure",
+                "label": "Exposure",
+                "align": "end"
+              },
+              {
+                "key": "limit",
+                "label": "Limit",
+                "align": "end"
+              },
+              {
+                "key": "result",
+                "label": "Result",
+                "type": "tone",
+                "tones": {
+                  "Exceeds": "danger",
+                  "Within": "success"
+                }
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.checks"
+          }
+        },
+        {
+          "id": "underwriters",
+          "kind": "record-grid",
+          "title": "Authorized underwriters",
+          "span": "half",
+          "props": {
+            "search": false,
+            "rowActions": [
+              {
+                "id": "reassign",
+                "label": "Reassign"
+              }
+            ],
+            "columns": [
+              {
+                "key": "name",
+                "label": "Name"
+              },
+              {
+                "key": "level",
+                "label": "Level"
+              },
+              {
+                "key": "cat",
+                "label": "CAT limit",
+                "align": "end"
+              },
+              {
+                "key": "open",
+                "label": "Open tasks",
+                "type": "number"
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.underwriters"
+          }
+        },
+        {
+          "id": "decision",
+          "kind": "decision-card",
+          "props": {
+            "prompt": "How should the authority gap be resolved?",
+            "options": [
+              {
+                "value": "reassign",
+                "label": "Reassign",
+                "tone": "info",
+                "description": "Give the case to a Tier 3+ underwriter."
+              },
+              {
+                "value": "refer",
+                "label": "Refer for approval",
+                "tone": "warning",
+                "description": "Keep the case; the CUO approves.",
+                "needsRationale": true
+              }
+            ]
+          },
+          "bind": {
+            "recommended": "outputs.decision"
+          }
+        }
+      ]
+    }
+  }
+}

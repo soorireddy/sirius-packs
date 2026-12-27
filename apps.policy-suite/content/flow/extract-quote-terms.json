@@ -1,0 +1,196 @@
+{
+  "name": "Extract Quote Terms",
+  "description": "Reads the terms the broker asks for (limits, deductibles, extensions, conditions) and shows where they differ from standard.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "quote-terms-extraction",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Extract Quote Terms",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "fields",
+            "type": "list",
+            "value": "vars.fields",
+            "description": "Terms to quote: sections"
+          },
+          {
+            "name": "fields_versions",
+            "type": "list",
+            "value": "vars.fields_versions",
+            "description": "Terms to quote: versions"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Collect the requested terms",
+        "expression": "'Extract Quote Terms: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "fields",
+        "type": "list",
+        "default": [
+          {
+            "name": "Requested terms",
+            "fields": [
+              {
+                "id": "limit",
+                "label": "Property damage limit",
+                "value": "USD 50M",
+                "confidence": 94,
+                "source": "ACORD 140"
+              },
+              {
+                "id": "bi",
+                "label": "Business interruption",
+                "value": "18 months",
+                "confidence": 88,
+                "source": "Email body"
+              },
+              {
+                "id": "ded",
+                "label": "All-peril deductible",
+                "value": "USD 250K",
+                "confidence": 91,
+                "source": "ACORD 140"
+              },
+              {
+                "id": "ns",
+                "label": "Named-storm deductible",
+                "value": "2%",
+                "confidence": 72,
+                "source": "Email body"
+              }
+            ]
+          },
+          {
+            "name": "From the risk report",
+            "fields": [
+              {
+                "id": "rate",
+                "label": "Recommended rate",
+                "value": "0.142 per USD 100 TIV",
+                "confidence": 99,
+                "source": "Risk_Assessment_Report.pdf"
+              },
+              {
+                "id": "line",
+                "label": "Line",
+                "value": "75%",
+                "confidence": 99,
+                "source": "Portfolio_Impact.pdf"
+              },
+              {
+                "id": "sublimit",
+                "label": "Named-storm sublimit",
+                "value": "USD 25M",
+                "confidence": 99,
+                "source": "Portfolio_Impact.pdf"
+              }
+            ]
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "fields_versions",
+        "type": "list",
+        "default": [
+          "V1"
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

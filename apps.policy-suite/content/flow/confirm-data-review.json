@@ -1,0 +1,224 @@
+{
+  "name": "Confirm Data Review",
+  "description": "Puts every corrected, missing or low-confidence field in front of a person to confirm before the submission moves to risk assessment.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "data-review",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Confirm Data Review",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "review",
+            "type": "list",
+            "value": "vars.review",
+            "description": "Fields to confirm: sections"
+          },
+          {
+            "name": "review_versions",
+            "type": "list",
+            "value": "vars.review_versions",
+            "description": "Fields to confirm: versions"
+          },
+          {
+            "name": "history",
+            "type": "list",
+            "value": "vars.history",
+            "description": "Change history: history"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "List the fields to confirm",
+        "expression": "'Confirm Data Review: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "review",
+        "type": "list",
+        "default": [
+          {
+            "name": "Changed since extraction",
+            "fields": [
+              {
+                "id": "broker",
+                "label": "Broker Name",
+                "value": "Arthur J. Gallagher",
+                "confidence": 63,
+                "status": "corrected",
+                "source": "Corrected by Tomas Lindqvist"
+              },
+              {
+                "id": "currency",
+                "label": "Currency",
+                "value": "USD",
+                "confidence": 67,
+                "status": "corrected",
+                "source": "Corrected by Tomas Lindqvist"
+              }
+            ]
+          },
+          {
+            "name": "Below 80% confidence",
+            "fields": [
+              {
+                "id": "effective",
+                "label": "Effective Date",
+                "value": "2026-10-01",
+                "confidence": 67,
+                "source": "Email body"
+              },
+              {
+                "id": "sic",
+                "label": "SIC Code",
+                "value": "4911 – Electric Services",
+                "confidence": 72,
+                "source": "ACORD 125 p2"
+              },
+              {
+                "id": "count",
+                "label": "Number of Locations",
+                "value": "14",
+                "confidence": 79,
+                "source": "SOV"
+              },
+              {
+                "id": "incurred",
+                "label": "Total Incurred",
+                "value": "USD 1,184,000",
+                "confidence": 76,
+                "source": "Loss runs p4"
+              }
+            ]
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "review_versions",
+        "type": "list",
+        "default": [
+          "V3"
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "history",
+        "type": "list",
+        "default": [
+          {
+            "at": "2026-09-15 22:04",
+            "actor": "Tomas Lindqvist",
+            "action": "changed Currency",
+            "detail": "CAD → USD (mailing address is in the US)",
+            "tone": "warning"
+          },
+          {
+            "at": "2026-09-15 22:00",
+            "actor": "Tomas Lindqvist",
+            "action": "changed Broker Name",
+            "detail": "Summit Energy Partners → Arthur J. Gallagher",
+            "tone": "warning"
+          },
+          {
+            "at": "2026-09-15 21:40",
+            "actor": "Extraction flow",
+            "action": "extracted V3",
+            "tone": "info"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

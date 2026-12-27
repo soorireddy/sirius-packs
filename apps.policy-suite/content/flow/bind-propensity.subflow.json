@@ -1,0 +1,220 @@
+{
+  "name": "Bind Propensity",
+  "description": "Scores how likely the broker is to bind this quote and how far price moves that likelihood.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "bind-propensity",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Bind Propensity",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "gauge",
+            "type": "number",
+            "value": "vars.gauge",
+            "description": "Bind probability: the value"
+          },
+          {
+            "name": "sensitivity",
+            "type": "list",
+            "value": "vars.sensitivity",
+            "description": "Price sensitivity: chart data"
+          },
+          {
+            "name": "factors",
+            "type": "list",
+            "value": "vars.factors",
+            "description": "Factors: findings"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Collect the broker history",
+        "expression": "'Bind Propensity: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "gauge",
+        "type": "number",
+        "default": 68,
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "sensitivity",
+        "type": "list",
+        "default": [
+          {
+            "premium": "260",
+            "probability": 84
+          },
+          {
+            "premium": "270",
+            "probability": 81
+          },
+          {
+            "premium": "280",
+            "probability": 78
+          },
+          {
+            "premium": "289.5",
+            "probability": 75
+          },
+          {
+            "premium": "301.6",
+            "probability": 68
+          },
+          {
+            "premium": "310",
+            "probability": 62
+          },
+          {
+            "premium": "320",
+            "probability": 55
+          },
+          {
+            "premium": "330",
+            "probability": 47
+          },
+          {
+            "premium": "340",
+            "probability": 40
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "factors",
+        "type": "list",
+        "default": [
+          {
+            "id": "b0",
+            "title": "Renewal with incumbent carrier (+14 pts)",
+            "detail": "6 years with us, no coverage disputes",
+            "result": "pass"
+          },
+          {
+            "id": "b1",
+            "title": "Strong broker relationship (+8 pts)",
+            "detail": "Marsh McLennan hit ratio 29% vs 22%",
+            "result": "pass"
+          },
+          {
+            "id": "b2",
+            "title": "Quick turnaround (+5 pts)",
+            "detail": "Quote issued 2 days after submission",
+            "result": "pass"
+          },
+          {
+            "id": "b3",
+            "title": "Premium above peer median (−9 pts)",
+            "detail": "11% higher than comparable risks",
+            "result": "refer"
+          },
+          {
+            "id": "b4",
+            "title": "Competitive market (−6 pts)",
+            "detail": "3 other markets quoting",
+            "result": "refer"
+          },
+          {
+            "id": "b5",
+            "title": "Effective date in 2 days (−3 pts)",
+            "detail": "Less time to negotiate terms",
+            "result": "refer"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

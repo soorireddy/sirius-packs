@@ -1,0 +1,106 @@
+{
+  "description": "Rates each quote option, keeps every version and shows what changed the premium between them.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "quote-rating",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Quote Workspace",
+      "icon": "calculator",
+      "color": "purple",
+      "subflow": "Quote Workspace",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "options",
+          "kind": "quote-options",
+          "title": "Quote options",
+          "props": {
+            "actions": [
+              {
+                "id": "new",
+                "label": "New option"
+              },
+              {
+                "id": "refer",
+                "label": "Refer"
+              },
+              {
+                "id": "download",
+                "label": "Download comparison"
+              }
+            ]
+          },
+          "bind": {
+            "options": "outputs.options",
+            "attributes": "outputs.options_attributes",
+            "selected": "outputs.options_selected"
+          }
+        },
+        {
+          "id": "terms",
+          "kind": "record-form",
+          "title": "Configure the chosen option",
+          "span": "half",
+          "props": {
+            "saveLabel": "Rate option"
+          },
+          "bind": {
+            "fields": "outputs.terms"
+          }
+        },
+        {
+          "id": "documents",
+          "kind": "documents",
+          "title": "Quote documents",
+          "span": "half",
+          "props": {},
+          "bind": {
+            "files": "outputs.documents"
+          }
+        },
+        {
+          "id": "share",
+          "kind": "email-composer",
+          "title": "Share with broker",
+          "props": {},
+          "bind": {
+            "body": "outputs.share",
+            "to": "outputs.share_to",
+            "subject": "outputs.share_subject",
+            "attachments": "outputs.share_attachments"
+          }
+        }
+      ]
+    }
+  }
+}

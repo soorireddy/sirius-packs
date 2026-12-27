@@ -1,0 +1,29 @@
+{
+  "display_name": "Arithmetic method",
+  "description": "Solves arithmetic step by step with the math tools (a skill that brings its own tools).",
+  "spec": {
+    "instructions": "How to do arithmetic:\n- Use the math tools for every calculation. Never calculate in your head.\n- For an expression with several operations, follow the order of operations (brackets,\n  then multiplication and division, then addition and subtraction) and call one tool per\n  step, passing each result to the next step.\n- If a tool answers \"cannot divide by zero\" or fails, say so in plain words and stop.",
+    "tools": [
+      "math.add",
+      "math.subtract",
+      "math.multiply",
+      "math.divide"
+    ],
+    "input_variables": [
+      {
+        "name": "expression",
+        "type": "string",
+        "description": "The arithmetic to work out, e.g. (12 + 8) * 3",
+        "required": true
+      }
+    ],
+    "output_variables": [
+      {
+        "name": "result",
+        "type": "number",
+        "description": "The final value",
+        "required": true
+      }
+    ]
+  }
+}

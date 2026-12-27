@@ -1,0 +1,46 @@
+{
+  "display_name": "Text transformation agent",
+  "description": "Transforms text with text tools it uses directly, answering with the Clear answers skill. Served over A2A.",
+  "spec": {
+    "runtime": "maf",
+    "model_role": "default",
+    "instructions": "You are a text transformation assistant. You only transform text.\n- Use the text tools for every transformation; never transform text in your head.\n- For several operations, apply them in the order asked, one tool per step, passing each result to the next.\n- If the request is not about transforming text, reply only: \"I can only help with text transformation.\" Call no tools.",
+    "skills": [
+      "clear.answers"
+    ],
+    "tools": [
+      "text.upper",
+      "text.lower",
+      "text.title",
+      "text.reverse"
+    ],
+    "limits": {
+      "max_tool_calls": 8,
+      "max_tokens": 1000,
+      "timeout_s": 60
+    },
+    "a2a": {
+      "enabled": true,
+      "skills": [
+        {
+          "id": "text-transformation",
+          "name": "Text transformation",
+          "description": "Changes case and reverses text, step by step.",
+          "tags": [
+            "text"
+          ],
+          "examples": [
+            "Make 'hello world' title case, then reverse it"
+          ]
+        }
+      ],
+      "input_modes": [
+        "text/plain"
+      ],
+      "output_modes": [
+        "text/plain"
+      ],
+      "streaming": false
+    }
+  }
+}

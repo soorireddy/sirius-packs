@@ -1,0 +1,56 @@
+{
+  "description": "Reads the schedule of values into one row per location: address, construction, occupancy, protection and insured values.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "sov-extraction",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Extract SOV",
+      "icon": "table",
+      "color": "teal",
+      "subflow": "Extract SOV",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "fields",
+          "kind": "extraction-review",
+          "title": "Schedule of values",
+          "props": {},
+          "bind": {
+            "sections": "outputs.fields",
+            "versions": "outputs.fields_versions"
+          }
+        }
+      ]
+    }
+  }
+}

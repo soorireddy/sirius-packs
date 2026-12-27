@@ -1,0 +1,93 @@
+{
+  "description": "Closes clearance: compiles the clearance report, the validated data set and the open points risk assessment has to know.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "clearance-summary",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "End Submission Clearance",
+      "icon": "clipboard-check",
+      "color": "amber",
+      "subflow": "End Submission Clearance",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "facts",
+          "kind": "key-facts",
+          "props": {},
+          "bind": {
+            "items": "outputs.facts"
+          }
+        },
+        {
+          "id": "files",
+          "kind": "documents",
+          "title": "Clearance outputs",
+          "props": {},
+          "bind": {
+            "files": "outputs.files"
+          }
+        },
+        {
+          "id": "decision",
+          "kind": "decision-card",
+          "title": "Close clearance",
+          "props": {
+            "prompt": "Send Summit Energy Partners to risk assessment?",
+            "options": [
+              {
+                "value": "proceed",
+                "label": "Proceed to risk assessment",
+                "tone": "success"
+              },
+              {
+                "value": "hold",
+                "label": "Hold for information",
+                "tone": "warning",
+                "needsRationale": true
+              },
+              {
+                "value": "decline",
+                "label": "Decline",
+                "tone": "danger",
+                "needsRationale": true
+              }
+            ]
+          },
+          "bind": {
+            "recommended": "outputs.decision"
+          }
+        }
+      ]
+    }
+  }
+}

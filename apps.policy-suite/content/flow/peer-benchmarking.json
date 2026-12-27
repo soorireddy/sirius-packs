@@ -1,0 +1,123 @@
+{
+  "description": "Compares rate, losses and protection with similar bound accounts to show whether this risk is better or worse than its peers.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "peer-benchmarking",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Benchmarking",
+      "icon": "chart-column",
+      "color": "blue",
+      "subflow": "Benchmarking",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "kpis",
+          "kind": "kpi-cards",
+          "props": {},
+          "bind": {
+            "items": "outputs.kpis"
+          }
+        },
+        {
+          "id": "summary",
+          "kind": "ai-note",
+          "props": {},
+          "bind": {
+            "text": "outputs.summary",
+            "confidence": "outputs.summary_confidence"
+          }
+        },
+        {
+          "id": "rates",
+          "kind": "chart",
+          "title": "Rate distribution",
+          "subtitle": "48 peers · this submission highlighted",
+          "span": "half",
+          "props": {
+            "type": "column",
+            "label": "Rate distribution of 48 peers",
+            "category": "rate",
+            "series": [
+              {
+                "field": "peers",
+                "label": "Peers"
+              }
+            ]
+          },
+          "bind": {
+            "data": "outputs.rates",
+            "highlight": "outputs.rates_highlight"
+          }
+        },
+        {
+          "id": "position",
+          "kind": "record-grid",
+          "title": "Position vs peers",
+          "span": "half",
+          "props": {
+            "search": false,
+            "columns": [
+              {
+                "key": "metric",
+                "label": "Metric"
+              },
+              {
+                "key": "submission",
+                "label": "Submission",
+                "align": "end"
+              },
+              {
+                "key": "peer",
+                "label": "Peer median",
+                "align": "end"
+              },
+              {
+                "key": "position",
+                "label": "Position",
+                "type": "tone",
+                "tones": {
+                  "Favorable": "success",
+                  "In line": "info",
+                  "Unfavorable": "danger"
+                }
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.position"
+          }
+        }
+      ]
+    }
+  }
+}

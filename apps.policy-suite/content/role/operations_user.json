@@ -1,0 +1,21 @@
+{
+  "permissions": [
+    "ai.agent.run",
+    "ai.catalog.read",
+    "ai.workflow.run",
+    "analytics.read",
+    "email.inbox.read",
+    "event.catalog.read",
+    "event.delivery.read",
+    "event.delivery.retry",
+    "event.occurrence.read",
+    "event.stream.read",
+    "page.read",
+    "playbook.run.read",
+    "playbook.run.write",
+    "review.task.read",
+    "review.task.write",
+    "task.record.read",
+    "task.record.write"
+  ]
+}

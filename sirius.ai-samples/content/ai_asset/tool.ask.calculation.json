@@ -1,0 +1,27 @@
+{
+  "display_name": "Ask the calculation agent",
+  "description": "Sends an arithmetic request to the Calculation agent and returns its answer.",
+  "spec": {
+    "executor": {
+      "type": "agent",
+      "agent": "calculation",
+      "remote": false
+    },
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "string",
+          "description": "The request for the agent"
+        }
+      },
+      "required": [
+        "input"
+      ]
+    },
+    "output_schema": {
+      "type": "string"
+    },
+    "timeout_ms": 90000
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "name": "Catastrophe Modelling",
+  "description": "Runs the catastrophe model on the geocoded schedule: average annual loss and probable maximum loss by peril.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "cat-model-run",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Catastrophe Modelling",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "meta",
+            "type": "list",
+            "value": "vars.meta",
+            "description": "Items"
+          },
+          {
+            "name": "kpis",
+            "type": "list",
+            "value": "vars.kpis",
+            "description": "Items"
+          },
+          {
+            "name": "summary",
+            "type": "string",
+            "value": "vars.summary",
+            "description": "Summary"
+          },
+          {
+            "name": "summary_confidence",
+            "type": "number",
+            "value": "vars.summary_confidence",
+            "description": "Confidence (0-100)"
+          },
+          {
+            "name": "ep",
+            "type": "list",
+            "value": "vars.ep",
+            "description": "Exceedance probability curve: chart data"
+          },
+          {
+            "name": "aal",
+            "type": "list",
+            "value": "vars.aal",
+            "description": "Average annual loss by peril: chart data"
+          },
+          {
+            "name": "top",
+            "type": "list",
+            "value": "vars.top",
+            "description": "Locations driving the loss: records"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Prepare the model input",
+        "expression": "'Catastrophe Modelling: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "meta",
+        "type": "list",
+        "default": [
+          {
+            "label": "Model",
+            "value": "Vendor cat model v23 · US perils"
+          },
+          {
+            "label": "Run",
+            "value": "CAT-2026-0927-114"
+          },
+          {
+            "label": "Run date",
+            "value": "2026-09-27 11:42"
+          },
+          {
+            "label": "Settings",
+            "value": "Demand surge on · storm surge on"
+          },
+          {
+            "label": "Locations modelled",
+            "value": "14 of 14 (geocoded)"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "kpis",
+        "type": "list",
+        "default": [
+          {
+            "label": "Average annual loss",
+            "value": "USD 1.84M",
+            "delta": "all perils"
+          },
+          {
+            "label": "1-in-100 OEP",
+            "value": "USD 38.6M",
+            "delta": "limit USD 50M",
+            "tone": "success"
+          },
+          {
+            "label": "1-in-250 OEP",
+            "value": "USD 61.2M",
+            "delta": "exceeds limit",
+            "tone": "danger"
+          },
+          {
+            "label": "Hurricane share",
+            "value": "61%",
+            "tone": "warning"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "summary",
+        "type": "string",
+        "default": "Hurricane drives 61% of the expected cat loss, almost all from Houston, Lake Charles and Corpus Christi. A 1-in-100 year event would cost about USD 38.6M, below the USD 50M limit. The biggest single lever is a named-storm sublimit on the Gulf Coast sites.",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "summary_confidence",
+        "type": "number",
+        "default": 90,
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "ep",
+        "type": "list",
+        "default": [
+          {
+            "period": "1-in-10",
+            "oep": 8.2,
+            "aep": 10.1
+          },
+          {
+            "period": "1-in-25",
+            "oep": 16.4,
+            "aep": 19.3
+          },
+          {
+            "period": "1-in-50",
+            "oep": 26.1,
+            "aep": 29.8
+          },
+          {
+            "period": "1-in-100",
+            "oep": 38.6,
+            "aep": 42.7
+          },
+          {
+            "period": "1-in-250",
+            "oep": 61.2,
+            "aep": 66
+          },
+          {
+            "period": "1-in-500",
+            "oep": 78.4,
+            "aep": 84.1
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "aal",
+        "type": "list",
+        "default": [
+          {
+            "peril": "Earthquake",
+            "aal": 22
+          },
+          {
+            "peril": "Wildfire",
+            "aal": 86
+          },
+          {
+            "peril": "Flood",
+            "aal": 214
+          },
+          {
+            "peril": "Severe storm / hail",
+            "aal": 398
+          },
+          {
+            "peril": "Hurricane",
+            "aal": 1120
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "top",
+        "type": "list",
+        "default": [
+          {
+            "id": "Houston terminal",
+            "location": "Houston terminal",
+            "peril": "Hurricane / surge",
+            "aal": "USD 612K",
+            "pml": "USD 14.9M",
+            "share": 39
+          },
+          {
+            "id": "Lake Charles facility",
+            "location": "Lake Charles facility",
+            "peril": "Hurricane / flood",
+            "aal": "USD 398K",
+            "pml": "USD 9.2M",
+            "share": 24
+          },
+          {
+            "id": "Corpus Christi yard",
+            "location": "Corpus Christi yard",
+            "peril": "Hurricane",
+            "aal": "USD 286K",
+            "pml": "USD 6.4M",
+            "share": 17
+          },
+          {
+            "id": "Tulsa distribution",
+            "location": "Tulsa distribution",
+            "peril": "Hail / tornado",
+            "aal": "USD 142K",
+            "pml": "USD 3.1M",
+            "share": 8
+          },
+          {
+            "id": "Grand Junction plant",
+            "location": "Grand Junction plant",
+            "peril": "Wildfire",
+            "aal": "USD 86K",
+            "pml": "USD 2.3M",
+            "share": 6
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

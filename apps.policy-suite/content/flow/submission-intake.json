@@ -1,0 +1,73 @@
+{
+  "description": "Registers a new submission from the broker: classifies the email, stores its files and opens the submission case with the insured, broker and effective date.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "submission-intake",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Initiate Submission Request",
+      "icon": "inbox",
+      "color": "amber",
+      "subflow": "Initiate Submission Request",
+      "completion": "automatic",
+      "blocks": [
+        {
+          "id": "facts",
+          "kind": "key-facts",
+          "props": {},
+          "bind": {
+            "items": "outputs.facts"
+          }
+        },
+        {
+          "id": "documents",
+          "kind": "documents",
+          "title": "Submission content",
+          "props": {},
+          "bind": {
+            "files": "outputs.documents",
+            "message": "outputs.documents_message"
+          }
+        },
+        {
+          "id": "history",
+          "kind": "timeline",
+          "title": "Intake history",
+          "props": {},
+          "bind": {
+            "entries": "outputs.history"
+          }
+        }
+      ]
+    }
+  }
+}

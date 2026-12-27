@@ -1,0 +1,12 @@
+{
+  "values": {
+    "port": "case_system",
+    "adapter": "servicenow",
+    "config": {
+      "base_url": "http://localhost:8099",
+      "auth_profile": "dev-servicenow-oauth"
+    },
+    "enabled": false,
+    "priority": 0
+  }
+}

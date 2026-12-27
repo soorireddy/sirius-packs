@@ -1,0 +1,34 @@
+{
+  "display_name": "Divide numbers",
+  "description": "Divides a by b and returns the quotient (a / b); says so when b is zero. No code: a CEL expression.",
+  "spec": {
+    "executor": {
+      "type": "expression",
+      "expression": "input.b == 0 ? \"cannot divide by zero\" : input.a / input.b"
+    },
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "number",
+          "description": "The first number"
+        },
+        "b": {
+          "type": "number",
+          "description": "The second number"
+        }
+      },
+      "required": [
+        "a",
+        "b"
+      ]
+    },
+    "output_schema": {
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "timeout_ms": 5000
+  }
+}

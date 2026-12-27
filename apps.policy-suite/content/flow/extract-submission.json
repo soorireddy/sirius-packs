@@ -1,0 +1,304 @@
+{
+  "name": "Extract Submission",
+  "description": "Reads the application, statement of values and loss runs into submission fields, each with its source and confidence, so the underwriter corrects only what is uncertain.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "submission-extraction",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Extract Submission",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "summary",
+            "type": "string",
+            "value": "vars.summary",
+            "description": "Summary"
+          },
+          {
+            "name": "summary_confidence",
+            "type": "number",
+            "value": "vars.summary_confidence",
+            "description": "Confidence (0-100)"
+          },
+          {
+            "name": "fields",
+            "type": "list",
+            "value": "vars.fields",
+            "description": "Extracted fields: sections"
+          },
+          {
+            "name": "fields_versions",
+            "type": "list",
+            "value": "vars.fields_versions",
+            "description": "Extracted fields: versions"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Collect the submission documents",
+        "expression": "'Extract Submission: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "summary",
+        "type": "string",
+        "default": "Extracted 16 fields from 3 documents. Broker name, currency and effective date read below 80% confidence; the currency (CAD) conflicts with the US mailing address.",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "summary_confidence",
+        "type": "number",
+        "default": 81,
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "fields",
+        "type": "list",
+        "default": [
+          {
+            "name": "Broker Details",
+            "fields": [
+              {
+                "id": "broker",
+                "label": "Broker Name",
+                "value": "Arthur J. Gallagher",
+                "confidence": 63,
+                "source": "Email signature"
+              }
+            ]
+          },
+          {
+            "name": "Common Info",
+            "fields": [
+              {
+                "id": "currency",
+                "label": "Currency",
+                "value": "CAD",
+                "confidence": 67,
+                "source": "ACORD 125 p1"
+              },
+              {
+                "id": "insured",
+                "label": "Insured Name",
+                "value": "Summit Energy Partners",
+                "confidence": 83,
+                "source": "ACORD 125 p1"
+              },
+              {
+                "id": "effective",
+                "label": "Effective Date",
+                "value": "2026-10-01",
+                "confidence": 67,
+                "source": "Email body"
+              }
+            ]
+          },
+          {
+            "name": "Coverage Details",
+            "fields": [
+              {
+                "id": "lob",
+                "label": "Line of Business",
+                "value": "Aviation",
+                "confidence": 84,
+                "source": "ACORD 125 p2"
+              },
+              {
+                "id": "limit",
+                "label": "Limit of Liability",
+                "value": "CAD 5,000,000",
+                "confidence": 91,
+                "source": "ACORD 125 p3"
+              },
+              {
+                "id": "deductible",
+                "label": "Deductible",
+                "value": null,
+                "confidence": 0
+              }
+            ]
+          },
+          {
+            "name": "Insured Details",
+            "fields": [
+              {
+                "id": "fein",
+                "label": "FEIN",
+                "value": "84-2231907",
+                "confidence": 95,
+                "source": "ACORD 125 p1"
+              },
+              {
+                "id": "address",
+                "label": "Mailing Address",
+                "value": "3400 Energy Plaza, Suite 1200, Denver, CO 80202",
+                "confidence": 88,
+                "source": "ACORD 125 p1"
+              },
+              {
+                "id": "sic",
+                "label": "SIC Code",
+                "value": "4911 – Electric Services",
+                "confidence": 72,
+                "source": "ACORD 125 p2"
+              }
+            ]
+          },
+          {
+            "name": "Location",
+            "fields": [
+              {
+                "id": "primary",
+                "label": "Primary Location",
+                "value": "Denver, CO",
+                "confidence": 93,
+                "source": "SOV row 1"
+              },
+              {
+                "id": "count",
+                "label": "Number of Locations",
+                "value": "14",
+                "confidence": 79,
+                "source": "SOV"
+              },
+              {
+                "id": "tiv",
+                "label": "Total Insured Value",
+                "value": "CAD 212,400,000",
+                "confidence": 81,
+                "source": "SOV total"
+              }
+            ]
+          },
+          {
+            "name": "Loss History",
+            "fields": [
+              {
+                "id": "period",
+                "label": "Loss Runs Period",
+                "value": "2021–2026",
+                "confidence": 90,
+                "source": "Loss runs p1"
+              },
+              {
+                "id": "incurred",
+                "label": "Total Incurred",
+                "value": "CAD 1,184,000",
+                "confidence": 76,
+                "source": "Loss runs p4"
+              },
+              {
+                "id": "open",
+                "label": "Open Claims",
+                "value": "2",
+                "confidence": 86,
+                "source": "Loss runs p4"
+              }
+            ]
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "fields_versions",
+        "type": "list",
+        "default": [
+          "V3",
+          "V2",
+          "V1"
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

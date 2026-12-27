@@ -1,0 +1,80 @@
+{
+  "description": "Evaluates the risk against the underwriting guidelines, rule by rule: what passes, what fails and what needs a referral.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "guideline-evaluation",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Underwriting Guidelines",
+      "icon": "book-open",
+      "color": "blue",
+      "subflow": "Underwriting Guidelines",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "header",
+          "kind": "activity-header",
+          "props": {
+            "name": "Guidelines",
+            "actions": [
+              {
+                "id": "refer",
+                "label": "Send to referral"
+              }
+            ]
+          },
+          "bind": {
+            "versions": "outputs.header",
+            "created": "outputs.header_created",
+            "trigger": "outputs.header_trigger"
+          }
+        },
+        {
+          "id": "findings",
+          "kind": "findings-list",
+          "title": "Guideline criteria",
+          "props": {
+            "resolutions": [
+              "Clause to be added",
+              "Accept with subjectivity",
+              "Refer to authority",
+              "Override with note"
+            ]
+          },
+          "bind": {
+            "findings": "outputs.findings"
+          }
+        }
+      ]
+    }
+  }
+}

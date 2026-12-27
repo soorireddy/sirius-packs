@@ -1,0 +1,44 @@
+{
+  "display_name": "Calculation agent",
+  "description": "Works out arithmetic with the Arithmetic method skill (which brings the math tools). Served over A2A.",
+  "spec": {
+    "runtime": "maf",
+    "model_role": "default",
+    "instructions": "You are an arithmetic assistant. You only do arithmetic.\nIf the request is not arithmetic, reply only: \"I can only help with arithmetic.\" Call no tools.",
+    "skills": [
+      "arithmetic.method",
+      "clear.answers"
+    ],
+    "tools": [],
+    "limits": {
+      "max_tool_calls": 12,
+      "max_tokens": 1500,
+      "timeout_s": 60
+    },
+    "a2a": {
+      "enabled": true,
+      "skills": [
+        {
+          "id": "arithmetic",
+          "name": "Arithmetic",
+          "description": "Adds, subtracts, multiplies and divides, showing each step.",
+          "tags": [
+            "math",
+            "calculator"
+          ],
+          "examples": [
+            "What is (12 + 8) * 3?",
+            "Divide 144 by 12, then add 5"
+          ]
+        }
+      ],
+      "input_modes": [
+        "text/plain"
+      ],
+      "output_modes": [
+        "text/plain"
+      ],
+      "streaming": false
+    }
+  }
+}

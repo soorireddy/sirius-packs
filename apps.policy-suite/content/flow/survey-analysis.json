@@ -1,0 +1,147 @@
+{
+  "description": "Reads risk surveys and aerial imagery into construction, occupancy, protection and exposure scores with open recommendations.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "survey-analysis",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Survey Results",
+      "icon": "camera",
+      "color": "blue",
+      "subflow": "Survey Results",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "facts",
+          "kind": "key-facts",
+          "props": {},
+          "bind": {
+            "items": "outputs.facts"
+          }
+        },
+        {
+          "id": "summary",
+          "kind": "ai-note",
+          "props": {},
+          "bind": {
+            "text": "outputs.summary"
+          }
+        },
+        {
+          "id": "cope",
+          "kind": "chart",
+          "title": "COPE scores",
+          "subtitle": "Against the peer average",
+          "span": "half",
+          "props": {
+            "type": "radar",
+            "label": "COPE scores against the peer average",
+            "category": "category",
+            "series": [
+              {
+                "field": "submission",
+                "label": "Submission",
+                "tone": "info"
+              },
+              {
+                "field": "peer",
+                "label": "Peer average",
+                "tone": "neutral"
+              }
+            ]
+          },
+          "bind": {
+            "data": "outputs.cope"
+          }
+        },
+        {
+          "id": "aerial",
+          "kind": "findings-list",
+          "title": "Aerial imagery findings",
+          "span": "half",
+          "props": {},
+          "bind": {
+            "findings": "outputs.aerial"
+          }
+        },
+        {
+          "id": "recommendations",
+          "kind": "record-grid",
+          "title": "Recommendations",
+          "props": {
+            "groupable": [
+              "priority",
+              "location"
+            ],
+            "rowActions": [
+              {
+                "id": "subjectivity",
+                "label": "Make subjectivity"
+              }
+            ],
+            "columns": [
+              {
+                "key": "id",
+                "label": "ID"
+              },
+              {
+                "key": "recommendation",
+                "label": "Recommendation"
+              },
+              {
+                "key": "location",
+                "label": "Location"
+              },
+              {
+                "key": "priority",
+                "label": "Priority",
+                "type": "tone",
+                "tones": {
+                  "High": "danger",
+                  "Medium": "warning",
+                  "Low": "info"
+                }
+              },
+              {
+                "key": "due",
+                "label": "Due"
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.recommendations"
+          }
+        }
+      ]
+    }
+  }
+}

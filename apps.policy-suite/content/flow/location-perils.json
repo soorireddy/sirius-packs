@@ -1,0 +1,126 @@
+{
+  "description": "Scores every insured location for flood, wind, hail, earthquake and wildfire, highest exposure first.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "location-perils",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Exposure Data",
+      "icon": "cloud-lightning",
+      "color": "blue",
+      "subflow": "Exposure Data",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "map",
+          "kind": "location-map",
+          "title": "Location map",
+          "subtitle": "14 locations · sized by TIV",
+          "props": {
+            "label": "Insured locations by TIV",
+            "legend": [
+              {
+                "tone": "info",
+                "label": "Low peril"
+              },
+              {
+                "tone": "warning",
+                "label": "Moderate peril"
+              },
+              {
+                "tone": "danger",
+                "label": "High peril"
+              }
+            ]
+          },
+          "bind": {
+            "points": "outputs.map"
+          }
+        },
+        {
+          "id": "locations",
+          "kind": "record-grid",
+          "title": "Schedule of locations",
+          "props": {
+            "details": true,
+            "exportable": true,
+            "columns": [
+              {
+                "key": "name",
+                "label": "Location"
+              },
+              {
+                "key": "city",
+                "label": "City"
+              },
+              {
+                "key": "tiv",
+                "label": "TIV $M",
+                "type": "number"
+              },
+              {
+                "key": "construction",
+                "label": "Construction"
+              },
+              {
+                "key": "year",
+                "label": "Built"
+              },
+              {
+                "key": "flood",
+                "label": "Flood",
+                "type": "number"
+              },
+              {
+                "key": "wind",
+                "label": "Wind",
+                "type": "number"
+              },
+              {
+                "key": "wildfire",
+                "label": "Wildfire",
+                "type": "number"
+              },
+              {
+                "key": "worst",
+                "label": "Highest peril"
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.locations"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -83,7 +83,7 @@
       },
       {
         "label": "Summary",
-        "max_length": 4000,
+        "max_length": 2000,
         "name": "summary",
         "type": "text"
       },

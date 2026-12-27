@@ -1,0 +1,77 @@
+{
+  "description": "Checks the bind requirements, issues the policy with its documents and confirms the bind to the broker.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "bind-policy",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Bind Details",
+      "icon": "stamp",
+      "color": "purple",
+      "subflow": "Bind Details",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "checks",
+          "kind": "checklist",
+          "title": "Required to issue the binder",
+          "span": "half",
+          "props": {},
+          "bind": {
+            "items": "outputs.checks"
+          }
+        },
+        {
+          "id": "bind",
+          "kind": "record-form",
+          "title": "Bind details",
+          "span": "half",
+          "props": {
+            "saveLabel": "Bind policy"
+          },
+          "bind": {
+            "fields": "outputs.bind"
+          }
+        },
+        {
+          "id": "documents",
+          "kind": "documents",
+          "title": "Documents",
+          "props": {},
+          "bind": {
+            "files": "outputs.documents"
+          }
+        }
+      ]
+    }
+  }
+}

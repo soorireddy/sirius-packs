@@ -1,0 +1,237 @@
+{
+  "name": "Capacity management",
+  "description": "Shows zone capacity before and after this risk at the proposed line, and what to do when a limit would be passed.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "capacity-check",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Capacity management",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "chart",
+            "type": "list",
+            "value": "vars.chart",
+            "description": "Capacity by peril zone: chart data"
+          },
+          {
+            "name": "rows",
+            "type": "list",
+            "value": "vars.rows",
+            "description": "After this risk at the selected line: records"
+          },
+          {
+            "name": "line",
+            "type": "list",
+            "value": "vars.line",
+            "description": "Line to write: options"
+          },
+          {
+            "name": "line_value",
+            "type": "string",
+            "value": "vars.line_value",
+            "description": "Line to write: the value"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Read the zone capacity",
+        "expression": "'Capacity management: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "chart",
+        "type": "list",
+        "default": [
+          {
+            "zone": "Gulf Coast hurricane",
+            "used": 198,
+            "risk": 37.5,
+            "free": 14.5
+          },
+          {
+            "zone": "Plains hail / SCS",
+            "used": 96,
+            "risk": 19.950000000000003,
+            "free": 34.05
+          },
+          {
+            "zone": "Colorado wildfire",
+            "used": 41,
+            "risk": 8.325,
+            "free": 50.675
+          },
+          {
+            "zone": "Rockies & other",
+            "used": 88,
+            "risk": 37.5,
+            "free": 74.5
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "rows",
+        "type": "list",
+        "default": [
+          {
+            "id": "Gulf Coast hurricane",
+            "zone": "Gulf Coast hurricane",
+            "capacity": 250,
+            "used": 198,
+            "after": 235.5,
+            "utilisation": "94%",
+            "status": "Watch"
+          },
+          {
+            "id": "Plains hail / SCS",
+            "zone": "Plains hail / SCS",
+            "capacity": 150,
+            "used": 96,
+            "after": 116,
+            "utilisation": "77%",
+            "status": "Within"
+          },
+          {
+            "id": "Colorado wildfire",
+            "zone": "Colorado wildfire",
+            "capacity": 100,
+            "used": 41,
+            "after": 49.3,
+            "utilisation": "49%",
+            "status": "Within"
+          },
+          {
+            "id": "Rockies & other",
+            "zone": "Rockies & other",
+            "capacity": 200,
+            "used": 88,
+            "after": 125.5,
+            "utilisation": "63%",
+            "status": "Within"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "line",
+        "type": "list",
+        "default": [
+          {
+            "value": "100",
+            "label": "100% line",
+            "description": "Gulf Coast reaches 99% of capacity."
+          },
+          {
+            "value": "75",
+            "label": "75% line",
+            "badge": "Recommended",
+            "description": "Gulf Coast at 94%."
+          },
+          {
+            "value": "50",
+            "label": "50% line",
+            "description": "Gulf Coast at 89%."
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "line_value",
+        "type": "string",
+        "default": "75",
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

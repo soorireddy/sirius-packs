@@ -1,0 +1,283 @@
+{
+  "name": "Email received",
+  "description": "An email was stored (the email table's record created): ignore an auto-reply, end a duplicate, and turn a received email into its intake case (titled with its subject, read with Table Action), then mark it new (which starts classification); in parallel, save the case to the Aiven database and call the mock system.",
+  "sample": {
+    "table": "email",
+    "record_id": "00000000-0000-7000-8000-000000000001",
+    "action": "created",
+    "data": {
+      "status": "received",
+      "classification_status": "pending",
+      "extraction_status": "pending",
+      "intake_case_id": null,
+      "intake_case_number": null,
+      "correlation_id": "00000000-0000-7000-8000-000000000003",
+      "received_at": 1791900000000
+    },
+    "changed_fields": []
+  },
+  "design": {
+    "name": "email-received",
+    "variables": [
+      {
+        "name": "accepted_status",
+        "type": "string",
+        "default": "new",
+        "description": "The status an accepted email gets (new starts classification). A flow variable: steps read it as vars.accepted_status."
+      }
+    ],
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "record_created",
+        "label": "Email stored",
+        "table": "email",
+        "x": 373,
+        "y": 126
+      },
+      {
+        "id": "is_received",
+        "kind": "condition",
+        "label": "Received?",
+        "expression": "event.data.status == 'received'",
+        "x": 373,
+        "y": 217
+      },
+      {
+        "id": "read",
+        "kind": "record",
+        "label": "Read email",
+        "table": "email",
+        "operation": "read",
+        "record_ref": "event.record_id",
+        "x": 264,
+        "y": 306
+      },
+      {
+        "id": "fan_out",
+        "kind": "fork",
+        "label": "Fan out",
+        "x": 200,
+        "y": 400
+      },
+      {
+        "id": "attachments",
+        "kind": "record",
+        "label": "Read attachments",
+        "table": "document",
+        "operation": "lookup",
+        "values": {
+          "email_id": "event.record_id"
+        },
+        "x": 848,
+        "y": 496
+      },
+      {
+        "id": "attachments_failed",
+        "kind": "end",
+        "label": "Attachments failed, ignored",
+        "x": 952,
+        "y": 592
+      },
+      {
+        "id": "call_mock",
+        "kind": "connector",
+        "label": "Call mock",
+        "action": "mock.post",
+        "values": {
+          "body": "{'email_id': event.record_id, 'correlation_id': event.data.correlation_id, 'comments': 'Email received', 'sender': outputs.read.data.sender, 'subject': outputs.read.data.subject, 'body': outputs.read.data.body_text, 'attachment_count': outputs.attachments.count, 'attachments': outputs.attachments.records.map(d, {'document_id': d.id, 'file_name': d.data.file_name, 'content_type': d.data.content_type, 'size_bytes': d.data.size_bytes})}"
+        },
+        "x": 768,
+        "y": 592
+      },
+      {
+        "id": "mock_called",
+        "kind": "end",
+        "label": "Mock called",
+        "x": 672,
+        "y": 688
+      },
+      {
+        "id": "mock_failed",
+        "kind": "end",
+        "label": "Mock failed, ignored",
+        "x": 880,
+        "y": 688
+      },
+      {
+        "id": "create",
+        "kind": "record",
+        "label": "Create intake case",
+        "table": "intake_case",
+        "operation": "create",
+        "values": {
+          "email_id": "event.record_id",
+          "short_description": "outputs.read.data.subject"
+        },
+        "x": 128,
+        "y": 496
+      },
+      {
+        "id": "mark_new",
+        "kind": "record",
+        "label": "Mark mail new",
+        "table": "email",
+        "operation": "update",
+        "record_ref": "event.record_id",
+        "values": {
+          "status": "vars.accepted_status"
+        },
+        "x": 64,
+        "y": 592
+      },
+      {
+        "id": "done",
+        "kind": "end",
+        "label": "Accepted",
+        "x": -8,
+        "y": 688
+      },
+      {
+        "id": "is_duplicate",
+        "kind": "condition",
+        "label": "Duplicate?",
+        "expression": "event.data.status == 'duplicate'",
+        "x": 617,
+        "y": 308
+      },
+      {
+        "id": "duplicate",
+        "kind": "end",
+        "label": "Duplicate",
+        "x": 546,
+        "y": 412
+      },
+      {
+        "id": "ignored",
+        "kind": "end",
+        "label": "Auto-reply ignored",
+        "x": 709,
+        "y": 406
+      },
+      {
+        "id": "not_created",
+        "kind": "end",
+        "label": "Intake case not created",
+        "x": 224,
+        "y": 600
+      },
+      {
+        "id": "not_marked",
+        "kind": "end",
+        "label": "Status not changed",
+        "x": 136,
+        "y": 688
+      },
+      {
+        "id": "not_read",
+        "kind": "end",
+        "label": "Email not readable",
+        "x": 376,
+        "y": 400
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-received",
+        "source": "start",
+        "target": "is_received"
+      },
+      {
+        "id": "received-read",
+        "source": "is_received",
+        "target": "read",
+        "label": "Received"
+      },
+      {
+        "id": "received-other",
+        "source": "is_received",
+        "target": "is_duplicate",
+        "outcome": "failure",
+        "label": "Other"
+      },
+      {
+        "id": "duplicate-end",
+        "source": "is_duplicate",
+        "target": "duplicate",
+        "label": "Duplicate"
+      },
+      {
+        "id": "duplicate-ignore",
+        "source": "is_duplicate",
+        "target": "ignored",
+        "outcome": "failure",
+        "label": "Auto-reply"
+      },
+      {
+        "id": "create-mark",
+        "source": "create",
+        "target": "mark_new"
+      },
+      {
+        "id": "create-failed",
+        "source": "create",
+        "target": "not_created",
+        "outcome": "failure"
+      },
+      {
+        "id": "mark-done",
+        "source": "mark_new",
+        "target": "done"
+      },
+      {
+        "id": "mark-failed",
+        "source": "mark_new",
+        "target": "not_marked",
+        "outcome": "failure"
+      },
+      {
+        "id": "read-failed",
+        "source": "read",
+        "target": "not_read",
+        "outcome": "failure"
+      },
+      {
+        "id": "read-fan_out",
+        "source": "read",
+        "target": "fan_out"
+      },
+      {
+        "id": "fan_out-create",
+        "source": "fan_out",
+        "target": "create"
+      },
+      {
+        "id": "fan_out-attachments",
+        "source": "fan_out",
+        "target": "attachments"
+      },
+      {
+        "id": "attachments-mock",
+        "source": "attachments",
+        "target": "call_mock"
+      },
+      {
+        "id": "attachments-failed",
+        "source": "attachments",
+        "target": "attachments_failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "mock-called",
+        "source": "call_mock",
+        "target": "mock_called"
+      },
+      {
+        "id": "mock-failed",
+        "source": "call_mock",
+        "target": "mock_failed",
+        "outcome": "failure"
+      }
+    ]
+  }
+}

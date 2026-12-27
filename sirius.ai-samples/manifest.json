@@ -1,0 +1,16 @@
+{
+  "id": "sirius.ai-samples",
+  "layer": "domain",
+  "modules": {
+    "ai": ">=0.0.26",
+    "builder": ">=0.0.26",
+    "core": ">=0.0.26"
+  },
+  "name": "AI samples",
+  "packs": [
+    "sirius.ai-starter",
+    "sirius.builder-starter"
+  ],
+  "summary": "Working AI Studio samples: math and text tools, the skills that use them, the Calculation, Text transformation and Assistant desk agents, and the Arithmetic workflow that runs the Calculation agent on an event.",
+  "version": "1.0.0"
+}

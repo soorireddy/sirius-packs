@@ -1,0 +1,79 @@
+{
+  "description": "Scores the carrier's products against the risk and the requested terms and recommends the best fit.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "product-fit",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Product Selection Details",
+      "icon": "package",
+      "color": "purple",
+      "subflow": "Product Selection Details",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "products",
+          "kind": "option-cards",
+          "title": "Products",
+          "props": {},
+          "bind": {
+            "options": "outputs.products",
+            "value": "outputs.products_value"
+          }
+        },
+        {
+          "id": "compare",
+          "kind": "quote-options",
+          "title": "Coverage comparison",
+          "props": {},
+          "bind": {
+            "options": "outputs.compare",
+            "attributes": "outputs.compare_attributes",
+            "selected": "outputs.compare_selected"
+          }
+        },
+        {
+          "id": "addons",
+          "kind": "option-cards",
+          "title": "Add-ons",
+          "props": {
+            "multiple": true
+          },
+          "bind": {
+            "options": "outputs.addons",
+            "value": "outputs.addons_value"
+          }
+        }
+      ]
+    }
+  }
+}

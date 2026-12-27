@@ -1,0 +1,16 @@
+{
+  "id": "sirius.email-intake",
+  "layer": "domain",
+  "modules": {
+    "builder": ">=0.0.26",
+    "core": ">=0.0.26",
+    "intake": ">=0.0.26"
+  },
+  "name": "Email intake",
+  "packs": [
+    "sirius.builder-starter",
+    "sirius.intake-starter"
+  ],
+  "summary": "The flows that run an intake mailbox: an email arriving, classified (or not), reviewed by a person when needed, its documents extracted, and a task when extraction fails.",
+  "version": "1.0.0"
+}

@@ -1,0 +1,295 @@
+{
+  "name": "Fraud Detection",
+  "description": "Looks for signs of misrepresentation across identity, documents, claims, imagery and broker patterns, with the reason for each signal.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "fraud-signals",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Fraud Detection",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "summary",
+            "type": "string",
+            "value": "vars.summary",
+            "description": "Summary"
+          },
+          {
+            "name": "summary_confidence",
+            "type": "number",
+            "value": "vars.summary_confidence",
+            "description": "Confidence (0-100)"
+          },
+          {
+            "name": "signals",
+            "type": "list",
+            "value": "vars.signals",
+            "description": "Signals: findings"
+          },
+          {
+            "name": "decision",
+            "type": "string",
+            "value": "vars.decision",
+            "description": "Recommended choice"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Collect the signals",
+        "expression": "'Fraud Detection: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "summary",
+        "type": "string",
+        "default": "No indicators of misrepresentation in identity, claims or imagery. One flag needs follow-up: TIV increased 12% with two new locations shortly before submission. This is more likely an acquisition than fraud, but request supporting documents before binding.",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "summary_confidence",
+        "type": "number",
+        "default": 88,
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "signals",
+        "type": "list",
+        "default": [
+          {
+            "id": "f1",
+            "title": "Identity and registry match",
+            "detail": "FEIN, legal name and address match the state registry and D&B.",
+            "result": "pass",
+            "evidence": [
+              {
+                "label": "Evidence 1",
+                "value": "Legal name, FEIN 84-2231907 and HQ address verified."
+              },
+              {
+                "label": "Evidence 2",
+                "value": "Business active since 2009; no name changes in 5 years."
+              },
+              {
+                "label": "Source",
+                "value": "State registry · D&B"
+              }
+            ]
+          },
+          {
+            "id": "f2",
+            "title": "Material change vs prior term",
+            "detail": "TIV up 12% and 2 locations added 9 days before submission.",
+            "result": "fail",
+            "evidence": [
+              {
+                "label": "Evidence 1",
+                "value": "TIV rose from USD 189.6M (expiring) to USD 212.4M."
+              },
+              {
+                "label": "Evidence 2",
+                "value": "Grand Junction plant and Pueblo yard added; no capex or purchase evidence supplied."
+              },
+              {
+                "label": "Evidence 3",
+                "value": "Ask the broker for acquisition documents or appraisals."
+              },
+              {
+                "label": "Source",
+                "value": "Expiring SOV vs current SOV"
+              }
+            ]
+          },
+          {
+            "id": "f3",
+            "title": "Document timing",
+            "detail": "SOV edited after the first submission email.",
+            "result": "refer",
+            "evidence": [
+              {
+                "label": "Evidence 1",
+                "value": "summit_energy_partners_sov_updated.csv last modified 2026-07-16 23:48, one day after the original submission."
+              },
+              {
+                "label": "Evidence 2",
+                "value": "Values changed in 6 rows; changes increase TIV, which lowers the fraud concern."
+              },
+              {
+                "label": "Source",
+                "value": "Document metadata"
+              }
+            ]
+          },
+          {
+            "id": "f4",
+            "title": "Entity link analysis",
+            "detail": "No shared addresses, phones or officers with watch-listed entities.",
+            "result": "pass",
+            "evidence": [
+              {
+                "label": "Evidence 1",
+                "value": "Graph search across 3 related entities and 2 officers returned no SIU links."
+              },
+              {
+                "label": "Source",
+                "value": "Entity graph"
+              }
+            ]
+          },
+          {
+            "id": "f5",
+            "title": "Prior claims velocity",
+            "detail": "7 claims in 5 years, in line with the Energy peer group.",
+            "result": "pass",
+            "evidence": [
+              {
+                "label": "Evidence 1",
+                "value": "Claim frequency 1.4 per year vs peer median 1.6."
+              },
+              {
+                "label": "Evidence 2",
+                "value": "No claims within 60 days of inception or renewal."
+              },
+              {
+                "label": "Source",
+                "value": "Loss runs 2021–2026"
+              }
+            ]
+          },
+          {
+            "id": "f6",
+            "title": "Image provenance",
+            "detail": "42 survey photos show no signs of manipulation.",
+            "result": "pass",
+            "evidence": [
+              {
+                "label": "Evidence 1",
+                "value": "EXIF dates and GPS match survey dates and locations."
+              },
+              {
+                "label": "Evidence 2",
+                "value": "No duplicate images found in the claims image library."
+              },
+              {
+                "label": "Source",
+                "value": "Survey photo set"
+              }
+            ]
+          },
+          {
+            "id": "f7",
+            "title": "Broker pattern",
+            "detail": "Broker submission pattern is normal for this segment.",
+            "result": "pass",
+            "evidence": [
+              {
+                "label": "Evidence 1",
+                "value": "Marsh McLennan: 214 submissions in 12 months; hit ratio 29%."
+              },
+              {
+                "label": "Source",
+                "value": "Broker book of business"
+              }
+            ]
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "decision",
+        "type": "string",
+        "default": "clear_followup",
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

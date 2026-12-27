@@ -1,0 +1,67 @@
+{
+  "description": "Puts every corrected, missing or low-confidence field in front of a person to confirm before the submission moves to risk assessment.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "data-review",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Confirm Data Review",
+      "icon": "file-search",
+      "color": "amber",
+      "subflow": "Confirm Data Review",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "review",
+          "kind": "extraction-review",
+          "title": "Fields to confirm",
+          "span": "two-thirds",
+          "props": {},
+          "bind": {
+            "sections": "outputs.review",
+            "versions": "outputs.review_versions"
+          }
+        },
+        {
+          "id": "history",
+          "kind": "timeline",
+          "title": "Change history",
+          "span": "third",
+          "props": {},
+          "bind": {
+            "entries": "outputs.history"
+          }
+        }
+      ]
+    }
+  }
+}

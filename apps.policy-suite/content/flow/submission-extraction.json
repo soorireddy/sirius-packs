@@ -1,0 +1,67 @@
+{
+  "description": "Reads the application, statement of values and loss runs into submission fields, each with its source and confidence, so the underwriter corrects only what is uncertain.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "submission-extraction",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Extract Submission",
+      "icon": "scan-text",
+      "color": "amber",
+      "subflow": "Extract Submission",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "summary",
+          "kind": "ai-note",
+          "props": {
+            "title": "Extraction summary"
+          },
+          "bind": {
+            "text": "outputs.summary",
+            "confidence": "outputs.summary_confidence"
+          }
+        },
+        {
+          "id": "fields",
+          "kind": "extraction-review",
+          "title": "Extracted fields",
+          "props": {},
+          "bind": {
+            "sections": "outputs.fields",
+            "versions": "outputs.fields_versions"
+          }
+        }
+      ]
+    }
+  }
+}

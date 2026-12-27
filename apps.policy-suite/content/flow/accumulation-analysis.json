@@ -1,0 +1,117 @@
+{
+  "description": "Finds insured value within one kilometre of each location and compares the accumulation with the portfolio limits.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "accumulation-analysis",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Concentration Analysis",
+      "icon": "layers",
+      "color": "teal",
+      "subflow": "Concentration Analysis",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "note",
+          "kind": "ai-note",
+          "props": {
+            "tone": "warning",
+            "title": "Accumulation"
+          },
+          "bind": {
+            "text": "outputs.note"
+          }
+        },
+        {
+          "id": "spots",
+          "kind": "chart",
+          "title": "Accumulation hot spots",
+          "subtitle": "TIV within 1 km against the limit, USD M",
+          "span": "half",
+          "props": {
+            "type": "bar",
+            "label": "Accumulation hot spots against limits",
+            "category": "spot",
+            "series": [
+              {
+                "field": "tiv",
+                "label": "TIV within 1 km",
+                "tone": "info"
+              },
+              {
+                "field": "limit",
+                "label": "Limit",
+                "tone": "neutral"
+              }
+            ]
+          },
+          "bind": {
+            "data": "outputs.spots"
+          }
+        },
+        {
+          "id": "nearby",
+          "kind": "record-grid",
+          "title": "Nearby insured risks",
+          "subtitle": "Houston terminal · 1 km",
+          "span": "half",
+          "props": {
+            "search": false,
+            "columns": [
+              {
+                "key": "insured",
+                "label": "Insured"
+              },
+              {
+                "key": "occupancy",
+                "label": "Occupancy"
+              },
+              {
+                "key": "distance",
+                "label": "Distance",
+                "align": "end"
+              },
+              {
+                "key": "tiv",
+                "label": "TIV",
+                "align": "end"
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.nearby"
+          }
+        }
+      ]
+    }
+  }
+}

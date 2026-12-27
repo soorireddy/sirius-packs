@@ -1,0 +1,66 @@
+{
+  "description": "Checks that every clearance activity finished, with its evidence attached, before the stage is signed off.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "clearance-qa",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Quality Assurance",
+      "icon": "list-checks",
+      "color": "amber",
+      "subflow": "Quality Assurance",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "note",
+          "kind": "ai-note",
+          "props": {
+            "title": "QA summary",
+            "tone": "info"
+          },
+          "bind": {
+            "text": "outputs.note"
+          }
+        },
+        {
+          "id": "checks",
+          "kind": "checklist",
+          "title": "Quality checks",
+          "props": {},
+          "bind": {
+            "items": "outputs.checks"
+          }
+        }
+      ]
+    }
+  }
+}

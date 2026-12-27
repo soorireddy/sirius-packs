@@ -1,0 +1,224 @@
+{
+  "name": "Risk Summary",
+  "description": "Closes risk assessment: brings the outcomes together in the risk report with a recommendation and its conditions.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "risk-summary",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Risk Summary",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "facts",
+            "type": "list",
+            "value": "vars.facts",
+            "description": "Items"
+          },
+          {
+            "name": "checks",
+            "type": "list",
+            "value": "vars.checks",
+            "description": "Required to complete this activity: items"
+          },
+          {
+            "name": "files",
+            "type": "list",
+            "value": "vars.files",
+            "description": "Risk outputs: files"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Compile the risk report",
+        "expression": "'Risk Summary: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "facts",
+        "type": "list",
+        "default": [
+          {
+            "label": "Recommendation",
+            "value": "Quote with conditions",
+            "tone": "success"
+          },
+          {
+            "label": "Rate",
+            "value": "0.142 per $100 TIV"
+          },
+          {
+            "label": "Expected loss ratio",
+            "value": "41%"
+          },
+          {
+            "label": "Bind probability",
+            "value": "68%"
+          },
+          {
+            "label": "Fraud",
+            "value": "Clear with follow-up",
+            "tone": "warning"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "checks",
+        "type": "list",
+        "default": [
+          {
+            "id": "loa",
+            "label": "Authority resolved (reassigned to Jason Mann)",
+            "system": true
+          },
+          {
+            "id": "guidelines",
+            "label": "Failed guidelines resolved",
+            "detail": "CL380 to be added to the wording"
+          },
+          {
+            "id": "survey",
+            "label": "High-priority survey recommendations made subjectivities"
+          },
+          {
+            "id": "narrative",
+            "label": "Narrative locked"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "files",
+        "type": "list",
+        "default": [
+          {
+            "id": "Risk_Assessment_Report.pdf",
+            "name": "Risk_Assessment_Report.pdf",
+            "kind": "PDF",
+            "size": "384 KB",
+            "summary": "All activity outcomes, scores and decisions"
+          },
+          {
+            "id": "UW_Narrative.pdf",
+            "name": "UW_Narrative.pdf",
+            "kind": "PDF",
+            "size": "96 KB",
+            "summary": "Locked underwriter narrative and recommendation"
+          },
+          {
+            "id": "Authority_Evidence.pdf",
+            "name": "Authority_Evidence.pdf",
+            "kind": "PDF",
+            "size": "152 KB",
+            "summary": "Letter of Authority reassignment and guideline resolutions"
+          },
+          {
+            "id": "Loss_Forecast.xlsx",
+            "name": "Loss_Forecast.xlsx",
+            "kind": "XLSX",
+            "size": "58 KB",
+            "summary": "Forecast, drivers and peer benchmarks"
+          },
+          {
+            "id": "Location_Perils.csv",
+            "name": "Location_Perils.csv",
+            "kind": "CSV",
+            "size": "6.1 KB",
+            "summary": "14 locations with flood, wind, hail, quake and wildfire scores"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

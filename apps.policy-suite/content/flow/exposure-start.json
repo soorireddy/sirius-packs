@@ -1,0 +1,63 @@
+{
+  "description": "Opens exposure management with the assessed risk and its schedule of locations.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "exposure-start",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Initiate Exposure Management",
+      "icon": "play",
+      "color": "teal",
+      "subflow": "Initiate Exposure Management",
+      "completion": "automatic",
+      "blocks": [
+        {
+          "id": "facts",
+          "kind": "key-facts",
+          "props": {},
+          "bind": {
+            "items": "outputs.facts"
+          }
+        },
+        {
+          "id": "reports",
+          "kind": "documents",
+          "title": "Earlier module reports",
+          "props": {},
+          "bind": {
+            "files": "outputs.reports"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "name": "Exposure Management Summary",
+  "description": "Closes exposure management: brings capacity, accumulation and modelled loss together in the exposure report.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "exposure-summary",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Exposure Management Summary",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "summary",
+            "type": "list",
+            "value": "vars.summary",
+            "description": "Exposure summary: sections"
+          },
+          {
+            "name": "summary_versions",
+            "type": "list",
+            "value": "vars.summary_versions",
+            "description": "Exposure summary: versions"
+          },
+          {
+            "name": "summary_drafted",
+            "type": "string",
+            "value": "vars.summary_drafted",
+            "description": "Exposure summary: who drafted it and when"
+          },
+          {
+            "name": "files",
+            "type": "list",
+            "value": "vars.files",
+            "description": "Exposure outputs: files"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Compile the exposure report",
+        "expression": "'Exposure Management Summary: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "summary",
+        "type": "list",
+        "default": [
+          {
+            "heading": "Summary",
+            "text": "Write a 75% line with a USD 25M named-storm sublimit. Hurricane drives 61% of the cat loss; the 1-in-100 OEP of USD 38.6M sits below the limit."
+          },
+          {
+            "heading": "Accumulation",
+            "text": "Houston Ship Channel stays inside its USD 500M limit at 97%; Gulf Coast hurricane capacity reaches 94%."
+          },
+          {
+            "heading": "Conditions",
+            "text": "Named-storm sublimit USD 25M; flood barriers at the Houston terminal before binding."
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "summary_versions",
+        "type": "list",
+        "default": [
+          "V1"
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "summary_drafted",
+        "type": "string",
+        "default": "Drafted by the exposure agent · 2026-09-27 12:05",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "files",
+        "type": "list",
+        "default": [
+          {
+            "id": "CAT_Model_Results.pdf",
+            "name": "CAT_Model_Results.pdf",
+            "kind": "PDF",
+            "size": "212 KB",
+            "summary": "AAL, PML and top locations"
+          },
+          {
+            "id": "EP_Curve.xlsx",
+            "name": "EP_Curve.xlsx",
+            "kind": "XLSX",
+            "size": "34 KB",
+            "summary": "OEP and AEP by return period"
+          },
+          {
+            "id": "Capacity_Check.pdf",
+            "name": "Capacity_Check.pdf",
+            "kind": "PDF",
+            "size": "88 KB",
+            "summary": "Zone utilization at the chosen line"
+          },
+          {
+            "id": "Accumulation_Report.pdf",
+            "name": "Accumulation_Report.pdf",
+            "kind": "PDF",
+            "size": "126 KB",
+            "summary": "Hot spots and nearby insured risks"
+          },
+          {
+            "id": "Portfolio_Impact.pdf",
+            "name": "Portfolio_Impact.pdf",
+            "kind": "PDF",
+            "size": "74 KB",
+            "summary": "Before/after metrics and chosen structure"
+          },
+          {
+            "id": "Geocoded_Locations.csv",
+            "name": "Geocoded_Locations.csv",
+            "kind": "CSV",
+            "size": "5.8 KB",
+            "summary": "14 locations with coordinates and precision"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

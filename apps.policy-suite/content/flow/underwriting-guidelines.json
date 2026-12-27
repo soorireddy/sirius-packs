@@ -1,0 +1,478 @@
+{
+  "name": "Underwriting Guidelines",
+  "description": "Evaluates the risk against the underwriting guidelines, rule by rule: what passes, what fails and what needs a referral.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "guideline-evaluation",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Underwriting Guidelines",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "header",
+            "type": "list",
+            "value": "vars.header",
+            "description": "Versions"
+          },
+          {
+            "name": "header_created",
+            "type": "string",
+            "value": "vars.header_created",
+            "description": "When it was made"
+          },
+          {
+            "name": "header_trigger",
+            "type": "string",
+            "value": "vars.header_trigger",
+            "description": "What made it"
+          },
+          {
+            "name": "findings",
+            "type": "list",
+            "value": "vars.findings",
+            "description": "Guideline criteria: findings"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Gather the guidelines",
+        "expression": "'Underwriting Guidelines: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "header",
+        "type": "list",
+        "default": [
+          "V3",
+          "V2",
+          "V1"
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "header_created",
+        "type": "string",
+        "default": "2026-09-22 16:14",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "header_trigger",
+        "type": "string",
+        "default": "Total insured value update",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "findings",
+        "type": "list",
+        "default": [
+          {
+            "id": "c1",
+            "group": "Mandatory clauses – must be included, otherwise decline (outside appetite)",
+            "title": "War and civil war exclusion clause evaluation",
+            "result": "fail",
+            "detail": "The wording references a generic 'War and Civil War Exclusion Clause' but the required Institute War and Civil War Exclusion Clause (CL380) is missing.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "summit_energy_partners_policy_wording_draft.pdf · Section 4, p. 12"
+              },
+              {
+                "label": "AI confidence",
+                "value": "94%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 2.1 – CL380 mandatory for Energy"
+              }
+            ]
+          },
+          {
+            "id": "c2",
+            "group": "Mandatory clauses – must be included, otherwise decline (outside appetite)",
+            "title": "Terrorism coverage assessment",
+            "result": "pass",
+            "detail": "Wording contains 'Terrorism & Sabotage Exclusion Clause' and Terrorism Exclusion Endorsement NMA 2921.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "summit_energy_partners_policy_wording_draft.pdf · Endorsement 7, p. 31"
+              },
+              {
+                "label": "AI confidence",
+                "value": "97%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 2.2"
+              }
+            ]
+          },
+          {
+            "id": "c3",
+            "group": "Mandatory clauses – must be included, otherwise decline (outside appetite)",
+            "title": "Cyber risk exclusion compliance",
+            "result": "pass",
+            "detail": "Wording contains 'Cyber Risk Exclusion Clause' (LMA 5403), explicitly excluding cyber risks.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "summit_energy_partners_policy_wording_draft.pdf · Endorsement 9, p. 34"
+              },
+              {
+                "label": "AI confidence",
+                "value": "96%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 2.3"
+              }
+            ]
+          },
+          {
+            "id": "c4",
+            "group": "Mandatory clauses – must be included, otherwise decline (outside appetite)",
+            "title": "Mold or fungi exclusion evaluation",
+            "result": "pass",
+            "detail": "Fungi, Wet Rot and Dry Rot Exclusion (IL 09 35) is attached to the property form.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "summit_energy_partners_policy_wording_draft.pdf · Endorsement 3, p. 22"
+              },
+              {
+                "label": "AI confidence",
+                "value": "91%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 2.4"
+              }
+            ]
+          },
+          {
+            "id": "c5",
+            "group": "Policy term & limits",
+            "title": "Maximum policy period compliance check",
+            "result": "fail",
+            "detail": "Period of insurance is 2026-10-01 to 2030-10-01 (48 months). Guidelines allow a maximum of 36 months.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "summit_energy_partners_acord_125.pdf · Policy information, p. 1"
+              },
+              {
+                "label": "AI confidence",
+                "value": "98%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 3.1 – max 36 months"
+              }
+            ]
+          },
+          {
+            "id": "c6",
+            "group": "Policy term & limits",
+            "title": "Limit within line capacity",
+            "result": "pass",
+            "detail": "Requested limit USD 50M is within the Energy line capacity of USD 75M.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "summit_energy_partners_acord_125.pdf · Coverage summary, p. 2"
+              },
+              {
+                "label": "AI confidence",
+                "value": "99%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 3.2"
+              }
+            ]
+          },
+          {
+            "id": "c7",
+            "group": "Policy term & limits",
+            "title": "Minimum deductible",
+            "result": "pass",
+            "detail": "Property deductible USD 250,000 meets the USD 100,000 minimum for TIV above USD 100M.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "summit_energy_partners_sov_updated.csv · Deductible column"
+              },
+              {
+                "label": "AI confidence",
+                "value": "93%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 3.3"
+              }
+            ]
+          },
+          {
+            "id": "c8",
+            "group": "Policy term & limits",
+            "title": "Approved policy currency",
+            "result": "pass",
+            "detail": "Policy currency CAD is on the approved currency list.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "summit_energy_partners_acord_125.pdf · Header, p. 1"
+              },
+              {
+                "label": "AI confidence",
+                "value": "99%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 3.4"
+              }
+            ]
+          },
+          {
+            "id": "c9",
+            "group": "Coverage scope",
+            "title": "Course of construction coverage evaluation",
+            "result": "fail",
+            "detail": "The submission does not mention Builders Risk, Course of Construction or CAR cover, while the SOV shows 2 locations under construction.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "summit_energy_partners_sov_updated.csv · Rows 6 and 11"
+              },
+              {
+                "label": "AI confidence",
+                "value": "88%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 4.1 – COC required when construction is present"
+              }
+            ]
+          },
+          {
+            "id": "c10",
+            "group": "Coverage scope",
+            "title": "Business interruption indemnity period",
+            "result": "pass",
+            "detail": "BI indemnity period of 18 months is within the 24-month maximum.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "summit_energy_partners_acord_125.pdf · BI section, p. 3"
+              },
+              {
+                "label": "AI confidence",
+                "value": "95%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 4.2"
+              }
+            ]
+          },
+          {
+            "id": "c11",
+            "group": "Coverage scope",
+            "title": "Flood sublimit in high-hazard zones",
+            "result": "pass",
+            "detail": "Flood sublimit of USD 10M applies to Zone A locations.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "summit_energy_partners_sov_updated.csv · Flood zone column"
+              },
+              {
+                "label": "AI confidence",
+                "value": "90%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 4.3"
+              }
+            ]
+          },
+          {
+            "id": "c12",
+            "group": "Coverage scope",
+            "title": "Named storm deductible",
+            "result": "pass",
+            "detail": "Named storm deductible of 2% TIV per location is stated.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "summit_energy_partners_policy_wording_draft.pdf · Deductibles, p. 9"
+              },
+              {
+                "label": "AI confidence",
+                "value": "92%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 4.4"
+              }
+            ]
+          },
+          {
+            "id": "c13",
+            "group": "Risk quality",
+            "title": "5-year loss ratio below 60%",
+            "result": "pass",
+            "detail": "5-year loss ratio is 41% based on currently valued loss runs.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "summit_energy_partners_loss_run_2021_2026.pdf · Summary, p. 1"
+              },
+              {
+                "label": "AI confidence",
+                "value": "97%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 5.1"
+              }
+            ]
+          },
+          {
+            "id": "c14",
+            "group": "Risk quality",
+            "title": "Sprinkler protection above 80% of TIV",
+            "result": "pass",
+            "detail": "86% of TIV is sprinklered according to the SOV.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "summit_energy_partners_sov_updated.csv · Sprinkler column"
+              },
+              {
+                "label": "AI confidence",
+                "value": "89%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 5.2"
+              }
+            ]
+          },
+          {
+            "id": "c15",
+            "group": "Risk quality",
+            "title": "Sanctions screening cleared",
+            "result": "pass",
+            "detail": "All parties screened; no unresolved true hits on insured or broker entities.",
+            "evidence": [
+              {
+                "label": "Source",
+                "value": "sanctions_screening_audit_trail.csv · Check for Sanctions"
+              },
+              {
+                "label": "AI confidence",
+                "value": "100%"
+              },
+              {
+                "label": "Guideline",
+                "value": "Guideline 5.3"
+              }
+            ]
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

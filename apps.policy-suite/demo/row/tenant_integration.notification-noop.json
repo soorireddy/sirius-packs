@@ -1,0 +1,9 @@
+{
+  "values": {
+    "port": "notification",
+    "adapter": "noop",
+    "config": {},
+    "enabled": false,
+    "priority": 0
+  }
+}

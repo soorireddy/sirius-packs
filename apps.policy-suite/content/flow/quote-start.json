@@ -1,0 +1,63 @@
+{
+  "description": "Opens quote and bind with the risk and exposure reports and the line the portfolio can carry.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "quote-start",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Initiate Quote & Bind",
+      "icon": "play",
+      "color": "purple",
+      "subflow": "Initiate Quote & Bind",
+      "completion": "automatic",
+      "blocks": [
+        {
+          "id": "facts",
+          "kind": "key-facts",
+          "props": {},
+          "bind": {
+            "items": "outputs.facts"
+          }
+        },
+        {
+          "id": "reports",
+          "kind": "documents",
+          "title": "Earlier module reports",
+          "props": {},
+          "bind": {
+            "files": "outputs.reports"
+          }
+        }
+      ]
+    }
+  }
+}

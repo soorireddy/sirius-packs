@@ -1,0 +1,44 @@
+{
+  "values": [
+    {
+      "value": "broker_email",
+      "label": "Broker email"
+    },
+    {
+      "value": "driver_schedule",
+      "label": "Driver schedule"
+    },
+    {
+      "value": "insurance_application",
+      "label": "Insurance application"
+    },
+    {
+      "value": "loss_ratio_report",
+      "label": "Loss ratio report"
+    },
+    {
+      "value": "loss_run",
+      "label": "Loss run"
+    },
+    {
+      "value": "placement_slip",
+      "label": "Placement slip"
+    },
+    {
+      "value": "policy_document",
+      "label": "Policy document"
+    },
+    {
+      "value": "risk_survey",
+      "label": "Risk survey"
+    },
+    {
+      "value": "statement_of_values",
+      "label": "Statement of values"
+    },
+    {
+      "value": "vehicle_schedule",
+      "label": "Vehicle schedule"
+    }
+  ]
+}

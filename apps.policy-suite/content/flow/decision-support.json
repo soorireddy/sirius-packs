@@ -1,0 +1,139 @@
+{
+  "description": "Gathers every signal the decision depends on and records the underwriter's decision with its reasons.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "decision-support",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Underwriting Decisions",
+      "icon": "scale",
+      "color": "purple",
+      "subflow": "Underwriting Decisions",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "signals",
+          "kind": "kpi-cards",
+          "props": {},
+          "bind": {
+            "items": "outputs.signals"
+          }
+        },
+        {
+          "id": "conditions",
+          "kind": "record-grid",
+          "title": "Conditions of offer",
+          "subtitle": "Carried into the quote letter and binder",
+          "span": "half",
+          "props": {
+            "search": false,
+            "groupBy": "type",
+            "groupable": [
+              "type"
+            ],
+            "rowActions": [
+              {
+                "id": "remove",
+                "label": "Remove"
+              }
+            ],
+            "columns": [
+              {
+                "key": "condition",
+                "label": "Condition"
+              },
+              {
+                "key": "type",
+                "label": "Type",
+                "type": "tone",
+                "tones": {
+                  "Subjectivity": "info",
+                  "Warranty": "violet",
+                  "Exclusion": "danger"
+                }
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.conditions"
+          }
+        },
+        {
+          "id": "approvals",
+          "kind": "checklist",
+          "title": "Approval chain",
+          "subtitle": "Required by authority level",
+          "span": "half",
+          "props": {},
+          "bind": {
+            "items": "outputs.approvals"
+          }
+        },
+        {
+          "id": "decision",
+          "kind": "decision-card",
+          "props": {
+            "prompt": "Underwriting decision for Summit Energy Partners",
+            "options": [
+              {
+                "value": "offer",
+                "label": "Offer",
+                "tone": "success"
+              },
+              {
+                "value": "offer_conditions",
+                "label": "Offer with conditions",
+                "tone": "info",
+                "description": "Offer with the conditions listed."
+              },
+              {
+                "value": "refer",
+                "label": "Refer",
+                "tone": "warning",
+                "needsRationale": true
+              },
+              {
+                "value": "decline",
+                "label": "Decline",
+                "tone": "danger",
+                "needsRationale": true
+              }
+            ]
+          },
+          "bind": {
+            "recommended": "outputs.decision"
+          }
+        }
+      ]
+    }
+  }
+}

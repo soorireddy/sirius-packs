@@ -1,0 +1,23 @@
+{
+  "display_name": "Arithmetic requested",
+  "description": "Someone asks for an arithmetic expression to be worked out.",
+  "owner": "samples",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "expression": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "e.g. (12 + 8) * 3"
+      }
+    },
+    "required": [
+      "expression"
+    ],
+    "additionalProperties": false
+  },
+  "allowed_producers": [
+    "manual",
+    "rest"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Underwriter",
+  "description": "Uses AI results to assess and price risks.",
+  "kind": "user",
+  "permissions": [
+    "ai.catalog.read",
+    "ai.workflow.run",
+    "analytics.read",
+    "page.read",
+    "playbook.run.read",
+    "playbook.run.write",
+    "record.read",
+    "task.record.read",
+    "task.record.write"
+  ]
+}

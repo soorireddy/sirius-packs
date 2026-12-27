@@ -1,0 +1,98 @@
+{
+  "description": "Compares line sizes and structures by return on capital, catastrophe load and change in portfolio loss.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "portfolio-impact",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Portfolio Optimization",
+      "icon": "chart-pie",
+      "color": "teal",
+      "subflow": "Portfolio Optimization",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "advice",
+          "kind": "ai-note",
+          "props": {
+            "title": "Recommendation"
+          },
+          "bind": {
+            "text": "outputs.advice",
+            "confidence": "outputs.advice_confidence"
+          }
+        },
+        {
+          "id": "segments",
+          "kind": "chart",
+          "title": "Risk versus return by segment",
+          "subtitle": "PML share % against margin %",
+          "span": "half",
+          "props": {
+            "type": "scatter",
+            "label": "Risk versus return by segment",
+            "category": "segment",
+            "x": "pml",
+            "y": "margin",
+            "size": "premium"
+          },
+          "bind": {
+            "data": "outputs.segments",
+            "highlight": "outputs.segments_highlight"
+          }
+        },
+        {
+          "id": "structures",
+          "kind": "option-cards",
+          "title": "Structure",
+          "span": "half",
+          "props": {},
+          "bind": {
+            "options": "outputs.structures",
+            "value": "outputs.structures_value"
+          }
+        },
+        {
+          "id": "compare",
+          "kind": "quote-options",
+          "title": "Before vs after",
+          "props": {},
+          "bind": {
+            "options": "outputs.compare",
+            "attributes": "outputs.compare_attributes",
+            "selected": "outputs.compare_selected"
+          }
+        }
+      ]
+    }
+  }
+}

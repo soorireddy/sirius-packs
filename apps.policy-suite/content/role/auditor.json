@@ -1,0 +1,12 @@
+{
+  "permissions": [
+    "admin.integration.read",
+    "admin.tenant.read",
+    "ai.catalog.read",
+    "event.catalog.read",
+    "event.delivery.read",
+    "event.occurrence.read",
+    "platform.reference.read",
+    "platform.status.read"
+  ]
+}

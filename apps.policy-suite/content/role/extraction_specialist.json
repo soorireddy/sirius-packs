@@ -1,0 +1,7 @@
+{
+  "permissions": [
+    "ai.agent.run",
+    "ai.catalog.read",
+    "ai.workflow.run"
+  ]
+}

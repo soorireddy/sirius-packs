@@ -1,0 +1,11 @@
+{
+  "values": {
+    "port": "record_system",
+    "adapter": "generic_rest",
+    "config": {
+      "base_url": "http://localhost:8099"
+    },
+    "enabled": false,
+    "priority": 0
+  }
+}

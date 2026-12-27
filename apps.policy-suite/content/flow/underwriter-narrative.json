@@ -1,0 +1,167 @@
+{
+  "name": "Underwriter Narrative",
+  "description": "Drafts the underwriter narrative from the findings of every risk activity; the underwriter edits and approves the wording.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "narrative-draft",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Underwriter Narrative",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "narrative",
+            "type": "list",
+            "value": "vars.narrative",
+            "description": "Underwriter narrative: sections"
+          },
+          {
+            "name": "narrative_versions",
+            "type": "list",
+            "value": "vars.narrative_versions",
+            "description": "Underwriter narrative: versions"
+          },
+          {
+            "name": "narrative_drafted",
+            "type": "string",
+            "value": "vars.narrative_drafted",
+            "description": "Underwriter narrative: who drafted it and when"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Collect the risk findings",
+        "expression": "'Underwriter Narrative: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "narrative",
+        "type": "list",
+        "default": [
+          {
+            "heading": "Overview",
+            "text": "Summit Energy Partners is a Denver-based energy operator with 14 locations across 6 states and a total insured value of USD 212.4M. The account is a renewal with 6 years of history with us."
+          },
+          {
+            "heading": "Strengths",
+            "text": "86% of TIV is sprinklered, the 5-year loss ratio is 41% against a peer median of 52%, and the 2026 survey graded the risk B+ with strong management practices."
+          },
+          {
+            "heading": "Concerns",
+            "text": "• 32% of TIV sits in Gulf coast flood and wind zones (Houston, Lake Charles, Corpus Christi).\n• Grand Junction plant: roof over 25 years old and high wildfire exposure.\n• TIV rose 12% with two new locations shortly before submission; acquisition documents requested.\n• CAT exposure of USD 100M exceeds my authority; referred and reassigned per Letter of Authority."
+          },
+          {
+            "heading": "Recommendation",
+            "text": "Proceed to quote at a rate of 0.142 per USD 100 TIV with a named-storm sublimit, subject to (1) the Houston flood mitigation plan, (2) the Grand Junction roof replacement schedule, and (3) CL380 being added to the wording."
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "narrative_versions",
+        "type": "list",
+        "default": [
+          "V3",
+          "V2",
+          "V1"
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "narrative_drafted",
+        "type": "string",
+        "default": "Drafted by the narrative agent · 2026-09-24 16:14",
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

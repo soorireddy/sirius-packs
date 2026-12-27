@@ -1,0 +1,175 @@
+{
+  "name": "Sanctions Rescreen",
+  "description": "Screens every party again on the day of binding, because the lists may have changed since clearance.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "sanctions-rescreen",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Sanctions Rescreen",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "kpis",
+            "type": "list",
+            "value": "vars.kpis",
+            "description": "Items"
+          },
+          {
+            "name": "parties",
+            "type": "list",
+            "value": "vars.parties",
+            "description": "Screening before bind: records"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Prepare the final screening",
+        "expression": "'Sanctions Rescreen: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "kpis",
+        "type": "list",
+        "default": [
+          {
+            "label": "Parties screened",
+            "value": 3
+          },
+          {
+            "label": "New hits",
+            "value": 0,
+            "tone": "success"
+          },
+          {
+            "label": "Screened on",
+            "value": "2026-09-30"
+          },
+          {
+            "label": "Prior decision",
+            "value": "False hit (FZE)",
+            "tone": "success"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "parties",
+        "type": "list",
+        "default": [
+          {
+            "id": "S1",
+            "name": "Summit Energy Partners",
+            "role": "Named Insured",
+            "list": "UK HMT",
+            "result": "Prior false hit"
+          },
+          {
+            "id": "S2",
+            "name": "Harborview Holdings Group",
+            "role": "Additional Insured",
+            "list": "—",
+            "result": "No hit"
+          },
+          {
+            "id": "S3",
+            "name": "Helena Vogt",
+            "role": "Director",
+            "list": "—",
+            "result": "No hit"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

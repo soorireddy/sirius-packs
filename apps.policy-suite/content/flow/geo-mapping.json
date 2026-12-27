@@ -1,0 +1,443 @@
+{
+  "name": "Geo Mapping",
+  "description": "Geocodes every location and marks the imprecise matches a person must place on the map.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "geocoding",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Geo Mapping",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "map",
+            "type": "list",
+            "value": "vars.map",
+            "description": "Geocoded locations: locations"
+          },
+          {
+            "name": "match",
+            "type": "list",
+            "value": "vars.match",
+            "description": "Resolve: 2200 Riverside Pkwy, Grand Jct: possible matches"
+          },
+          {
+            "name": "match_subject",
+            "type": "object",
+            "value": "vars.match_subject",
+            "description": "Resolve: 2200 Riverside Pkwy, Grand Jct: the record being checked"
+          },
+          {
+            "name": "locations",
+            "type": "list",
+            "value": "vars.locations",
+            "description": "Geocode precision: records"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "List the addresses",
+        "expression": "'Geo Mapping: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "map",
+        "type": "list",
+        "default": [
+          {
+            "id": "Denver HQ & cold storage",
+            "name": "Denver HQ & cold storage",
+            "lat": 39.74,
+            "lon": -104.99,
+            "size": 38.2,
+            "tone": "info",
+            "detail": "Denver, CO · Rooftop match"
+          },
+          {
+            "id": "Houston terminal",
+            "name": "Houston terminal",
+            "lat": 29.76,
+            "lon": -95.37,
+            "size": 32.5,
+            "tone": "info",
+            "detail": "Houston, TX · Rooftop match"
+          },
+          {
+            "id": "Lake Charles facility",
+            "name": "Lake Charles facility",
+            "lat": 30.23,
+            "lon": -93.22,
+            "size": 18.6,
+            "tone": "warning",
+            "detail": "Lake Charles, LA · ZIP-level match — street not resolved"
+          },
+          {
+            "id": "Corpus Christi yard",
+            "name": "Corpus Christi yard",
+            "lat": 27.8,
+            "lon": -97.4,
+            "size": 16.4,
+            "tone": "teal",
+            "detail": "Corpus Christi, TX · Street match"
+          },
+          {
+            "id": "Midland field office",
+            "name": "Midland field office",
+            "lat": 31.99,
+            "lon": -102.08,
+            "size": 14.8,
+            "tone": "info",
+            "detail": "Midland, TX · Rooftop match"
+          },
+          {
+            "id": "Tulsa distribution",
+            "name": "Tulsa distribution",
+            "lat": 36.15,
+            "lon": -95.99,
+            "size": 13.9,
+            "tone": "info",
+            "detail": "Tulsa, OK · Rooftop match"
+          },
+          {
+            "id": "Oklahoma City depot",
+            "name": "Oklahoma City depot",
+            "lat": 35.47,
+            "lon": -97.52,
+            "size": 12.7,
+            "tone": "teal",
+            "detail": "Oklahoma City, OK · Street match"
+          },
+          {
+            "id": "Casper compressor site",
+            "name": "Casper compressor site",
+            "lat": 42.87,
+            "lon": -106.31,
+            "size": 9.6,
+            "tone": "warning",
+            "detail": "Casper, WY · Legal land description — no street address"
+          },
+          {
+            "id": "Bismarck warehouse",
+            "name": "Bismarck warehouse",
+            "lat": 46.81,
+            "lon": -100.78,
+            "size": 8.4,
+            "tone": "info",
+            "detail": "Bismarck, ND · Rooftop match"
+          },
+          {
+            "id": "Billings terminal",
+            "name": "Billings terminal",
+            "lat": 45.78,
+            "lon": -108.5,
+            "size": 8.1,
+            "tone": "teal",
+            "detail": "Billings, MT · Street match"
+          },
+          {
+            "id": "Albuquerque office",
+            "name": "Albuquerque office",
+            "lat": 35.08,
+            "lon": -106.65,
+            "size": 10.2,
+            "tone": "info",
+            "detail": "Albuquerque, NM · Rooftop match"
+          },
+          {
+            "id": "Cheyenne storage",
+            "name": "Cheyenne storage",
+            "lat": 41.14,
+            "lon": -104.82,
+            "size": 7.3,
+            "tone": "info",
+            "detail": "Cheyenne, WY · Rooftop match"
+          },
+          {
+            "id": "Grand Junction plant",
+            "name": "Grand Junction plant",
+            "lat": 39.06,
+            "lon": -108.55,
+            "size": 11.1,
+            "tone": "warning",
+            "detail": "Grand Junction, CO · Geocoding failed — address unresolvable"
+          },
+          {
+            "id": "Pueblo yard",
+            "name": "Pueblo yard",
+            "lat": 38.25,
+            "lon": -104.61,
+            "size": 10.6,
+            "tone": "warning",
+            "detail": "Pueblo, CO · City-level match only — missing ZIP code"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "match",
+        "type": "list",
+        "default": [
+          {
+            "id": "2200 Riverside Pkwy, Grand Junction, CO 81501",
+            "title": "2200 Riverside Pkwy, Grand Junction, CO 81501",
+            "subtitle": "Rooftop · USPS verified",
+            "score": 92,
+            "values": [
+              {
+                "value": "2200 Riverside Pkwy, Grand Junction, CO 81501",
+                "match": "exact"
+              },
+              {
+                "value": "Rooftop · USPS verified",
+                "match": "partial"
+              }
+            ]
+          },
+          {
+            "id": "2200 Riverside Ave, Grand Junction, CO 81501",
+            "title": "2200 Riverside Ave, Grand Junction, CO 81501",
+            "subtitle": "Street · 1.4 km from SOV pin",
+            "score": 71,
+            "values": [
+              {
+                "value": "2200 Riverside Ave, Grand Junction, CO 81501",
+                "match": "partial"
+              },
+              {
+                "value": "Street · 1.4 km from SOV pin",
+                "match": "partial"
+              }
+            ]
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "match_subject",
+        "type": "object",
+        "default": {
+          "title": "SOV address",
+          "fields": [
+            {
+              "label": "Address",
+              "value": "2200 Riverside Pkwy, Grand Jct"
+            },
+            {
+              "label": "Issue",
+              "value": "Geocoding failed — address unresolvable"
+            }
+          ]
+        },
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "locations",
+        "type": "list",
+        "default": [
+          {
+            "id": "Denver HQ & cold storage",
+            "name": "Denver HQ & cold storage",
+            "city": "Denver, CO",
+            "lat": "39.74",
+            "lon": "-104.99",
+            "precision": "Rooftop"
+          },
+          {
+            "id": "Houston terminal",
+            "name": "Houston terminal",
+            "city": "Houston, TX",
+            "lat": "29.76",
+            "lon": "-95.37",
+            "precision": "Rooftop"
+          },
+          {
+            "id": "Lake Charles facility",
+            "name": "Lake Charles facility",
+            "city": "Lake Charles, LA",
+            "lat": "30.23",
+            "lon": "-93.22",
+            "precision": "Needs review"
+          },
+          {
+            "id": "Corpus Christi yard",
+            "name": "Corpus Christi yard",
+            "city": "Corpus Christi, TX",
+            "lat": "27.80",
+            "lon": "-97.40",
+            "precision": "Street"
+          },
+          {
+            "id": "Midland field office",
+            "name": "Midland field office",
+            "city": "Midland, TX",
+            "lat": "31.99",
+            "lon": "-102.08",
+            "precision": "Rooftop"
+          },
+          {
+            "id": "Tulsa distribution",
+            "name": "Tulsa distribution",
+            "city": "Tulsa, OK",
+            "lat": "36.15",
+            "lon": "-95.99",
+            "precision": "Rooftop"
+          },
+          {
+            "id": "Oklahoma City depot",
+            "name": "Oklahoma City depot",
+            "city": "Oklahoma City, OK",
+            "lat": "35.47",
+            "lon": "-97.52",
+            "precision": "Street"
+          },
+          {
+            "id": "Casper compressor site",
+            "name": "Casper compressor site",
+            "city": "Casper, WY",
+            "lat": "42.87",
+            "lon": "-106.31",
+            "precision": "Needs review"
+          },
+          {
+            "id": "Bismarck warehouse",
+            "name": "Bismarck warehouse",
+            "city": "Bismarck, ND",
+            "lat": "46.81",
+            "lon": "-100.78",
+            "precision": "Rooftop"
+          },
+          {
+            "id": "Billings terminal",
+            "name": "Billings terminal",
+            "city": "Billings, MT",
+            "lat": "45.78",
+            "lon": "-108.50",
+            "precision": "Street"
+          },
+          {
+            "id": "Albuquerque office",
+            "name": "Albuquerque office",
+            "city": "Albuquerque, NM",
+            "lat": "35.08",
+            "lon": "-106.65",
+            "precision": "Rooftop"
+          },
+          {
+            "id": "Cheyenne storage",
+            "name": "Cheyenne storage",
+            "city": "Cheyenne, WY",
+            "lat": "41.14",
+            "lon": "-104.82",
+            "precision": "Rooftop"
+          },
+          {
+            "id": "Grand Junction plant",
+            "name": "Grand Junction plant",
+            "city": "Grand Junction, CO",
+            "lat": "39.06",
+            "lon": "-108.55",
+            "precision": "Needs review"
+          },
+          {
+            "id": "Pueblo yard",
+            "name": "Pueblo yard",
+            "city": "Pueblo, CO",
+            "lat": "38.25",
+            "lon": "-104.61",
+            "precision": "Needs review"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

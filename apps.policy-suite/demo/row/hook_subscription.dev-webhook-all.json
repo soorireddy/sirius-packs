@@ -1,0 +1,16 @@
+{
+  "values": {
+    "name": "dev-webhook-all",
+    "is_system": false,
+    "target_kind": "webhook",
+    "event_filter": [
+      "*"
+    ],
+    "config": {
+      "url": "https://hooks.example.com/sirius"
+    },
+    "inbound_enabled": false,
+    "enabled": false,
+    "signing_alg": "hmac_sha256"
+  }
+}

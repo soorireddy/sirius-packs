@@ -1,0 +1,66 @@
+{
+  "description": "Closes exposure management: brings capacity, accumulation and modelled loss together in the exposure report.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "exposure-summary",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Exposure Management Summary",
+      "icon": "clipboard-check",
+      "color": "teal",
+      "subflow": "Exposure Management Summary",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "summary",
+          "kind": "narrative-editor",
+          "title": "Exposure summary",
+          "props": {},
+          "bind": {
+            "sections": "outputs.summary",
+            "versions": "outputs.summary_versions",
+            "drafted": "outputs.summary_drafted"
+          }
+        },
+        {
+          "id": "files",
+          "kind": "documents",
+          "title": "Exposure outputs",
+          "props": {},
+          "bind": {
+            "files": "outputs.files"
+          }
+        }
+      ]
+    }
+  }
+}

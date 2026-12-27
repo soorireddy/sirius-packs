@@ -1,0 +1,74 @@
+{
+  "description": "Closes risk assessment: brings the outcomes together in the risk report with a recommendation and its conditions.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "risk-summary",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Risk Summary",
+      "icon": "clipboard-check",
+      "color": "blue",
+      "subflow": "Risk Summary",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "facts",
+          "kind": "key-facts",
+          "props": {},
+          "bind": {
+            "items": "outputs.facts"
+          }
+        },
+        {
+          "id": "checks",
+          "kind": "checklist",
+          "title": "Required to complete this activity",
+          "span": "half",
+          "props": {},
+          "bind": {
+            "items": "outputs.checks"
+          }
+        },
+        {
+          "id": "files",
+          "kind": "documents",
+          "title": "Risk outputs",
+          "span": "half",
+          "props": {},
+          "bind": {
+            "files": "outputs.files"
+          }
+        }
+      ]
+    }
+  }
+}

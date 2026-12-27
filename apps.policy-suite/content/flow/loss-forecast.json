@@ -1,0 +1,121 @@
+{
+  "description": "Forecasts next-term losses from five years of loss runs and explains what drives the expected loss ratio.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "loss-forecast",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Loss Prediction",
+      "icon": "trending-up",
+      "color": "blue",
+      "subflow": "Loss Prediction",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "kpis",
+          "kind": "kpi-cards",
+          "props": {},
+          "bind": {
+            "items": "outputs.kpis"
+          }
+        },
+        {
+          "id": "summary",
+          "kind": "ai-note",
+          "props": {},
+          "bind": {
+            "text": "outputs.summary",
+            "confidence": "outputs.summary_confidence"
+          }
+        },
+        {
+          "id": "history",
+          "kind": "chart",
+          "title": "Incurred losses and forecast",
+          "subtitle": "USD K",
+          "span": "half",
+          "props": {
+            "type": "column",
+            "label": "Incurred losses and forecast, USD K",
+            "category": "year",
+            "stacked": true,
+            "series": [
+              {
+                "field": "incurred",
+                "label": "Incurred",
+                "tone": "info"
+              },
+              {
+                "field": "forecast",
+                "label": "Forecast",
+                "tone": "violet"
+              }
+            ]
+          },
+          "bind": {
+            "data": "outputs.history"
+          }
+        },
+        {
+          "id": "drivers",
+          "kind": "chart",
+          "title": "Contributions to expected loss",
+          "subtitle": "% vs the cohort average",
+          "span": "half",
+          "props": {
+            "type": "bar",
+            "label": "Contributions to expected loss",
+            "category": "driver",
+            "series": [
+              {
+                "field": "effect",
+                "label": "Effect"
+              }
+            ]
+          },
+          "bind": {
+            "data": "outputs.drivers"
+          }
+        },
+        {
+          "id": "model",
+          "kind": "field-grid",
+          "title": "Model card",
+          "props": {},
+          "bind": {
+            "fields": "outputs.model"
+          }
+        }
+      ]
+    }
+  }
+}

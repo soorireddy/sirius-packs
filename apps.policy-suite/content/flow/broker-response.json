@@ -1,0 +1,155 @@
+{
+  "description": "Follows the quote package with the broker: accepted, countered or declined, and what they ask to change.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "broker-response",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Broker Decision",
+      "icon": "mail",
+      "color": "purple",
+      "subflow": "Broker Decision",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "mail",
+          "kind": "documents",
+          "title": "Broker response",
+          "props": {},
+          "bind": {
+            "files": "outputs.mail",
+            "message": "outputs.mail_message"
+          }
+        },
+        {
+          "id": "counter",
+          "kind": "findings-list",
+          "title": "Counter-offer",
+          "props": {
+            "resolutions": [
+              "Accept",
+              "Counter",
+              "Refer to Tier 3"
+            ]
+          },
+          "bind": {
+            "findings": "outputs.counter"
+          }
+        },
+        {
+          "id": "engagement",
+          "kind": "timeline",
+          "title": "Broker engagement",
+          "span": "third",
+          "props": {},
+          "bind": {
+            "entries": "outputs.engagement"
+          }
+        },
+        {
+          "id": "docs",
+          "kind": "chart",
+          "title": "Time on each document",
+          "subtitle": "Minutes",
+          "span": "third",
+          "props": {
+            "type": "bar",
+            "label": "Minutes the broker spent on each document",
+            "category": "document",
+            "series": [
+              {
+                "field": "minutes",
+                "label": "Minutes"
+              }
+            ],
+            "height": 240
+          },
+          "bind": {
+            "data": "outputs.docs"
+          }
+        },
+        {
+          "id": "market",
+          "kind": "chart",
+          "title": "Market position",
+          "subtitle": "Annual premium, USD K",
+          "span": "third",
+          "props": {
+            "type": "bar",
+            "label": "Market position",
+            "category": "name",
+            "series": [
+              {
+                "field": "premium",
+                "label": "Premium"
+              }
+            ],
+            "height": 240
+          },
+          "bind": {
+            "data": "outputs.market",
+            "highlight": "outputs.market_highlight"
+          }
+        },
+        {
+          "id": "decision",
+          "kind": "decision-card",
+          "props": {
+            "prompt": "Broker decision",
+            "options": [
+              {
+                "value": "accepted",
+                "label": "Accepted – bind order",
+                "tone": "success"
+              },
+              {
+                "value": "countered",
+                "label": "Counter-offer",
+                "tone": "warning"
+              },
+              {
+                "value": "declined",
+                "label": "Declined",
+                "tone": "danger",
+                "needsRationale": true,
+                "description": "Reasons: Price, Coverage, Chose competitor, Timing"
+              }
+            ]
+          },
+          "bind": {
+            "conditions": "outputs.decision"
+          }
+        }
+      ]
+    }
+  }
+}

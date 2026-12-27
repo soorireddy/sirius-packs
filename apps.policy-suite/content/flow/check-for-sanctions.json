@@ -1,0 +1,255 @@
+{
+  "name": "Check for Sanctions",
+  "description": "Screens the insured, owners and additional interests against the OFAC, UK HMT, EU and UN lists and records who cleared each possible match.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "sanctions-screening",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Check for Sanctions",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "kpis",
+            "type": "list",
+            "value": "vars.kpis",
+            "description": "Items"
+          },
+          {
+            "name": "parties",
+            "type": "list",
+            "value": "vars.parties",
+            "description": "Screening results: records"
+          },
+          {
+            "name": "hit",
+            "type": "list",
+            "value": "vars.hit",
+            "description": "Potential hit: possible matches"
+          },
+          {
+            "name": "hit_subject",
+            "type": "object",
+            "value": "vars.hit_subject",
+            "description": "Potential hit: the record being checked"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Prepare the screening",
+        "expression": "'Check for Sanctions: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "kpis",
+        "type": "list",
+        "default": [
+          {
+            "label": "Parties screened",
+            "value": 3
+          },
+          {
+            "label": "Potential hits",
+            "value": 1,
+            "tone": "warning",
+            "delta": "1 pending decision"
+          },
+          {
+            "label": "Lists",
+            "value": 4,
+            "delta": "OFAC · UK HMT · EU · UN"
+          },
+          {
+            "label": "Best match score",
+            "value": "64%",
+            "tone": "warning"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "parties",
+        "type": "list",
+        "default": [
+          {
+            "id": "S1",
+            "name": "Summit Energy Partners",
+            "role": "Named Insured",
+            "type": "Organization",
+            "provider": "D&B",
+            "list": "UK HMT",
+            "score": "64%",
+            "disposition": "Pending"
+          },
+          {
+            "id": "S2",
+            "name": "Harborview Holdings Group",
+            "role": "Additional Insured",
+            "type": "Organization",
+            "provider": "Refinitiv",
+            "list": "—",
+            "score": "—",
+            "disposition": "No Hit"
+          },
+          {
+            "id": "S3",
+            "name": "Helena Vogt",
+            "role": "Director",
+            "type": "Individual",
+            "provider": "Refinitiv",
+            "list": "—",
+            "score": "—",
+            "disposition": "No Hit"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "hit",
+        "type": "list",
+        "default": [
+          {
+            "id": "S1",
+            "title": "SUMMIT ENERGY PARTNERS FZE",
+            "subtitle": "UK HMT · D&B",
+            "score": 64,
+            "values": [
+              {
+                "value": "SUMMIT ENERGY PARTNERS FZE",
+                "match": "partial"
+              },
+              {
+                "value": "Jebel Ali Free Zone, Dubai, UAE",
+                "match": "none"
+              },
+              {
+                "value": "Organization",
+                "match": "exact"
+              },
+              {
+                "value": "United Arab Emirates",
+                "match": "none"
+              }
+            ]
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "hit_subject",
+        "type": "object",
+        "default": {
+          "title": "Screened party",
+          "fields": [
+            {
+              "label": "Name",
+              "value": "Summit Energy Partners"
+            },
+            {
+              "label": "Address",
+              "value": "3400 Energy Plaza, Suite 1200, Denver, CO 80202"
+            },
+            {
+              "label": "Entity type",
+              "value": "Organization"
+            },
+            {
+              "label": "Country",
+              "value": "United States"
+            }
+          ]
+        },
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "name": "Loss Prediction",
+  "description": "Forecasts next-term losses from five years of loss runs and explains what drives the expected loss ratio.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "loss-forecast",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Loss Prediction",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "kpis",
+            "type": "list",
+            "value": "vars.kpis",
+            "description": "Items"
+          },
+          {
+            "name": "summary",
+            "type": "string",
+            "value": "vars.summary",
+            "description": "Summary"
+          },
+          {
+            "name": "summary_confidence",
+            "type": "number",
+            "value": "vars.summary_confidence",
+            "description": "Confidence (0-100)"
+          },
+          {
+            "name": "history",
+            "type": "list",
+            "value": "vars.history",
+            "description": "Incurred losses and forecast: chart data"
+          },
+          {
+            "name": "drivers",
+            "type": "list",
+            "value": "vars.drivers",
+            "description": "Contributions to expected loss: chart data"
+          },
+          {
+            "name": "model",
+            "type": "list",
+            "value": "vars.model",
+            "description": "Model card: fields"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Collect the loss history",
+        "expression": "'Loss Prediction: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "kpis",
+        "type": "list",
+        "default": [
+          {
+            "label": "Expected loss (next 12 mo)",
+            "value": "USD 124K",
+            "delta": "90% range USD 68K – 212K",
+            "tone": "neutral"
+          },
+          {
+            "label": "Expected loss ratio",
+            "value": "41%",
+            "delta": "at quoted premium USD 301.6K",
+            "tone": "success"
+          },
+          {
+            "label": "Large loss probability",
+            "value": "6.2%",
+            "delta": "single loss above USD 1M",
+            "tone": "warning"
+          },
+          {
+            "label": "Claim frequency",
+            "value": "1.5 / yr",
+            "delta": "peer median 1.6",
+            "tone": "neutral"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "summary",
+        "type": "string",
+        "default": "Losses are expected to stay close to the 5-year average. The forecast is pushed up mainly by Gulf coast flood and wind exposure and older buildings, and pulled down by sprinkler coverage and a clean recent loss record. A large loss would most likely come from a named storm at Houston or Lake Charles.",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "summary_confidence",
+        "type": "number",
+        "default": 81,
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "history",
+        "type": "list",
+        "default": [
+          {
+            "year": "2021",
+            "incurred": 96,
+            "forecast": 0
+          },
+          {
+            "year": "2022",
+            "incurred": 142,
+            "forecast": 0
+          },
+          {
+            "year": "2023",
+            "incurred": 88,
+            "forecast": 0
+          },
+          {
+            "year": "2024",
+            "incurred": 131,
+            "forecast": 0
+          },
+          {
+            "year": "2025",
+            "incurred": 118,
+            "forecast": 0
+          },
+          {
+            "year": "2026",
+            "incurred": 0,
+            "forecast": 124
+          },
+          {
+            "year": "2027",
+            "incurred": 0,
+            "forecast": 129
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "drivers",
+        "type": "list",
+        "default": [
+          {
+            "driver": "Survey grade B+",
+            "effect": -7
+          },
+          {
+            "driver": "5-yr loss ratio 41%",
+            "effect": -10
+          },
+          {
+            "driver": "Sprinklered 86% of TIV",
+            "effect": -12
+          },
+          {
+            "driver": "Refrigeration equipment",
+            "effect": 6
+          },
+          {
+            "driver": "Avg building age 22 yrs",
+            "effect": 9
+          },
+          {
+            "driver": "Gulf coast flood/wind TIV",
+            "effect": 18
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "model",
+        "type": "list",
+        "default": [
+          {
+            "label": "Model",
+            "value": "loss-gbm v3.2"
+          },
+          {
+            "label": "Training data",
+            "value": "18,400 Energy/Property policy-years, 2014–2025"
+          },
+          {
+            "label": "Accuracy (AUC)",
+            "value": "0.81"
+          },
+          {
+            "label": "Last validated",
+            "value": "2026-08-30"
+          },
+          {
+            "label": "Explainability",
+            "value": "SHAP feature contributions"
+          },
+          {
+            "label": "Owner",
+            "value": "Pricing & Analytics"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

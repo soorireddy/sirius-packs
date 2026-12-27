@@ -1,0 +1,47 @@
+{
+  "display_name": "Assistant desk",
+  "description": "Front desk: routes each request to the Calculation or Text transformation agent (agents as tools). Served over A2A.",
+  "spec": {
+    "runtime": "maf",
+    "model_role": "default",
+    "instructions": "You are the assistant desk. You never do arithmetic or change text yourself: you ask the specialist agents through your tools and combine their answers.",
+    "skills": [
+      "route.requests",
+      "clear.answers"
+    ],
+    "tools": [
+      "ask.calculation",
+      "ask.text"
+    ],
+    "limits": {
+      "max_tool_calls": 6,
+      "max_tokens": 1500,
+      "timeout_s": 180
+    },
+    "a2a": {
+      "enabled": true,
+      "skills": [
+        {
+          "id": "assistant-desk",
+          "name": "Arithmetic and text help",
+          "description": "Answers arithmetic and text transformation requests by asking specialist agents.",
+          "tags": [
+            "router",
+            "math",
+            "text"
+          ],
+          "examples": [
+            "What is 15 * 4? Then write the answer's word 'sixty' in upper case."
+          ]
+        }
+      ],
+      "input_modes": [
+        "text/plain"
+      ],
+      "output_modes": [
+        "text/plain"
+      ],
+      "streaming": false
+    }
+  }
+}

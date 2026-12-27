@@ -1,0 +1,137 @@
+{
+  "description": "Searches open submissions and in-force policies for the same insured, address or tax ID, so two underwriters never quote the same risk.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "duplicate-check",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Check for Duplicates",
+      "icon": "copy",
+      "color": "amber",
+      "subflow": "Check for Duplicates",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "prior",
+          "kind": "record-grid",
+          "title": "Prior submissions",
+          "span": "half",
+          "props": {
+            "search": false,
+            "details": true,
+            "columns": [
+              {
+                "key": "submission",
+                "label": "Submission"
+              },
+              {
+                "key": "lob",
+                "label": "LOB"
+              },
+              {
+                "key": "type",
+                "label": "Type"
+              },
+              {
+                "key": "state",
+                "label": "State",
+                "type": "tone",
+                "tones": {
+                  "Declined": "danger",
+                  "Bound": "success"
+                }
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.prior"
+          }
+        },
+        {
+          "id": "policies",
+          "kind": "record-grid",
+          "title": "Existing policies",
+          "span": "half",
+          "props": {
+            "search": false,
+            "details": true,
+            "columns": [
+              {
+                "key": "policy",
+                "label": "Policy"
+              },
+              {
+                "key": "insured",
+                "label": "Insured"
+              },
+              {
+                "key": "lob",
+                "label": "LOB"
+              },
+              {
+                "key": "effective",
+                "label": "Effective"
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.policies"
+          }
+        },
+        {
+          "id": "match",
+          "kind": "match-review",
+          "title": "Possible duplicates",
+          "props": {
+            "decisions": [
+              {
+                "value": "duplicate",
+                "label": "Mark as duplicate",
+                "tone": "danger",
+                "needsRationale": true
+              },
+              {
+                "value": "not_duplicate",
+                "label": "Not a duplicate – continue",
+                "tone": "success"
+              }
+            ]
+          },
+          "bind": {
+            "candidates": "outputs.match",
+            "subject": "outputs.match_subject"
+          }
+        }
+      ]
+    }
+  }
+}

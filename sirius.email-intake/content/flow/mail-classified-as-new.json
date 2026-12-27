@@ -1,0 +1,105 @@
+{
+  "name": "Mail Classified as New",
+  "description": "An email was accepted into intake (its status became new): classify it. The classification outcome event starts the next flow.",
+  "sample": {
+    "table": "email",
+    "record_id": "00000000-0000-7000-8000-000000000001",
+    "action": "updated",
+    "data": {
+      "status": "new",
+      "intake_case_id": "00000000-0000-7000-8000-000000000002",
+      "intake_case_number": "CS0000001",
+      "correlation_id": "00000000-0000-7000-8000-000000000003",
+      "received_at": 1791900000000
+    },
+    "previous": {
+      "status": "received"
+    },
+    "changed_fields": [
+      "status"
+    ]
+  },
+  "design": {
+    "name": "mail-classified-as-new",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "record_updated",
+        "label": "Email status changed",
+        "table": "email",
+        "changed_fields": "status",
+        "x": 344,
+        "y": 85
+      },
+      {
+        "id": "is_new",
+        "kind": "condition",
+        "label": "New?",
+        "expression": "event.data.status == 'new'",
+        "x": 344,
+        "y": 178
+      },
+      {
+        "id": "classify",
+        "kind": "classify_email",
+        "label": "Classify email",
+        "record_ref": "event.record_id",
+        "x": 260,
+        "y": 300
+      },
+      {
+        "id": "done",
+        "kind": "end",
+        "label": "Classified",
+        "x": 168,
+        "y": 422
+      },
+      {
+        "id": "other",
+        "kind": "end",
+        "label": "Other status",
+        "x": 477,
+        "y": 308
+      },
+      {
+        "id": "not_classified",
+        "kind": "end",
+        "label": "Not classified",
+        "x": 353,
+        "y": 416
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-new",
+        "source": "start",
+        "target": "is_new"
+      },
+      {
+        "id": "new-classify",
+        "source": "is_new",
+        "target": "classify",
+        "label": "New"
+      },
+      {
+        "id": "new-other",
+        "source": "is_new",
+        "target": "other",
+        "outcome": "failure",
+        "label": "Other"
+      },
+      {
+        "id": "classify-done",
+        "source": "classify",
+        "target": "done"
+      },
+      {
+        "id": "classify-failed",
+        "source": "classify",
+        "target": "not_classified",
+        "outcome": "failure",
+        "label": "Failed"
+      }
+    ]
+  }
+}

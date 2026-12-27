@@ -1,0 +1,135 @@
+{
+  "description": "Shows zone capacity before and after this risk at the proposed line, and what to do when a limit would be passed.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "capacity-check",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Capacity management",
+      "icon": "gauge",
+      "color": "teal",
+      "subflow": "Capacity management",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "chart",
+          "kind": "chart",
+          "title": "Capacity by peril zone",
+          "subtitle": "USD M at a 75% line",
+          "props": {
+            "type": "bar",
+            "label": "Capacity by peril zone",
+            "category": "zone",
+            "stacked": true,
+            "series": [
+              {
+                "field": "used",
+                "label": "Used",
+                "tone": "info"
+              },
+              {
+                "field": "risk",
+                "label": "This risk",
+                "tone": "violet"
+              },
+              {
+                "field": "free",
+                "label": "Free",
+                "tone": "neutral"
+              }
+            ]
+          },
+          "bind": {
+            "data": "outputs.chart"
+          }
+        },
+        {
+          "id": "rows",
+          "kind": "record-grid",
+          "title": "After this risk at the selected line",
+          "props": {
+            "search": false,
+            "columns": [
+              {
+                "key": "zone",
+                "label": "Zone"
+              },
+              {
+                "key": "capacity",
+                "label": "Capacity $M",
+                "type": "number"
+              },
+              {
+                "key": "used",
+                "label": "Used $M",
+                "type": "number"
+              },
+              {
+                "key": "after",
+                "label": "After $M",
+                "type": "number"
+              },
+              {
+                "key": "utilisation",
+                "label": "Utilisation",
+                "align": "end"
+              },
+              {
+                "key": "status",
+                "label": "Status",
+                "type": "tone",
+                "tones": {
+                  "Within": "success",
+                  "Watch": "warning",
+                  "Over 95%": "danger"
+                }
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.rows"
+          }
+        },
+        {
+          "id": "line",
+          "kind": "option-cards",
+          "title": "Line to write",
+          "props": {},
+          "bind": {
+            "options": "outputs.line",
+            "value": "outputs.line_value"
+          }
+        }
+      ]
+    }
+  }
+}

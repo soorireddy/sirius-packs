@@ -1,0 +1,9 @@
+{
+  "values": {
+    "port": "document_source",
+    "adapter": "upload",
+    "config": {},
+    "enabled": false,
+    "priority": 0
+  }
+}

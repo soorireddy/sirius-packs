@@ -1,0 +1,9 @@
+{
+  "permissions": [
+    "agent.a2a.invoke",
+    "ai.catalog.read",
+    "ai.workflow.run",
+    "event.emission.create",
+    "mcp.invoke"
+  ]
+}

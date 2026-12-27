@@ -1,0 +1,304 @@
+{
+  "name": "Broker Decision",
+  "description": "Follows the quote package with the broker: accepted, countered or declined, and what they ask to change.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "broker-response",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Broker Decision",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "mail",
+            "type": "list",
+            "value": "vars.mail",
+            "description": "Broker response: files"
+          },
+          {
+            "name": "mail_message",
+            "type": "object",
+            "value": "vars.mail_message",
+            "description": "Broker response: the message"
+          },
+          {
+            "name": "counter",
+            "type": "list",
+            "value": "vars.counter",
+            "description": "Counter-offer: findings"
+          },
+          {
+            "name": "engagement",
+            "type": "list",
+            "value": "vars.engagement",
+            "description": "Broker engagement: history"
+          },
+          {
+            "name": "docs",
+            "type": "list",
+            "value": "vars.docs",
+            "description": "Time on each document: chart data"
+          },
+          {
+            "name": "market",
+            "type": "list",
+            "value": "vars.market",
+            "description": "Market position: chart data"
+          },
+          {
+            "name": "market_highlight",
+            "type": "string",
+            "value": "vars.market_highlight",
+            "description": "Market position: highlighted category"
+          },
+          {
+            "name": "decision",
+            "type": "list",
+            "value": "vars.decision",
+            "description": "Conditions"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Collect the broker's replies",
+        "expression": "'Broker Decision: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "mail",
+        "type": "list",
+        "default": [],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "mail_message",
+        "type": "object",
+        "default": {
+          "from": "colin.mbeki@ajg.com",
+          "to": "palakala.reddy@carrier.com",
+          "subject": "RE: Summit Energy Partners – quote options",
+          "received": "2026-09-30 11:02",
+          "body": "Hi Palakala, thanks for the quick turnaround. My client likes Option 3. Before binding they are asking for a USD 30M named-storm sublimit and a USD 200K deductible, and would like the premium closer to USD 270K. For reference, another market has quoted USD 262K with a USD 20M named-storm sublimit. The CL380 wording is fine, and I will send the flood mitigation plan and roof schedule by Friday."
+        },
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "counter",
+        "type": "list",
+        "default": [
+          {
+            "id": "k0",
+            "title": "Named-storm sublimit USD 25M → USD 30M (+USD 6,800)",
+            "detail": "Within your authority",
+            "result": "pass"
+          },
+          {
+            "id": "k1",
+            "title": "All-peril deductible USD 250K → USD 200K (+USD 4,100)",
+            "detail": "Within your authority",
+            "result": "pass"
+          },
+          {
+            "id": "k2",
+            "title": "Premium reduced to target USD 270K (−USD 13,900)",
+            "detail": "Rate override below technical – needs Tier 3 approval",
+            "result": "refer"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "engagement",
+        "type": "list",
+        "default": [
+          {
+            "at": "2026-09-30 09:20",
+            "actor": "Quote package",
+            "action": "Quote package emailed to Colin Mbeki",
+            "tone": "info"
+          },
+          {
+            "at": "2026-09-30 09:34",
+            "actor": "Quote package",
+            "action": "Package opened (2 devices)",
+            "tone": "info"
+          },
+          {
+            "at": "2026-09-30 09:36",
+            "actor": "Quote package",
+            "action": "Option 3 quote viewed for 4 min",
+            "tone": "info"
+          },
+          {
+            "at": "2026-09-30 09:41",
+            "actor": "Quote package",
+            "action": "Forwarded to insured (risk@summitenergypartners.com)",
+            "tone": "violet"
+          },
+          {
+            "at": "2026-09-30 11:02",
+            "actor": "Quote package",
+            "action": "Reply received – counter-offer",
+            "tone": "warning"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "docs",
+        "type": "list",
+        "default": [
+          {
+            "document": "Quote_Option3_v3.0.pdf",
+            "minutes": 4.2
+          },
+          {
+            "document": "Quote_Comparison.pdf",
+            "minutes": 2.1
+          },
+          {
+            "document": "Subjectivities.pdf",
+            "minutes": 1.4
+          },
+          {
+            "document": "Policy_Wording_Specimen.pdf",
+            "minutes": 0.6
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "market",
+        "type": "list",
+        "default": [
+          {
+            "name": "Competitor B",
+            "premium": 288
+          },
+          {
+            "name": "Our quote (Option 3)",
+            "premium": 279.5
+          },
+          {
+            "name": "Expiring premium",
+            "premium": 268
+          },
+          {
+            "name": "Broker target",
+            "premium": 270
+          },
+          {
+            "name": "Competitor A",
+            "premium": 262
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "market_highlight",
+        "type": "string",
+        "default": "Our quote (Option 3)",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "decision",
+        "type": "list",
+        "default": [
+          "Houston terminal flood mitigation plan",
+          "Grand Junction roof replacement schedule",
+          "CL380 added to policy wording"
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

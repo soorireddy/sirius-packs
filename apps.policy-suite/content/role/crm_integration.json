@@ -1,0 +1,8 @@
+{
+  "name": "CRM integration",
+  "description": "Machine identity of the CRM: may only run and read product recommendations.",
+  "kind": "service",
+  "permissions": [
+    "record.read"
+  ]
+}

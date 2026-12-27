@@ -1,0 +1,143 @@
+{
+  "description": "The Extraction failed task's page: why it exists, the email, a decision per document (retry, replace, ignore) and the email's documents as they are now.",
+  "kind": "activity",
+  "sample": {
+    "email_id": "00000000-0000-7000-8000-000000000001",
+    "reason": "A document could not be classified or extracted.",
+    "documents": [
+      {
+        "id": "00000000-0000-7000-8000-000000000004",
+        "name": "application.pdf"
+      }
+    ],
+    "task_id": "00000000-0000-7000-8000-000000000009",
+    "task_number": "HT0000001"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "extraction-failed-task",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "done",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-done",
+        "source": "start",
+        "target": "done",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Extraction failed",
+      "icon": "file-x",
+      "color": "red",
+      "subflow": "Extraction failed task data",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "facts",
+          "kind": "key-facts",
+          "title": "What happened",
+          "bind": {
+            "items": "outputs.facts"
+          }
+        },
+        {
+          "id": "decisions",
+          "kind": "record-grid",
+          "title": "Your decision per document",
+          "span": "half",
+          "props": {
+            "search": false,
+            "empty": "No documents to decide on.",
+            "columns": [
+              {
+                "key": "label",
+                "label": "Document"
+              },
+              {
+                "key": "status",
+                "label": "Decision",
+                "type": "tone",
+                "tones": {
+                  "pending": "warning",
+                  "retry": "info",
+                  "replaced": "teal",
+                  "ignored": "neutral",
+                  "supplement": "violet"
+                }
+              }
+            ],
+            "rowActions": [
+              {
+                "id": "retry_document",
+                "label": "Retry"
+              },
+              {
+                "id": "replace_document",
+                "label": "Replace"
+              },
+              {
+                "id": "ignore_document",
+                "label": "Ignore"
+              }
+            ]
+          },
+          "bind": {
+            "rows": "task.items"
+          }
+        },
+        {
+          "id": "documents",
+          "kind": "record-grid",
+          "title": "Documents now",
+          "span": "half",
+          "props": {
+            "search": false,
+            "empty": "The email has no documents.",
+            "columns": [
+              {
+                "key": "file_name",
+                "label": "File"
+              },
+              {
+                "key": "status",
+                "label": "Status",
+                "type": "tone",
+                "tones": {
+                  "failed": "danger",
+                  "extracted": "success",
+                  "received": "neutral",
+                  "processing": "info",
+                  "awaiting_review": "warning"
+                }
+              },
+              {
+                "key": "document_type",
+                "label": "Type"
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.documents"
+          }
+        }
+      ]
+    }
+  }
+}

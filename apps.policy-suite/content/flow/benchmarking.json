@@ -1,0 +1,291 @@
+{
+  "name": "Benchmarking",
+  "description": "Compares rate, losses and protection with similar bound accounts to show whether this risk is better or worse than its peers.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "peer-benchmarking",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Benchmarking",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "kpis",
+            "type": "list",
+            "value": "vars.kpis",
+            "description": "Items"
+          },
+          {
+            "name": "summary",
+            "type": "string",
+            "value": "vars.summary",
+            "description": "Summary"
+          },
+          {
+            "name": "summary_confidence",
+            "type": "number",
+            "value": "vars.summary_confidence",
+            "description": "Confidence (0-100)"
+          },
+          {
+            "name": "rates",
+            "type": "list",
+            "value": "vars.rates",
+            "description": "Rate distribution: chart data"
+          },
+          {
+            "name": "rates_highlight",
+            "type": "string",
+            "value": "vars.rates_highlight",
+            "description": "Rate distribution: highlighted category"
+          },
+          {
+            "name": "position",
+            "type": "list",
+            "value": "vars.position",
+            "description": "Position vs peers: records"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Select the peer group",
+        "expression": "'Benchmarking: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "kpis",
+        "type": "list",
+        "default": [
+          {
+            "label": "Rate per USD 100 TIV",
+            "value": "0.142",
+            "delta": "+11% vs peer median 0.128",
+            "tone": "warning"
+          },
+          {
+            "label": "Premium",
+            "value": "USD 301.6K",
+            "delta": "peer median USD 272K",
+            "tone": "neutral"
+          },
+          {
+            "label": "5-yr loss ratio",
+            "value": "41%",
+            "delta": "peer median 52%",
+            "tone": "success"
+          },
+          {
+            "label": "Sprinklered TIV",
+            "value": "86%",
+            "delta": "peer median 78%",
+            "tone": "success"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "summary",
+        "type": "string",
+        "default": "Rate sits at the 68th percentile, which is justified by a better-than-peer loss ratio and higher sprinkler coverage. The main gap is Gulf coast flood and wind exposure: 32% of TIV versus 18% for peers. Consider a named-storm sublimit rather than a further rate increase.",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "summary_confidence",
+        "type": "number",
+        "default": 84,
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "rates",
+        "type": "list",
+        "default": [
+          {
+            "rate": "0.08",
+            "peers": 1
+          },
+          {
+            "rate": "0.09",
+            "peers": 2
+          },
+          {
+            "rate": "0.10",
+            "peers": 5
+          },
+          {
+            "rate": "0.11",
+            "peers": 8
+          },
+          {
+            "rate": "0.12",
+            "peers": 11
+          },
+          {
+            "rate": "0.13",
+            "peers": 9
+          },
+          {
+            "rate": "0.14",
+            "peers": 6
+          },
+          {
+            "rate": "0.15",
+            "peers": 3
+          },
+          {
+            "rate": "0.16",
+            "peers": 2
+          },
+          {
+            "rate": "0.17",
+            "peers": 1
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "rates_highlight",
+        "type": "string",
+        "default": "0.14",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "position",
+        "type": "list",
+        "default": [
+          {
+            "id": "Rate per USD 100 TIV",
+            "metric": "Rate per USD 100 TIV",
+            "submission": "0.142",
+            "peer": "0.128",
+            "position": "In line"
+          },
+          {
+            "id": "5-yr loss ratio",
+            "metric": "5-yr loss ratio",
+            "submission": "41%",
+            "peer": "52%",
+            "position": "Favorable"
+          },
+          {
+            "id": "Deductible",
+            "metric": "Deductible",
+            "submission": "USD 250K",
+            "peer": "USD 200K",
+            "position": "Favorable"
+          },
+          {
+            "id": "Sprinklered TIV",
+            "metric": "Sprinklered TIV",
+            "submission": "86%",
+            "peer": "78%",
+            "position": "Favorable"
+          },
+          {
+            "id": "Gulf coast flood/wind TIV",
+            "metric": "Gulf coast flood/wind TIV",
+            "submission": "32%",
+            "peer": "18%",
+            "position": "Unfavorable"
+          },
+          {
+            "id": "Average building age",
+            "metric": "Average building age",
+            "submission": "22 yrs",
+            "peer": "16 yrs",
+            "position": "Unfavorable"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "name": "Quote Workspace",
+  "description": "Rates each quote option, keeps every version and shows what changed the premium between them.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "quote-rating",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Quote Workspace",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "options",
+            "type": "list",
+            "value": "vars.options",
+            "description": "Quote options: options"
+          },
+          {
+            "name": "options_attributes",
+            "type": "list",
+            "value": "vars.options_attributes",
+            "description": "Quote options: compared attributes"
+          },
+          {
+            "name": "options_selected",
+            "type": "string",
+            "value": "vars.options_selected",
+            "description": "Quote options: the option offered"
+          },
+          {
+            "name": "terms",
+            "type": "list",
+            "value": "vars.terms",
+            "description": "Configure the chosen option: fields"
+          },
+          {
+            "name": "documents",
+            "type": "list",
+            "value": "vars.documents",
+            "description": "Quote documents: files"
+          },
+          {
+            "name": "share",
+            "type": "string",
+            "value": "vars.share",
+            "description": "Share with broker: the message"
+          },
+          {
+            "name": "share_to",
+            "type": "string",
+            "value": "vars.share_to",
+            "description": "Share with broker: recipients"
+          },
+          {
+            "name": "share_subject",
+            "type": "string",
+            "value": "vars.share_subject",
+            "description": "Share with broker: the record being checked"
+          },
+          {
+            "name": "share_attachments",
+            "type": "list",
+            "value": "vars.share_attachments",
+            "description": "Share with broker: attached files"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Prepare the rating",
+        "expression": "'Quote Workspace: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "options",
+        "type": "list",
+        "default": [
+          {
+            "id": "Option 1",
+            "name": "Option Option 1 v1.0",
+            "status": "Pending Approval",
+            "tone": "info",
+            "premium": "USD 309,000"
+          },
+          {
+            "id": "Option 2",
+            "name": "Option Option 2 v2.3",
+            "status": "Pending Approval",
+            "tone": "info",
+            "premium": "USD 357,300"
+          },
+          {
+            "id": "Option 3",
+            "name": "Option Option 3 v3.0",
+            "status": "Bound",
+            "tone": "success",
+            "premium": "USD 279,520"
+          },
+          {
+            "id": "Option 4",
+            "name": "Option Option 4 v1.3",
+            "status": "Pending Approval",
+            "tone": "info",
+            "premium": "USD 265,060"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "options_attributes",
+        "type": "list",
+        "default": [
+          {
+            "label": "Limit",
+            "values": [
+              "USD 50M",
+              "USD 75M",
+              "USD 50M",
+              "USD 40M"
+            ]
+          },
+          {
+            "label": "Line",
+            "values": [
+              "100%",
+              "100%",
+              "75%",
+              "100%"
+            ]
+          },
+          {
+            "label": "Named storm",
+            "values": [
+              "2% deductible",
+              "Full limit",
+              "USD 25M sublimit",
+              "USD 15M sublimit"
+            ]
+          },
+          {
+            "label": "Flood",
+            "values": [
+              "USD 10M",
+              "Full limit",
+              "USD 10M",
+              "USD 5M"
+            ]
+          },
+          {
+            "label": "Deductible",
+            "values": [
+              "USD 250K",
+              "USD 150K",
+              "USD 250K",
+              "USD 500K"
+            ]
+          },
+          {
+            "label": "Business interruption",
+            "values": [
+              "18 months",
+              "24 months",
+              "18 months",
+              "12 months"
+            ]
+          },
+          {
+            "label": "Endorsements",
+            "values": [
+              12,
+              13,
+              12,
+              10
+            ]
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "options_selected",
+        "type": "string",
+        "default": "Option 3",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "terms",
+        "type": "list",
+        "default": [
+          {
+            "name": "limit",
+            "label": "Limit",
+            "type": "choice",
+            "choices": [
+              "USD 25M",
+              "USD 37.5M",
+              "USD 50M"
+            ],
+            "value": "USD 37.5M",
+            "required": true
+          },
+          {
+            "name": "line",
+            "label": "Line",
+            "type": "choice",
+            "choices": [
+              "50%",
+              "75%",
+              "100%"
+            ],
+            "value": "75%",
+            "required": true
+          },
+          {
+            "name": "ns",
+            "label": "Named-storm sublimit",
+            "type": "choice",
+            "choices": [
+              "USD 20M",
+              "USD 25M",
+              "USD 30M"
+            ],
+            "value": "USD 25M"
+          },
+          {
+            "name": "ded",
+            "label": "All-peril deductible",
+            "type": "choice",
+            "choices": [
+              "USD 150K",
+              "USD 200K",
+              "USD 250K"
+            ],
+            "value": "USD 250K"
+          },
+          {
+            "name": "bi",
+            "label": "Business interruption (months)",
+            "type": "number",
+            "value": 18
+          },
+          {
+            "name": "notes",
+            "label": "Rating notes",
+            "type": "textarea",
+            "value": "Rate 0.142 per USD 100 TIV; CAT load per model run CAT-2026-0927-114."
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "documents",
+        "type": "list",
+        "default": [
+          {
+            "id": "letter",
+            "name": "Quote_Option3_v3.0.pdf",
+            "kind": "Quote letter",
+            "size": "186 KB",
+            "status": "Generated",
+            "tone": "success",
+            "summary": "Quote letter for Option 3 with subjectivities and the CL380 clause."
+          },
+          {
+            "id": "compare",
+            "name": "Quote_Comparison.pdf",
+            "kind": "Comparison",
+            "size": "92 KB",
+            "status": "Generated",
+            "tone": "success"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "share",
+        "type": "string",
+        "default": "Hi Colin,\n\nPlease find our quote options for Summit Energy Partners attached. Option 3 is our recommended structure: 75% line with a USD 25M named-storm sublimit.\n\nKind regards,\nPalakala",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "share_to",
+        "type": "string",
+        "default": "colin.mbeki@ajg.com",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "share_subject",
+        "type": "string",
+        "default": "Summit Energy Partners – quote options",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "share_attachments",
+        "type": "list",
+        "default": [
+          "Quote_Option3_v3.0.pdf",
+          "Quote_Comparison.pdf"
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

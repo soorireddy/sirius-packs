@@ -3,17 +3,19 @@
   "id": "apps.policy-suite",
   "layer": "application",
   "modules": {
-    "ai": ">=0.0.25",
-    "builder": ">=0.0.25",
-    "connectors": ">=0.0.25",
-    "core": ">=0.0.25"
+    "ai": ">=0.0.26",
+    "builder": ">=0.0.26",
+    "connectors": ">=0.0.26",
+    "core": ">=0.0.26",
+    "intake": ">=0.0.26"
   },
   "name": "Policy Suite",
   "packs": [
     "sirius.ai-starter",
     "sirius.builder-starter",
-    "sirius.data-systems"
+    "sirius.data-systems",
+    "sirius.email-intake"
   ],
   "summary": "Its own look (name, logo, colours and sign-in page), products, product rules and criteria, recommendations and policies, insured fleets, vehicles and trucks, the sanctions list entries screening reads, and the teams, working hours, SLAs, assignment rules and roles the work runs on, and the document classifier and analyzers that read submissions. Demo data adds sample people, cases and tasks, placeholder model connections and an intake mailbox (switched off), and sample AI runs and review statistics.",
-  "version": "1.6.0"
+  "version": "1.8.0"
 }

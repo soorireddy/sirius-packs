@@ -1,0 +1,107 @@
+{
+  "description": "Scores how likely the broker is to bind this quote and how far price moves that likelihood.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "bind-propensity",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Bind Propensity",
+      "icon": "target",
+      "color": "blue",
+      "subflow": "Bind Propensity",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "gauge",
+          "kind": "chart",
+          "title": "Bind probability",
+          "subtitle": "At the quoted premium USD 301.6K",
+          "span": "third",
+          "props": {
+            "type": "gauge",
+            "label": "Likelihood the broker binds this quote",
+            "max": 100,
+            "bands": [
+              {
+                "to": 40,
+                "tone": "danger"
+              },
+              {
+                "to": 65,
+                "tone": "warning"
+              },
+              {
+                "to": 100,
+                "tone": "success"
+              }
+            ],
+            "height": 220
+          },
+          "bind": {
+            "value": "outputs.gauge"
+          }
+        },
+        {
+          "id": "sensitivity",
+          "kind": "chart",
+          "title": "Price sensitivity",
+          "subtitle": "Bind probability by premium, USD K",
+          "span": "two-thirds",
+          "props": {
+            "type": "line",
+            "label": "Bind probability by premium",
+            "category": "premium",
+            "series": [
+              {
+                "field": "probability",
+                "label": "Bind probability %"
+              }
+            ],
+            "height": 220
+          },
+          "bind": {
+            "data": "outputs.sensitivity"
+          }
+        },
+        {
+          "id": "factors",
+          "kind": "findings-list",
+          "title": "Factors",
+          "props": {},
+          "bind": {
+            "findings": "outputs.factors"
+          }
+        }
+      ]
+    }
+  }
+}

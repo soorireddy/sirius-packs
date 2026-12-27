@@ -1,0 +1,155 @@
+{
+  "description": "Runs the catastrophe model on the geocoded schedule: average annual loss and probable maximum loss by peril.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "cat-model-run",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Catastrophe Modelling",
+      "icon": "waves",
+      "color": "teal",
+      "subflow": "Catastrophe Modelling",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "meta",
+          "kind": "key-facts",
+          "props": {},
+          "bind": {
+            "items": "outputs.meta"
+          }
+        },
+        {
+          "id": "kpis",
+          "kind": "kpi-cards",
+          "props": {},
+          "bind": {
+            "items": "outputs.kpis"
+          }
+        },
+        {
+          "id": "summary",
+          "kind": "ai-note",
+          "props": {},
+          "bind": {
+            "text": "outputs.summary",
+            "confidence": "outputs.summary_confidence"
+          }
+        },
+        {
+          "id": "ep",
+          "kind": "chart",
+          "title": "Exceedance probability curve",
+          "subtitle": "USD M",
+          "span": "half",
+          "props": {
+            "type": "line",
+            "label": "Exceedance probability curve",
+            "category": "period",
+            "series": [
+              {
+                "field": "oep",
+                "label": "OEP",
+                "tone": "info"
+              },
+              {
+                "field": "aep",
+                "label": "AEP",
+                "tone": "violet"
+              }
+            ]
+          },
+          "bind": {
+            "data": "outputs.ep"
+          }
+        },
+        {
+          "id": "aal",
+          "kind": "chart",
+          "title": "Average annual loss by peril",
+          "subtitle": "USD K",
+          "span": "half",
+          "props": {
+            "type": "bar",
+            "label": "Average annual loss by peril",
+            "category": "peril",
+            "series": [
+              {
+                "field": "aal",
+                "label": "AAL"
+              }
+            ]
+          },
+          "bind": {
+            "data": "outputs.aal"
+          }
+        },
+        {
+          "id": "top",
+          "kind": "record-grid",
+          "title": "Locations driving the loss",
+          "props": {
+            "search": false,
+            "columns": [
+              {
+                "key": "location",
+                "label": "Location"
+              },
+              {
+                "key": "peril",
+                "label": "Main peril"
+              },
+              {
+                "key": "aal",
+                "label": "AAL",
+                "align": "end"
+              },
+              {
+                "key": "pml",
+                "label": "1-in-100",
+                "align": "end"
+              },
+              {
+                "key": "share",
+                "label": "Share %",
+                "type": "number"
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.top"
+          }
+        }
+      ]
+    }
+  }
+}

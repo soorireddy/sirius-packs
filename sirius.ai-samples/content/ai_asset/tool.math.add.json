@@ -1,0 +1,31 @@
+{
+  "display_name": "Add numbers",
+  "description": "Adds two numbers and returns the sum. Use it for any addition.",
+  "spec": {
+    "executor": {
+      "type": "platform",
+      "function": "calculator.add"
+    },
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "number",
+          "description": "The first number"
+        },
+        "b": {
+          "type": "number",
+          "description": "The second number"
+        }
+      },
+      "required": [
+        "a",
+        "b"
+      ]
+    },
+    "output_schema": {
+      "type": "number"
+    },
+    "timeout_ms": 5000
+  }
+}

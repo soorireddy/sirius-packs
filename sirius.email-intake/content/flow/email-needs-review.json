@@ -1,0 +1,331 @@
+{
+  "name": "Email needs review",
+  "description": "The email was assessed but not fully classified: when it needs a person, a Classify email task asks for the request type, the missing fields or context for the classifier (the flow waits); otherwise document extraction starts. A person's confirmation is stored as the classification, so Email classified continues.",
+  "sample": {
+    "request_type": "new",
+    "classification_status": "pending",
+    "decision_source": "ai",
+    "reason_code": null,
+    "missing_fields": [
+      "customer_name"
+    ],
+    "field_names": [
+      "sender_company"
+    ],
+    "requires_review": true,
+    "attempt": 1,
+    "email_id": "00000000-0000-7000-8000-000000000001"
+  },
+  "design": {
+    "name": "email-needs-review",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Email assessed",
+        "event_type": "email.assessed",
+        "x": 260,
+        "y": 67
+      },
+      {
+        "id": "review",
+        "kind": "condition",
+        "label": "Needs review?",
+        "expression": "event.requires_review == true",
+        "x": 260,
+        "y": 160
+      },
+      {
+        "id": "extracting",
+        "kind": "end",
+        "label": "Extraction started",
+        "x": 316,
+        "y": 637
+      },
+      {
+        "id": "not_started_task",
+        "kind": "record",
+        "table": "task",
+        "operation": "create",
+        "label": "Create review task (not started)",
+        "values": {
+          "short_description": "'Doc Extraction'",
+          "description": "'Document extraction could not start automatically. Check the documents and start it.'",
+          "priority": "2",
+          "category": "'extraction_review'",
+          "parent_id": "flow.subject_id"
+        },
+        "x": 639,
+        "y": 499
+      },
+      {
+        "id": "review_created",
+        "kind": "end",
+        "label": "Review task created",
+        "x": 631,
+        "y": 652
+      },
+      {
+        "id": "docs",
+        "kind": "record",
+        "label": "Look up the email's documents",
+        "table": "document",
+        "operation": "lookup",
+        "values": {
+          "email_id": "event.email_id"
+        },
+        "x": 384,
+        "y": 256
+      },
+      {
+        "id": "has_docs",
+        "kind": "condition",
+        "label": "Any documents?",
+        "expression": "size(outputs.docs.records) > 0",
+        "x": 384,
+        "y": 316
+      },
+      {
+        "id": "no_docs",
+        "kind": "record",
+        "label": "Mark extraction completed (no documents)",
+        "table": "email",
+        "operation": "update",
+        "record_ref": "event.email_id",
+        "values": {
+          "extraction_status": "'completed'"
+        },
+        "x": 456,
+        "y": 420
+      },
+      {
+        "id": "nothing_to_extract",
+        "kind": "end",
+        "label": "No documents to extract",
+        "x": 456,
+        "y": 520
+      },
+      {
+        "id": "each",
+        "kind": "for_each",
+        "label": "Doc Extraction per document",
+        "reference": "Doc Extraction",
+        "expression": "outputs.docs.records",
+        "on_item_failure": "continue",
+        "x": 330,
+        "y": 377
+      },
+      {
+        "id": "in_progress",
+        "kind": "record",
+        "label": "Mark extraction in progress",
+        "table": "email",
+        "operation": "update",
+        "record_ref": "event.email_id",
+        "values": {
+          "extraction_status": "'in_progress'"
+        },
+        "x": 322,
+        "y": 483
+      },
+      {
+        "id": "not_marked",
+        "kind": "end",
+        "label": "Requested, status not set",
+        "x": 473,
+        "y": 650
+      },
+      {
+        "id": "read_email",
+        "kind": "record",
+        "label": "Read the email",
+        "table": "email",
+        "operation": "read",
+        "record_ref": "event.email_id",
+        "x": 200,
+        "y": 248
+      },
+      {
+        "id": "classify",
+        "kind": "human_task",
+        "label": "Classify email",
+        "reference": "intake.email_classification",
+        "question": "Classify email",
+        "values": {
+          "intake_case_id": "flow.subject_id",
+          "email": "{'subject': outputs.read_email.data.subject, 'from': outputs.read_email.data.sender, 'excerpt': outputs.read_email.data.body_text}",
+          "reason": "event.classification_status == 'failed' ? 'The classifier could not decide what this email asks for. Choose the request type, or add context and classify it again.' : 'Required fields are missing. Fill them in from the email, or add context and classify it again.'"
+        },
+        "once_per": "{'case': flow.subject_id, 'attempt': event.attempt}",
+        "x": 159,
+        "y": 340
+      },
+      {
+        "id": "done",
+        "kind": "end",
+        "label": "Classified by a person",
+        "x": 24,
+        "y": 592
+      },
+      {
+        "id": "sender_asked",
+        "kind": "end",
+        "label": "Sender asked",
+        "x": 150,
+        "y": 640
+      },
+      {
+        "id": "not_ours",
+        "kind": "end",
+        "label": "Not for us",
+        "x": 250,
+        "y": 690
+      },
+      {
+        "id": "already_open",
+        "kind": "end",
+        "label": "Already being classified",
+        "x": 60,
+        "y": 690
+      },
+      {
+        "id": "failed",
+        "kind": "end",
+        "label": "Not opened",
+        "x": 211,
+        "y": 593
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-review",
+        "source": "start",
+        "target": "review"
+      },
+      {
+        "id": "notstarted-review",
+        "source": "not_started_task",
+        "target": "review_created"
+      },
+      {
+        "id": "notstarted-failed",
+        "source": "not_started_task",
+        "target": "failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "review-docs",
+        "source": "review",
+        "target": "docs",
+        "label": "No",
+        "outcome": "failure"
+      },
+      {
+        "id": "docs-has",
+        "source": "docs",
+        "target": "has_docs"
+      },
+      {
+        "id": "has-each",
+        "source": "has_docs",
+        "target": "each",
+        "label": "Yes"
+      },
+      {
+        "id": "has-none",
+        "source": "has_docs",
+        "target": "no_docs",
+        "outcome": "failure",
+        "label": "None"
+      },
+      {
+        "id": "none-done",
+        "source": "no_docs",
+        "target": "nothing_to_extract"
+      },
+      {
+        "id": "none-failed",
+        "source": "no_docs",
+        "target": "not_marked",
+        "outcome": "failure"
+      },
+      {
+        "id": "docs-task",
+        "source": "docs",
+        "target": "not_started_task",
+        "outcome": "failure",
+        "label": "Refused"
+      },
+      {
+        "id": "each-progress",
+        "source": "each",
+        "target": "in_progress"
+      },
+      {
+        "id": "each-task",
+        "source": "each",
+        "target": "not_started_task",
+        "outcome": "failure",
+        "label": "Refused"
+      },
+      {
+        "id": "progress-done",
+        "source": "in_progress",
+        "target": "extracting"
+      },
+      {
+        "id": "progress-failed",
+        "source": "in_progress",
+        "target": "not_marked",
+        "outcome": "failure"
+      },
+      {
+        "id": "review-read",
+        "source": "review",
+        "target": "read_email",
+        "label": "Yes"
+      },
+      {
+        "id": "read-classify",
+        "source": "read_email",
+        "target": "classify"
+      },
+      {
+        "id": "read-failed",
+        "source": "read_email",
+        "target": "failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "classify-done",
+        "source": "classify",
+        "target": "done",
+        "label": "classified"
+      },
+      {
+        "id": "classify-asked",
+        "source": "classify",
+        "target": "sender_asked",
+        "label": "ask_sender"
+      },
+      {
+        "id": "classify-rejected",
+        "source": "classify",
+        "target": "not_ours",
+        "label": "rejected"
+      },
+      {
+        "id": "classify-open",
+        "source": "classify",
+        "target": "already_open",
+        "label": "already_open"
+      },
+      {
+        "id": "classify-failed",
+        "source": "classify",
+        "target": "failed",
+        "outcome": "failure"
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "description": "Geocodes every location and marks the imprecise matches a person must place on the map.",
+  "kind": "activity",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "geocoding",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Activity starts",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "activity": {
+      "display_name": "Geo Mapping",
+      "icon": "map-pin",
+      "color": "teal",
+      "subflow": "Geo Mapping",
+      "completion": "person",
+      "blocks": [
+        {
+          "id": "map",
+          "kind": "location-map",
+          "title": "Geocoded locations",
+          "props": {
+            "label": "Geocoded locations",
+            "legend": [
+              {
+                "tone": "info",
+                "label": "Rooftop"
+              },
+              {
+                "tone": "teal",
+                "label": "Street"
+              },
+              {
+                "tone": "warning",
+                "label": "Needs review"
+              }
+            ]
+          },
+          "bind": {
+            "points": "outputs.map"
+          }
+        },
+        {
+          "id": "match",
+          "kind": "match-review",
+          "title": "Resolve: 2200 Riverside Pkwy, Grand Jct",
+          "props": {
+            "decisions": [
+              {
+                "value": "use",
+                "label": "Use this position",
+                "tone": "success"
+              },
+              {
+                "value": "manual",
+                "label": "Place manually",
+                "tone": "warning",
+                "needsRationale": true
+              }
+            ]
+          },
+          "bind": {
+            "candidates": "outputs.match",
+            "subject": "outputs.match_subject"
+          }
+        },
+        {
+          "id": "locations",
+          "kind": "record-grid",
+          "title": "Geocode precision",
+          "props": {
+            "exportable": true,
+            "groupable": [
+              "precision"
+            ],
+            "columns": [
+              {
+                "key": "name",
+                "label": "Location"
+              },
+              {
+                "key": "city",
+                "label": "City"
+              },
+              {
+                "key": "lat",
+                "label": "Latitude",
+                "align": "end"
+              },
+              {
+                "key": "lon",
+                "label": "Longitude",
+                "align": "end"
+              },
+              {
+                "key": "precision",
+                "label": "Precision",
+                "type": "tone",
+                "tones": {
+                  "Rooftop": "success",
+                  "Street": "info",
+                  "Needs review": "warning"
+                }
+              }
+            ]
+          },
+          "bind": {
+            "rows": "outputs.locations"
+          }
+        }
+      ]
+    }
+  }
+}

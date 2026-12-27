@@ -1,0 +1,11 @@
+{
+  "values": {
+    "port": "blob_storage",
+    "adapter": "local_fs",
+    "config": {
+      "root": "./.devdata/blobs"
+    },
+    "enabled": false,
+    "priority": 0
+  }
+}

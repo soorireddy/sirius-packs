@@ -111,7 +111,7 @@
       {
         "hint": "When the rule passes, written over the submission (sub) and product (prod)",
         "label": "Expression",
-        "max_length": 4000,
+        "max_length": 2000,
         "name": "expression",
         "type": "text"
       },

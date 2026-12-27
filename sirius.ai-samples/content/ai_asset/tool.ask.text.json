@@ -1,0 +1,27 @@
+{
+  "display_name": "Ask the text agent",
+  "description": "Sends a text transformation request to the Text transformation agent and returns its answer.",
+  "spec": {
+    "executor": {
+      "type": "agent",
+      "agent": "text-transformation",
+      "remote": false
+    },
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "string",
+          "description": "The request for the agent"
+        }
+      },
+      "required": [
+        "input"
+      ]
+    },
+    "output_schema": {
+      "type": "string"
+    },
+    "timeout_ms": 90000
+  }
+}

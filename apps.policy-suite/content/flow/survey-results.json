@@ -1,0 +1,279 @@
+{
+  "name": "Survey Results",
+  "description": "Reads risk surveys and aerial imagery into construction, occupancy, protection and exposure scores with open recommendations.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "survey-analysis",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Survey Results",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "facts",
+            "type": "list",
+            "value": "vars.facts",
+            "description": "Items"
+          },
+          {
+            "name": "summary",
+            "type": "string",
+            "value": "vars.summary",
+            "description": "Summary"
+          },
+          {
+            "name": "cope",
+            "type": "list",
+            "value": "vars.cope",
+            "description": "COPE scores: chart data"
+          },
+          {
+            "name": "aerial",
+            "type": "list",
+            "value": "vars.aerial",
+            "description": "Aerial imagery findings: findings"
+          },
+          {
+            "name": "recommendations",
+            "type": "list",
+            "value": "vars.recommendations",
+            "description": "Recommendations: records"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Collect the surveys",
+        "expression": "'Survey Results: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "facts",
+        "type": "list",
+        "default": [
+          {
+            "label": "Survey",
+            "value": "SRV-2026-0917"
+          },
+          {
+            "label": "Surveyor",
+            "value": "Marsh Risk Engineering · Dana Whitfield"
+          },
+          {
+            "label": "Survey date",
+            "value": "2026-09-17"
+          },
+          {
+            "label": "Locations visited",
+            "value": "6 of 14 (78% of TIV)"
+          },
+          {
+            "label": "Overall grade",
+            "value": "B+ · 76 / 100",
+            "tone": "success"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "summary",
+        "type": "string",
+        "default": "Well-protected risk with strong management practices. The weakest area is Exposure: 2 Gulf coast sites sit in flood zone AE and the Grand Junction plant is in a high wildfire zone. Two high-priority recommendations should be made subjectivities before binding.",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "cope",
+        "type": "list",
+        "default": [
+          {
+            "category": "Construction",
+            "submission": 74,
+            "peer": 72
+          },
+          {
+            "category": "Occupancy",
+            "submission": 71,
+            "peer": 70
+          },
+          {
+            "category": "Protection",
+            "submission": 86,
+            "peer": 76
+          },
+          {
+            "category": "Exposure",
+            "submission": 63,
+            "peer": 69
+          },
+          {
+            "category": "Management",
+            "submission": 82,
+            "peer": 73
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "aerial",
+        "type": "list",
+        "default": [
+          {
+            "id": "a0",
+            "title": "Roof condition",
+            "detail": "Grand Junction plant: ponding and membrane wear on roughly 30% of the roof; estimated roof age 25+ years.",
+            "result": "fail"
+          },
+          {
+            "id": "a1",
+            "title": "Vegetation",
+            "detail": "Dense brush within 20 m of the east fence at Grand Junction.",
+            "result": "refer"
+          },
+          {
+            "id": "a2",
+            "title": "Yard storage",
+            "detail": "Houston: pallets and drums stored against the building wall.",
+            "result": "refer"
+          },
+          {
+            "id": "a3",
+            "title": "Site changes",
+            "detail": "No new structures since the prior survey except the Pueblo yard extension.",
+            "result": "pass"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "recommendations",
+        "type": "list",
+        "default": [
+          {
+            "id": "R-01",
+            "recommendation": "Install flood barriers at dock doors and relocate electrical panels above base flood elevation",
+            "location": "Houston terminal",
+            "priority": "High",
+            "due": "2026-12-31"
+          },
+          {
+            "id": "R-02",
+            "recommendation": "Replace 1987 roof covering; aerial imagery shows ponding and membrane wear",
+            "location": "Grand Junction plant",
+            "priority": "High",
+            "due": "2027-03-31"
+          },
+          {
+            "id": "R-03",
+            "recommendation": "Create 30 m defensible space and clear vegetation along the east fence line",
+            "location": "Grand Junction plant",
+            "priority": "Medium",
+            "due": "2026-11-30"
+          },
+          {
+            "id": "R-04",
+            "recommendation": "Add low-temperature alarms with remote monitoring on refrigeration units",
+            "location": "Denver HQ & cold storage",
+            "priority": "Medium",
+            "due": "2026-12-15"
+          },
+          {
+            "id": "R-05",
+            "recommendation": "Formalize hot-work permit program for contractors",
+            "location": "All locations",
+            "priority": "Low",
+            "due": "2027-01-31"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}

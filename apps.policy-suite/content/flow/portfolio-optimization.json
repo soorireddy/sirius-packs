@@ -1,0 +1,322 @@
+{
+  "name": "Portfolio Optimization",
+  "description": "Compares line sizes and structures by return on capital, catastrophe load and change in portfolio loss.",
+  "kind": "subflow",
+  "sample": {
+    "case_number": "CS0001010"
+  },
+  "design": {
+    "schema_version": 1,
+    "name": "portfolio-impact",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "subflow_start",
+        "label": "Portfolio Optimization",
+        "x": 300,
+        "y": 60,
+        "inputs": [
+          {
+            "name": "case_number",
+            "type": "string",
+            "required": false,
+            "description": "The case the activity works on"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "case",
+            "type": "object",
+            "value": "outputs.read_case.data",
+            "description": "The case as it is when the activity starts"
+          },
+          {
+            "name": "brief",
+            "type": "string",
+            "value": "outputs.prepare.message",
+            "description": "What was prepared, in words"
+          },
+          {
+            "name": "advice",
+            "type": "string",
+            "value": "vars.advice",
+            "description": "Summary"
+          },
+          {
+            "name": "advice_confidence",
+            "type": "number",
+            "value": "vars.advice_confidence",
+            "description": "Confidence (0-100)"
+          },
+          {
+            "name": "segments",
+            "type": "list",
+            "value": "vars.segments",
+            "description": "Risk versus return by segment: chart data"
+          },
+          {
+            "name": "segments_highlight",
+            "type": "string",
+            "value": "vars.segments_highlight",
+            "description": "Risk versus return by segment: highlighted category"
+          },
+          {
+            "name": "structures",
+            "type": "list",
+            "value": "vars.structures",
+            "description": "Structure: options"
+          },
+          {
+            "name": "structures_value",
+            "type": "string",
+            "value": "vars.structures_value",
+            "description": "Structure: the value"
+          },
+          {
+            "name": "compare",
+            "type": "list",
+            "value": "vars.compare",
+            "description": "Before vs after: options"
+          },
+          {
+            "name": "compare_attributes",
+            "type": "list",
+            "value": "vars.compare_attributes",
+            "description": "Before vs after: compared attributes"
+          },
+          {
+            "name": "compare_selected",
+            "type": "string",
+            "value": "vars.compare_selected",
+            "description": "Before vs after: the option offered"
+          }
+        ]
+      },
+      {
+        "id": "prepare",
+        "kind": "log",
+        "label": "Collect the structures",
+        "expression": "'Portfolio Optimization: case ' + string(event.case_number)",
+        "x": 300,
+        "y": 200
+      },
+      {
+        "id": "read_case",
+        "kind": "record",
+        "label": "Read the case",
+        "table": "case",
+        "operation": "lookup_one",
+        "values": {
+          "number": "event.case_number"
+        },
+        "when_none": "continue",
+        "x": 300,
+        "y": 340
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 480
+      },
+      {
+        "id": "unread",
+        "kind": "end",
+        "label": "Case could not be read",
+        "x": 620,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-prepare",
+        "source": "start",
+        "target": "prepare",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "prepare-read_case",
+        "source": "prepare",
+        "target": "read_case",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-end",
+        "source": "read_case",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      },
+      {
+        "id": "read_case-unread",
+        "source": "read_case",
+        "target": "unread",
+        "outcome": "failure",
+        "label": ""
+      }
+    ],
+    "variables": [
+      {
+        "name": "advice",
+        "type": "string",
+        "default": "Write a 75% line with a USD 25M named-storm sublimit. It gives the best return on capital (14.2%), keeps the Gulf Coast hurricane zone below 95% of capacity and adds only 3.1% to the portfolio 1-in-100 PML.",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "advice_confidence",
+        "type": "number",
+        "default": 87,
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "segments",
+        "type": "list",
+        "default": [
+          {
+            "segment": "Property",
+            "pml": 18,
+            "margin": 14,
+            "premium": 42
+          },
+          {
+            "segment": "Energy",
+            "pml": 26,
+            "margin": 11,
+            "premium": 28
+          },
+          {
+            "segment": "Marine",
+            "pml": 9,
+            "margin": 9,
+            "premium": 12
+          },
+          {
+            "segment": "Casualty",
+            "pml": 6,
+            "margin": 13,
+            "premium": 35
+          },
+          {
+            "segment": "Construction",
+            "pml": 14,
+            "margin": 8,
+            "premium": 16
+          },
+          {
+            "segment": "This risk",
+            "pml": 3.1,
+            "margin": 15.4,
+            "premium": 4
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "segments_highlight",
+        "type": "string",
+        "default": "This risk",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "structures",
+        "type": "list",
+        "default": [
+          {
+            "value": "a",
+            "label": "100% line, standard terms",
+            "description": "Full USD 50M line with a 2% named-storm deductible.",
+            "price": "ROC 11.8%"
+          },
+          {
+            "value": "b",
+            "label": "75% line with USD 25M named-storm sublimit",
+            "description": "USD 37.5M line; named-storm losses capped at USD 25M; Gulf Coast capacity stays below 95%.",
+            "price": "ROC 14.2%",
+            "badge": "Recommended"
+          },
+          {
+            "value": "c",
+            "label": "50% line, standard terms",
+            "description": "USD 25M line; lower premium and lower cat load.",
+            "price": "ROC 12.6%"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "structures_value",
+        "type": "string",
+        "default": "b",
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "compare",
+        "type": "list",
+        "default": [
+          {
+            "id": "a",
+            "name": "100% line",
+            "status": "Standard",
+            "tone": "neutral",
+            "premium": "ROC 11.8%"
+          },
+          {
+            "id": "b",
+            "name": "75% + sublimit",
+            "status": "Recommended",
+            "tone": "success",
+            "premium": "ROC 14.2%"
+          },
+          {
+            "id": "c",
+            "name": "50% line",
+            "status": "Standard",
+            "tone": "neutral",
+            "premium": "ROC 12.6%"
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "compare_attributes",
+        "type": "list",
+        "default": [
+          {
+            "label": "Cat load",
+            "values": [
+              "4.21% → 4.38% (+0.17 pt)",
+              "4.21% → 4.27% (+0.06 pt)",
+              "4.21% → 4.25% (+0.04 pt)"
+            ]
+          },
+          {
+            "label": "Portfolio PML",
+            "values": [
+              "USD 612M → USD 651M (+6.4%)",
+              "USD 612M → USD 631M (+3.1%)",
+              "USD 612M → USD 626M (+2.3%)"
+            ]
+          },
+          {
+            "label": "Return on capital",
+            "values": [
+              "12.9% → 12.8% (−0.1 pt)",
+              "12.9% → 13.3% (+0.4 pt)",
+              "12.9% → 13.0% (+0.1 pt)"
+            ]
+          }
+        ],
+        "description": "Sample value until a step sets it"
+      },
+      {
+        "name": "compare_selected",
+        "type": "string",
+        "default": "b",
+        "description": "Sample value until a step sets it"
+      }
+    ]
+  }
+}
