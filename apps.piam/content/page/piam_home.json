@@ -1,0 +1,183 @@
+{
+  "name": "piam_home",
+  "description": "Access overview: what needs attention now",
+  "kind": "page",
+  "sample": {},
+  "design": {
+    "schema_version": 1,
+    "name": "piam_home",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Page opens",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "page": {
+      "title": "Access overview",
+      "table": "",
+      "template": "",
+      "data": [
+        {
+          "name": "pending_requests",
+          "table": "access_request",
+          "filters": [
+            {
+              "field": "status",
+              "op": "eq",
+              "value": "pending"
+            }
+          ],
+          "sort": "valid_from",
+          "limit": 20,
+          "opens": ""
+        },
+        {
+          "name": "expected_visitors",
+          "table": "visitor",
+          "filters": [
+            {
+              "field": "status",
+              "op": "eq",
+              "value": "expected"
+            }
+          ],
+          "sort": "visit_date",
+          "limit": 20,
+          "opens": ""
+        },
+        {
+          "name": "on_site",
+          "table": "visitor",
+          "filters": [
+            {
+              "field": "status",
+              "op": "eq",
+              "value": "on_site"
+            }
+          ],
+          "sort": "visit_date",
+          "limit": 20,
+          "opens": ""
+        },
+        {
+          "name": "secure_zones",
+          "table": "access_zone",
+          "filters": [
+            {
+              "field": "security_level",
+              "op": "eq",
+              "value": "secure"
+            }
+          ],
+          "sort": "name",
+          "limit": 20,
+          "opens": ""
+        }
+      ],
+      "blocks": [
+        {
+          "id": "header",
+          "kind": "record-header",
+          "props": {
+            "title": "Access overview",
+            "facts": [],
+            "icon": "list"
+          }
+        },
+        {
+          "id": "lists",
+          "kind": "layout",
+          "layout": "grid",
+          "grid": {
+            "columns": "auto",
+            "min": "large"
+          },
+          "slots": [
+            [
+              {
+                "id": "pending-requests",
+                "kind": "record-grid",
+                "title": "Access requests waiting",
+                "props": {
+                  "selectable": false,
+                  "rowActions": [],
+                  "details": false,
+                  "exportable": true
+                },
+                "bind": {
+                  "rows": "data.pending_requests.rows",
+                  "columns": "data.pending_requests.columns"
+                }
+              },
+              {
+                "id": "expected-visitors",
+                "kind": "record-grid",
+                "title": "Visitors expected",
+                "props": {
+                  "selectable": false,
+                  "rowActions": [],
+                  "details": false,
+                  "exportable": true
+                },
+                "bind": {
+                  "rows": "data.expected_visitors.rows",
+                  "columns": "data.expected_visitors.columns"
+                }
+              },
+              {
+                "id": "on-site",
+                "kind": "record-grid",
+                "title": "Visitors on site",
+                "props": {
+                  "selectable": false,
+                  "rowActions": [],
+                  "details": false,
+                  "exportable": true
+                },
+                "bind": {
+                  "rows": "data.on_site.rows",
+                  "columns": "data.on_site.columns"
+                }
+              },
+              {
+                "id": "secure-zones",
+                "kind": "record-grid",
+                "title": "Secure zones",
+                "props": {
+                  "selectable": false,
+                  "rowActions": [],
+                  "details": false,
+                  "exportable": true
+                },
+                "bind": {
+                  "rows": "data.secure_zones.rows",
+                  "columns": "data.secure_zones.columns"
+                }
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

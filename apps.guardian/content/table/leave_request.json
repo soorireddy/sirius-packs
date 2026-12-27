@@ -1,0 +1,125 @@
+{
+  "label": "Leave requests",
+  "description": "Leave employees ask for, and the decision",
+  "spec": {
+    "columns": [
+      {
+        "name": "employee",
+        "label": "Employee",
+        "type": "reference",
+        "reference": "employee",
+        "required": true
+      },
+      {
+        "name": "leave_type",
+        "label": "Type",
+        "type": "choice",
+        "default": "annual",
+        "choices": [
+          {
+            "value": "annual",
+            "label": "Annual",
+            "order": 1,
+            "active": true
+          },
+          {
+            "value": "sick",
+            "label": "Sick",
+            "order": 2,
+            "active": true
+          },
+          {
+            "value": "parental",
+            "label": "Parental",
+            "order": 3,
+            "active": true
+          },
+          {
+            "value": "unpaid",
+            "label": "Unpaid",
+            "order": 4,
+            "active": true
+          }
+        ]
+      },
+      {
+        "name": "from_date",
+        "label": "From",
+        "type": "date",
+        "required": true
+      },
+      {
+        "name": "to_date",
+        "label": "To",
+        "type": "date",
+        "required": true
+      },
+      {
+        "name": "days",
+        "label": "Days",
+        "type": "decimal",
+        "min_value": 0.5,
+        "scale": 1
+      },
+      {
+        "name": "reason",
+        "label": "Reason",
+        "type": "text",
+        "max_length": 1000
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "choice",
+        "default": "pending",
+        "choices": [
+          {
+            "value": "pending",
+            "label": "Pending",
+            "order": 1,
+            "active": true
+          },
+          {
+            "value": "approved",
+            "label": "Approved",
+            "order": 2,
+            "active": true
+          },
+          {
+            "value": "rejected",
+            "label": "Rejected",
+            "order": 3,
+            "active": true
+          },
+          {
+            "value": "cancelled",
+            "label": "Cancelled",
+            "order": 4,
+            "active": true
+          }
+        ]
+      }
+    ],
+    "display_column": "employee",
+    "numbering": {
+      "prefix": "LVR",
+      "digits": 7,
+      "start": 1
+    },
+    "access": {
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      },
+      "api": true,
+      "flows": true
+    }
+  }
+}

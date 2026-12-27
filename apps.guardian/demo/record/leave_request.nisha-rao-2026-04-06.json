@@ -1,0 +1,13 @@
+{
+  "values": {
+    "leave_type": "annual",
+    "from_date": "2026-04-06",
+    "to_date": "2026-04-17",
+    "days": 10.0,
+    "reason": "Spring break",
+    "status": "approved"
+  },
+  "refs": {
+    "employee": "employee.nisha-rao"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "People partner",
+  "description": "manages employees, departments and leave requests.",
+  "kind": "user",
+  "permissions": [
+    "page.read",
+    "record.read",
+    "record.write",
+    "table.read",
+    "task.record.read",
+    "task.record.write"
+  ]
+}

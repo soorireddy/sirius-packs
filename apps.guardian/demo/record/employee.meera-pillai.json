@@ -1,0 +1,13 @@
+{
+  "values": {
+    "full_name": "Meera Pillai",
+    "email": "meera.pillai@example.com",
+    "job_title": "Engineer",
+    "start_date": "2026-11-17",
+    "employment_type": "permanent",
+    "status": "active"
+  },
+  "refs": {
+    "department": "department.engineering"
+  }
+}

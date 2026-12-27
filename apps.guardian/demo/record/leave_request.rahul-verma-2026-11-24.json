@@ -1,0 +1,13 @@
+{
+  "values": {
+    "leave_type": "sick",
+    "from_date": "2026-11-24",
+    "to_date": "2026-11-25",
+    "days": 2.0,
+    "reason": "Flu",
+    "status": "approved"
+  },
+  "refs": {
+    "employee": "employee.rahul-verma"
+  }
+}

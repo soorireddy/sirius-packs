@@ -1,0 +1,13 @@
+{
+  "values": {
+    "leave_type": "annual",
+    "from_date": "2026-08-10",
+    "to_date": "2026-08-14",
+    "days": 5.0,
+    "reason": "Summer holiday",
+    "status": "approved"
+  },
+  "refs": {
+    "employee": "employee.rahul-verma"
+  }
+}

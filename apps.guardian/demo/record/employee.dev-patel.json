@@ -1,0 +1,13 @@
+{
+  "values": {
+    "full_name": "Dev Patel",
+    "email": "dev.patel@example.com",
+    "job_title": "People Partner",
+    "start_date": "2023-09-18",
+    "employment_type": "permanent",
+    "status": "active"
+  },
+  "refs": {
+    "department": "department.people"
+  }
+}

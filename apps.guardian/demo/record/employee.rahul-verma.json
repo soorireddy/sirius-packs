@@ -1,0 +1,13 @@
+{
+  "values": {
+    "full_name": "Rahul Verma",
+    "email": "rahul.verma@example.com",
+    "job_title": "Senior Engineer",
+    "start_date": "2021-07-12",
+    "employment_type": "permanent",
+    "status": "on_leave"
+  },
+  "refs": {
+    "department": "department.engineering"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "values": {
+    "full_name": "Arjun Mehta",
+    "email": "arjun.mehta@example.com",
+    "job_title": "Finance Director",
+    "start_date": "2018-01-08",
+    "employment_type": "permanent",
+    "status": "active"
+  },
+  "refs": {
+    "department": "department.finance"
+  }
+}

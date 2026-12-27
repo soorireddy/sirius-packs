@@ -1,0 +1,13 @@
+{
+  "values": {
+    "full_name": "Ishaan Nair",
+    "email": "ishaan.nair@example.com",
+    "job_title": "Engineering Intern",
+    "start_date": "2026-11-03",
+    "employment_type": "intern",
+    "status": "active"
+  },
+  "refs": {
+    "department": "department.engineering"
+  }
+}

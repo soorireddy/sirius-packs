@@ -1,0 +1,13 @@
+{
+  "values": {
+    "full_name": "Sana Qureshi",
+    "email": "sana.qureshi@example.com",
+    "job_title": "Analyst",
+    "start_date": "2026-12-01",
+    "employment_type": "contract",
+    "status": "active"
+  },
+  "refs": {
+    "department": "department.finance"
+  }
+}

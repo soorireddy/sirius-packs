@@ -1,0 +1,148 @@
+{
+  "name": "guardian_home",
+  "description": "People overview: what needs attention now",
+  "kind": "page",
+  "sample": {},
+  "design": {
+    "schema_version": 1,
+    "name": "guardian_home",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Page opens",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "page": {
+      "title": "People overview",
+      "table": "",
+      "template": "",
+      "data": [
+        {
+          "name": "pending_leave",
+          "table": "leave_request",
+          "filters": [
+            {
+              "field": "status",
+              "op": "eq",
+              "value": "pending"
+            }
+          ],
+          "sort": "from_date",
+          "limit": 20,
+          "opens": ""
+        },
+        {
+          "name": "on_leave",
+          "table": "employee",
+          "filters": [
+            {
+              "field": "status",
+              "op": "eq",
+              "value": "on_leave"
+            }
+          ],
+          "sort": "full_name",
+          "limit": 20,
+          "opens": ""
+        },
+        {
+          "name": "new_joiners",
+          "table": "employee",
+          "filters": [],
+          "sort": "-start_date",
+          "limit": 5,
+          "opens": ""
+        }
+      ],
+      "blocks": [
+        {
+          "id": "header",
+          "kind": "record-header",
+          "props": {
+            "title": "People overview",
+            "facts": [],
+            "icon": "list"
+          }
+        },
+        {
+          "id": "lists",
+          "kind": "layout",
+          "layout": "grid",
+          "grid": {
+            "columns": "auto",
+            "min": "large"
+          },
+          "slots": [
+            [
+              {
+                "id": "pending-leave",
+                "kind": "record-grid",
+                "title": "Leave waiting for a decision",
+                "props": {
+                  "selectable": false,
+                  "rowActions": [],
+                  "details": false,
+                  "exportable": true
+                },
+                "bind": {
+                  "rows": "data.pending_leave.rows",
+                  "columns": "data.pending_leave.columns"
+                }
+              },
+              {
+                "id": "on-leave",
+                "kind": "record-grid",
+                "title": "People on leave",
+                "props": {
+                  "selectable": false,
+                  "rowActions": [],
+                  "details": false,
+                  "exportable": true
+                },
+                "bind": {
+                  "rows": "data.on_leave.rows",
+                  "columns": "data.on_leave.columns"
+                }
+              },
+              {
+                "id": "new-joiners",
+                "kind": "record-grid",
+                "title": "Newest joiners",
+                "props": {
+                  "selectable": false,
+                  "rowActions": [],
+                  "details": false,
+                  "exportable": true
+                },
+                "bind": {
+                  "rows": "data.new_joiners.rows",
+                  "columns": "data.new_joiners.columns"
+                }
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

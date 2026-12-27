@@ -1,0 +1,13 @@
+{
+  "values": {
+    "full_name": "Nisha Rao",
+    "email": "nisha.rao@example.com",
+    "job_title": "Head of Engineering",
+    "start_date": "2019-04-01",
+    "employment_type": "permanent",
+    "status": "active"
+  },
+  "refs": {
+    "department": "department.engineering"
+  }
+}

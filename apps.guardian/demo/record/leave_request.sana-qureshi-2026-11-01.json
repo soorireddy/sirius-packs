@@ -1,0 +1,13 @@
+{
+  "values": {
+    "leave_type": "parental",
+    "from_date": "2026-11-01",
+    "to_date": "2027-01-31",
+    "days": 64.0,
+    "reason": "Parental leave",
+    "status": "approved"
+  },
+  "refs": {
+    "employee": "employee.sana-qureshi"
+  }
+}

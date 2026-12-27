@@ -1,0 +1,15 @@
+{
+  "demo": true,
+  "id": "apps.guardian",
+  "layer": "application",
+  "modules": {
+    "builder": ">=0.0.27",
+    "core": ">=0.0.27"
+  },
+  "name": "Guardian",
+  "packs": [
+    "sirius.builder-starter"
+  ],
+  "summary": "Human resources: people, departments and leave.",
+  "version": "1.0.0"
+}

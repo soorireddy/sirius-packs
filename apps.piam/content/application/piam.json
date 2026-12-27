@@ -1,47 +1,62 @@
 {
-  "description": "Sites, access zones, policies, visitors and their access requests.",
-  "icon": "key-round",
+  "name": "PIAM",
+  "description": "Physical identity and access management",
+  "icon": "shield-check",
+  "home_page": "piam_home",
   "menu": [
     {
-      "icon": "list-checks",
+      "label": "Overview",
+      "description": "Requests waiting, visitors expected, zones",
+      "icon": "layout-dashboard",
+      "target_kind": "page",
+      "target": "piam_home",
+      "permission": "page.read",
+      "module": "PIAM"
+    },
+    {
       "label": "Access requests",
-      "module": "PIAM",
-      "permission": "record.read",
-      "target": "/builder/tables/access_request/records",
-      "target_kind": "route"
-    },
-    {
-      "icon": "users-round",
-      "label": "Visitors",
-      "module": "PIAM",
-      "permission": "record.read",
-      "target": "/builder/tables/visitor/records",
-      "target_kind": "route"
-    },
-    {
-      "icon": "building-2",
-      "label": "Sites",
-      "module": "PIAM",
-      "permission": "record.read",
-      "target": "/builder/tables/site/records",
-      "target_kind": "route"
-    },
-    {
+      "description": "Who asked for which zone, and the decision",
       "icon": "key-round",
-      "label": "Access zones",
-      "module": "PIAM",
-      "permission": "record.read",
-      "target": "/builder/tables/access_zone/records",
-      "target_kind": "route"
+      "target_kind": "page",
+      "target": "piam_access_requests",
+      "permission": "page.read",
+      "module": "PIAM"
     },
     {
+      "label": "Visitors",
+      "description": "Expected, on site and past visitors",
+      "icon": "users-round",
+      "target_kind": "page",
+      "target": "piam_visitors",
+      "permission": "page.read",
+      "module": "PIAM"
+    },
+    {
+      "label": "Access zones",
+      "description": "Zones, their security level and site",
       "icon": "shield-check",
+      "target_kind": "page",
+      "target": "piam_access_zones",
+      "permission": "page.read",
+      "module": "PIAM"
+    },
+    {
+      "label": "Sites",
+      "description": "Buildings and data centres",
+      "icon": "building-2",
+      "target_kind": "page",
+      "target": "piam_sites",
+      "permission": "page.read",
+      "module": "PIAM"
+    },
+    {
       "label": "Access policies",
-      "module": "PIAM",
-      "permission": "record.read",
+      "description": "How long access to each security level may last",
+      "icon": "shield-check",
+      "target_kind": "route",
       "target": "/builder/tables/access_policy/records",
-      "target_kind": "route"
+      "permission": "record.read",
+      "module": "PIAM"
     }
-  ],
-  "name": "PIAM"
+  ]
 }

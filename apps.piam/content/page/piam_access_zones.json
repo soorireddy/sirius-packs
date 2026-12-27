@@ -1,0 +1,77 @@
+{
+  "name": "piam_access_zones",
+  "description": "Every access zones; open one to see and change it",
+  "kind": "page",
+  "sample": {},
+  "design": {
+    "schema_version": 1,
+    "name": "piam_access_zones",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Page opens",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Done",
+        "x": 300,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-end",
+        "source": "start",
+        "target": "end",
+        "outcome": "success",
+        "label": ""
+      }
+    ],
+    "page": {
+      "title": "Access zones",
+      "table": "",
+      "template": "",
+      "data": [
+        {
+          "name": "records",
+          "table": "access_zone",
+          "filters": [],
+          "sort": "name",
+          "limit": 50,
+          "opens": ""
+        }
+      ],
+      "blocks": [
+        {
+          "id": "header",
+          "kind": "record-header",
+          "props": {
+            "title": "Access zones",
+            "facts": [],
+            "icon": "list"
+          }
+        },
+        {
+          "id": "records",
+          "kind": "record-grid",
+          "title": "Access zones",
+          "props": {
+            "selectable": false,
+            "rowActions": [],
+            "details": false,
+            "exportable": true
+          },
+          "bind": {
+            "rows": "data.records.rows",
+            "columns": "data.records.columns"
+          }
+        }
+      ]
+    }
+  }
+}

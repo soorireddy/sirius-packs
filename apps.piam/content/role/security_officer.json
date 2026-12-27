@@ -1,0 +1,13 @@
+{
+  "name": "Security officer",
+  "description": "decides access requests, manages visitors, zones and sites.",
+  "kind": "user",
+  "permissions": [
+    "page.read",
+    "record.read",
+    "record.write",
+    "table.read",
+    "task.record.read",
+    "task.record.write"
+  ]
+}

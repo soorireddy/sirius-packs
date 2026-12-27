@@ -1,0 +1,53 @@
+{
+  "name": "Guardian",
+  "description": "Human resources: people, departments and leave",
+  "icon": "users",
+  "home_page": "guardian_home",
+  "menu": [
+    {
+      "label": "Overview",
+      "description": "Leave waiting, people on leave, new joiners",
+      "icon": "layout-dashboard",
+      "target_kind": "page",
+      "target": "guardian_home",
+      "permission": "page.read",
+      "module": "Guardian"
+    },
+    {
+      "label": "Employees",
+      "description": "Everyone, their department and status",
+      "icon": "users",
+      "target_kind": "page",
+      "target": "guardian_employees",
+      "permission": "page.read",
+      "module": "Guardian"
+    },
+    {
+      "label": "Leave requests",
+      "description": "Requests and their decisions",
+      "icon": "calendar-clock",
+      "target_kind": "page",
+      "target": "guardian_leave_requests",
+      "permission": "page.read",
+      "module": "Guardian"
+    },
+    {
+      "label": "Departments",
+      "description": "Departments, cost centres and heads",
+      "icon": "building-2",
+      "target_kind": "page",
+      "target": "guardian_departments",
+      "permission": "page.read",
+      "module": "Guardian"
+    },
+    {
+      "label": "Leave policies",
+      "description": "Annual leave per employment type",
+      "icon": "calendar-clock",
+      "target_kind": "route",
+      "target": "/builder/tables/leave_policy/records",
+      "permission": "record.read",
+      "module": "Guardian"
+    }
+  ]
+}

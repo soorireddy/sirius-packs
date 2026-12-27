@@ -1,0 +1,63 @@
+{
+  "label": "Leave policies",
+  "description": "Annual leave a full year earns, per employment type",
+  "spec": {
+    "columns": [
+      {
+        "name": "employment_type",
+        "label": "Employment",
+        "type": "choice",
+        "required": true,
+        "unique": true,
+        "choices": [
+          {
+            "value": "permanent",
+            "label": "Permanent",
+            "order": 1,
+            "active": true
+          },
+          {
+            "value": "contract",
+            "label": "Contract",
+            "order": 2,
+            "active": true
+          },
+          {
+            "value": "intern",
+            "label": "Intern",
+            "order": 3,
+            "active": true
+          }
+        ]
+      },
+      {
+        "name": "annual_days",
+        "label": "Annual leave (days)",
+        "type": "decimal",
+        "required": true
+      }
+    ],
+    "display_column": "employment_type",
+    "access": {
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "create": [
+          "admin"
+        ],
+        "delete": [
+          "admin"
+        ],
+        "update": [
+          "admin"
+        ]
+      },
+      "api": true,
+      "flows": true
+    }
+  }
+}

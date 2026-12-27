@@ -1,0 +1,113 @@
+{
+  "label": "Employees",
+  "description": "Everyone employed, with department and status",
+  "spec": {
+    "columns": [
+      {
+        "name": "full_name",
+        "label": "Name",
+        "type": "string",
+        "max_length": 80,
+        "required": true
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "email",
+        "unique": true
+      },
+      {
+        "name": "department",
+        "label": "Department",
+        "type": "reference",
+        "reference": "department",
+        "required": true
+      },
+      {
+        "name": "job_title",
+        "label": "Job title",
+        "type": "string",
+        "max_length": 80
+      },
+      {
+        "name": "start_date",
+        "label": "Start date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "name": "employment_type",
+        "label": "Employment",
+        "type": "choice",
+        "default": "permanent",
+        "choices": [
+          {
+            "value": "permanent",
+            "label": "Permanent",
+            "order": 1,
+            "active": true
+          },
+          {
+            "value": "contract",
+            "label": "Contract",
+            "order": 2,
+            "active": true
+          },
+          {
+            "value": "intern",
+            "label": "Intern",
+            "order": 3,
+            "active": true
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "choice",
+        "default": "active",
+        "choices": [
+          {
+            "value": "active",
+            "label": "Active",
+            "order": 1,
+            "active": true
+          },
+          {
+            "value": "on_leave",
+            "label": "On leave",
+            "order": 2,
+            "active": true
+          },
+          {
+            "value": "left",
+            "label": "Left",
+            "order": 3,
+            "active": true
+          }
+        ]
+      }
+    ],
+    "display_column": "full_name",
+    "numbering": {
+      "prefix": "EMP",
+      "digits": 6,
+      "start": 1
+    },
+    "access": {
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      },
+      "api": true,
+      "flows": true
+    }
+  }
+}

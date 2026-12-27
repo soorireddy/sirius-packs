@@ -1,0 +1,13 @@
+{
+  "values": {
+    "leave_type": "annual",
+    "from_date": "2026-12-22",
+    "to_date": "2026-12-31",
+    "days": 6.0,
+    "reason": "Year-end holiday",
+    "status": "pending"
+  },
+  "refs": {
+    "employee": "employee.rahul-verma"
+  }
+}

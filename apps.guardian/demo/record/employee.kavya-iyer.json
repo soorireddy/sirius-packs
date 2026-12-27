@@ -1,0 +1,13 @@
+{
+  "values": {
+    "full_name": "Kavya Iyer",
+    "email": "kavya.iyer@example.com",
+    "job_title": "Head of People",
+    "start_date": "2020-02-03",
+    "employment_type": "permanent",
+    "status": "active"
+  },
+  "refs": {
+    "department": "department.people"
+  }
+}
