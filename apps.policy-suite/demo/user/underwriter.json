@@ -1,0 +1,10 @@
+{
+  "display_name": "Underwriter",
+  "groups": [
+    "user_group.request-approvers",
+    "user_group.underwriting-operations"
+  ],
+  "roles": [
+    "underwriter"
+  ]
+}

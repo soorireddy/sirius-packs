@@ -1,0 +1,79 @@
+{
+  "description": "Driver schedule extraction",
+  "fields": [
+    {
+      "description": "Named insured or assured exactly as stated; never derive it from the sender",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "named_insured",
+      "sort_order": 0
+    },
+    {
+      "description": "Policy or certificate number as printed; absent when not stated or N/A",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_number",
+      "sort_order": 1
+    },
+    {
+      "description": "One entry per driver; personal data is limited to what underwriting needs",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One driver",
+        "properties": {
+          "assigned_vehicles": {
+            "description": "Vehicles assigned to the driver as stated",
+            "type": "string"
+          },
+          "declared_incidents": {
+            "description": "Declared accidents, claims or convictions wording",
+            "type": "string"
+          },
+          "driver_reference": {
+            "description": "Driver number or reference",
+            "type": "string"
+          },
+          "license_class": {
+            "description": "Licence class or category",
+            "type": "string"
+          },
+          "license_jurisdiction": {
+            "description": "Licence issuing country or state",
+            "type": "string"
+          },
+          "name": {
+            "description": "Driver name as stated",
+            "type": "string"
+          },
+          "years_licensed": {
+            "description": "Years licensed or driving experience as stated",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "method": "extract",
+      "name": "drivers",
+      "sort_order": 2
+    },
+    {
+      "description": "Number of drivers stated in the schedule",
+      "estimate_source_and_confidence": true,
+      "field_type": "number",
+      "method": "extract",
+      "name": "stated_driver_count",
+      "sort_order": 3
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "returnDetails": true
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "assigned_to": "operations",
+  "case_type": "servicing",
+  "category": "billing",
+  "channel": "phone",
+  "class": "case",
+  "comments": [
+    "Your premium changed because of the renewal rate review."
+  ],
+  "group": "user_group.customer-service",
+  "priority": 4,
+  "resolution_code": "answered",
+  "resolution_notes": "Explained the rate change at renewal.",
+  "short_description": "Why did the premium change?",
+  "state": 3,
+  "type": "question"
+}

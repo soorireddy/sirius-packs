@@ -1,0 +1,9 @@
+{
+  "display_name": "Extraction Specialist",
+  "groups": [
+    "user_group.extraction-reviewers"
+  ],
+  "roles": [
+    "extraction_specialist"
+  ]
+}

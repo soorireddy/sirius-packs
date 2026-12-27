@@ -1,0 +1,11 @@
+{
+  "display_name": "Operations User",
+  "groups": [
+    "user_group.customer-service",
+    "user_group.intake-desk",
+    "user_group.underwriting-operations"
+  ],
+  "roles": [
+    "operations_user"
+  ]
+}

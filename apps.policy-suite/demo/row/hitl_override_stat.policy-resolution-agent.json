@@ -1,0 +1,14 @@
+{
+  "values": {
+    "accepted": 0,
+    "agent_name": "policy-resolution-agent",
+    "avg_confidence": 0.48,
+    "corrected": 0,
+    "model_version": "<exact-version>",
+    "override_rate": 1.0,
+    "period_kind": "day",
+    "period_start": 1791763200000,
+    "rejected": 2,
+    "total_decisions": 2
+  }
+}

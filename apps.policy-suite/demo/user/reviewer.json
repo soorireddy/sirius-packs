@@ -1,0 +1,11 @@
+{
+  "display_name": "HITL Reviewer",
+  "groups": [
+    "user_group.customer-service",
+    "user_group.extraction-reviewers",
+    "user_group.intake-desk"
+  ],
+  "roles": [
+    "hitl_reviewer"
+  ]
+}

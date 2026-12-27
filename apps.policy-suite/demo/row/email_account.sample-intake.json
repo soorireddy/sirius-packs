@@ -1,0 +1,56 @@
+{
+  "values": {
+    "address": "intake@example.com",
+    "classification_required": true,
+    "classification_rules": {
+      "change": {
+        "optional": [
+          "customer",
+          "sender_company"
+        ],
+        "required": [
+          "reference_number"
+        ]
+      },
+      "new": {
+        "optional": [
+          "customer",
+          "sender_company"
+        ],
+        "required": []
+      },
+      "renewal": {
+        "optional": [
+          "customer",
+          "sender_company"
+        ],
+        "required": [
+          "reference_number"
+        ]
+      },
+      "update": {
+        "optional": [
+          "customer",
+          "sender_company"
+        ],
+        "required": [
+          "record_number"
+        ]
+      }
+    },
+    "classification_sources": [
+      "subject",
+      "body"
+    ],
+    "connection_config": {
+      "host": "imap.example.com",
+      "port": 993,
+      "username": "intake@example.com"
+    },
+    "document_classification_required": true,
+    "enabled": false,
+    "folder": "INBOX",
+    "mailbox_type": "all",
+    "provider": "imap"
+  }
+}

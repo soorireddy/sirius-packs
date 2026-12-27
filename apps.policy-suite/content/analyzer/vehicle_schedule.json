@@ -1,0 +1,107 @@
+{
+  "description": "Vehicle / fleet schedule extraction",
+  "fields": [
+    {
+      "description": "Named insured or assured exactly as stated; never derive it from the sender",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "named_insured",
+      "sort_order": 0
+    },
+    {
+      "description": "Policy or certificate number as printed; absent when not stated or N/A",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_number",
+      "sort_order": 1
+    },
+    {
+      "description": "Date the schedule is stated as of",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "as_of_date",
+      "sort_order": 2
+    },
+    {
+      "description": "Currency of vehicle values as ISO 4217 code when unambiguous",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "currency",
+      "sort_order": 3
+    },
+    {
+      "description": "One entry per vehicle row",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One vehicle",
+        "properties": {
+          "garaging_address": {
+            "description": "Garaging address or location",
+            "type": "string"
+          },
+          "make": {
+            "description": "Make",
+            "type": "string"
+          },
+          "model": {
+            "description": "Model",
+            "type": "string"
+          },
+          "registration": {
+            "description": "Registration or license plate",
+            "type": "string"
+          },
+          "use": {
+            "description": "Use, e.g. business, goods carrying or passenger",
+            "type": "string"
+          },
+          "value": {
+            "description": "Insured or stated value",
+            "type": "number"
+          },
+          "vehicle_reference": {
+            "description": "Vehicle or unit number",
+            "type": "string"
+          },
+          "vehicle_type": {
+            "description": "Vehicle type or body, e.g. truck, trailer or car",
+            "type": "string"
+          },
+          "vin": {
+            "description": "Vehicle identification number (VIN)",
+            "type": "string"
+          },
+          "year": {
+            "description": "Model year",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "method": "extract",
+      "name": "vehicles",
+      "sort_order": 4
+    },
+    {
+      "description": "Number of vehicles stated in the schedule",
+      "estimate_source_and_confidence": true,
+      "field_type": "number",
+      "method": "extract",
+      "name": "stated_vehicle_count",
+      "sort_order": 5
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "returnDetails": true
+    }
+  }
+}

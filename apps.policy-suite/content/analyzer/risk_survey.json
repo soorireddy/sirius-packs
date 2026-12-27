@@ -1,0 +1,191 @@
+{
+  "description": "Risk survey / engineering / inspection report extraction",
+  "fields": [
+    {
+      "description": "Named insured or assured exactly as stated; never derive it from the sender",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "named_insured",
+      "sort_order": 0
+    },
+    {
+      "description": "Date the site inspection took place, not the report date",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "survey_date",
+      "sort_order": 1
+    },
+    {
+      "description": "Surveyor or engineering firm",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "surveyor",
+      "sort_order": 2
+    },
+    {
+      "description": "Location name or reference surveyed",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "location_reference",
+      "sort_order": 3
+    },
+    {
+      "description": "Address of the surveyed site",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "address",
+      "sort_order": 4
+    },
+    {
+      "description": "Construction description",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "construction",
+      "sort_order": 5
+    },
+    {
+      "description": "Occupancy or processes at the site",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "occupancy",
+      "sort_order": 6
+    },
+    {
+      "description": "Year built",
+      "estimate_source_and_confidence": true,
+      "field_type": "number",
+      "method": "extract",
+      "name": "year_built",
+      "sort_order": 7
+    },
+    {
+      "description": "Fire protection including sprinklers, alarms and fire brigade",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "fire_protection",
+      "sort_order": 8
+    },
+    {
+      "description": "Security arrangements",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "security",
+      "sort_order": 9
+    },
+    {
+      "description": "Flood, windstorm, earthquake or other natural hazard exposure",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "natural_hazard_exposure",
+      "sort_order": 10
+    },
+    {
+      "description": "Hazards identified by the surveyor",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One hazard",
+        "type": "string"
+      },
+      "method": "extract",
+      "name": "hazards",
+      "sort_order": 11
+    },
+    {
+      "description": "Loss estimates such as PML or EML",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One loss estimate",
+        "properties": {
+          "amount": {
+            "description": "Estimated amount",
+            "type": "number"
+          },
+          "basis": {
+            "description": "Scenario or basis of the estimate",
+            "type": "string"
+          },
+          "currency": {
+            "description": "Currency of the estimate",
+            "type": "string"
+          },
+          "name": {
+            "description": "Estimate name, e.g. PML or EML",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "method": "extract",
+      "name": "loss_estimates",
+      "sort_order": 12
+    },
+    {
+      "description": "Risk improvement recommendations",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One recommendation",
+        "properties": {
+          "due_date": {
+            "description": "Due date",
+            "type": "date"
+          },
+          "priority": {
+            "description": "Priority as stated",
+            "type": "string"
+          },
+          "recommendation": {
+            "description": "Recommendation text",
+            "type": "string"
+          },
+          "reference": {
+            "description": "Recommendation number",
+            "type": "string"
+          },
+          "status": {
+            "description": "Completion status as stated",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "method": "extract",
+      "name": "recommendations",
+      "sort_order": 13
+    },
+    {
+      "description": "Overall risk grade only when explicitly stated by the surveyor",
+      "enum_values": [
+        "low",
+        "medium",
+        "high",
+        "not_stated"
+      ],
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "classify",
+      "name": "risk_grade",
+      "sort_order": 14
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "returnDetails": true
+    }
+  }
+}

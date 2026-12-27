@@ -1,0 +1,229 @@
+{
+  "description": "Placement slip / Market Reform Contract (MRC) extraction",
+  "fields": [
+    {
+      "description": "Unique Market Reference (UMR) or market reference as printed",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "market_reference",
+      "sort_order": 0
+    },
+    {
+      "description": "Type of insurance stated in the slip, e.g. property damage and business interruption",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "slip_type",
+      "sort_order": 1
+    },
+    {
+      "description": "Named insured or assured exactly as stated; never derive it from the sender",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "named_insured",
+      "sort_order": 2
+    },
+    {
+      "description": "Broker or intermediary named in the document",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker",
+      "sort_order": 3
+    },
+    {
+      "description": "Policy or cover period start (inception) date, not the document date",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "policy_start_date",
+      "sort_order": 4
+    },
+    {
+      "description": "Policy or cover period end (expiry) date",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "policy_end_date",
+      "sort_order": 5
+    },
+    {
+      "description": "Interest or subject matter insured as stated",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "interests_insured",
+      "sort_order": 6
+    },
+    {
+      "description": "Territorial limits or situation wording",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "territorial_limits",
+      "sort_order": 7
+    },
+    {
+      "description": "Choice of law and jurisdiction wording",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "governing_law",
+      "sort_order": 8
+    },
+    {
+      "description": "Coverages and sections with their limits and deductibles",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One coverage or section exactly as stated",
+        "properties": {
+          "deductible": {
+            "description": "Deductible or excess stated for this coverage",
+            "properties": {
+              "amount": {
+                "description": "Amount as stated, applying only an explicitly stated scale such as thousands",
+                "type": "number"
+              },
+              "currency": {
+                "description": "ISO 4217 currency code only when unambiguous; otherwise the printed symbol",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "limit": {
+            "description": "Limit stated for this coverage",
+            "properties": {
+              "amount": {
+                "description": "Amount as stated, applying only an explicitly stated scale such as thousands",
+                "type": "number"
+              },
+              "currency": {
+                "description": "ISO 4217 currency code only when unambiguous; otherwise the printed symbol",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "limit_basis": {
+            "description": "How the limit applies, e.g. each occurrence or annual aggregate",
+            "type": "string"
+          },
+          "name": {
+            "description": "Coverage or section name as printed",
+            "type": "string"
+          },
+          "peril": {
+            "description": "Covered peril or cause of loss when stated",
+            "type": "string"
+          },
+          "scope_wording": {
+            "description": "Original wording that defines the coverage scope",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "method": "extract",
+      "name": "coverages",
+      "sort_order": 9
+    },
+    {
+      "description": "Total premium stated in the slip (100% unless a share basis is stated)",
+      "estimate_source_and_confidence": true,
+      "field_type": "object",
+      "method": "extract",
+      "name": "premium",
+      "properties": {
+        "amount": {
+          "description": "Amount as stated, applying only an explicitly stated scale such as thousands",
+          "type": "number"
+        },
+        "currency": {
+          "description": "ISO 4217 currency code only when unambiguous; otherwise the printed symbol",
+          "type": "string"
+        }
+      },
+      "sort_order": 10
+    },
+    {
+      "description": "Brokerage or commission percentage as stated",
+      "estimate_source_and_confidence": true,
+      "field_type": "number",
+      "method": "extract",
+      "name": "commission_percent",
+      "sort_order": 11
+    },
+    {
+      "description": "Insurer lines on the slip",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One insurer participation",
+        "properties": {
+          "insurer": {
+            "description": "Participating insurer or syndicate",
+            "type": "string"
+          },
+          "role": {
+            "description": "Role such as lead or follower when stated",
+            "type": "string"
+          },
+          "signed_share_percent": {
+            "description": "Signed line percentage when stated",
+            "type": "number"
+          },
+          "written_share_percent": {
+            "description": "Written line percentage",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "method": "extract",
+      "name": "participations",
+      "sort_order": 12
+    },
+    {
+      "description": "Conditions, warranties, exclusions and subjectivities",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One clause",
+        "properties": {
+          "kind": {
+            "description": "Exclusion, condition, warranty, subjectivity or extension, as stated",
+            "type": "string"
+          },
+          "reference": {
+            "description": "Clause reference or number, e.g. LMA5021",
+            "type": "string"
+          },
+          "title": {
+            "description": "Clause title as printed",
+            "type": "string"
+          },
+          "wording": {
+            "description": "Clause wording or summary as printed",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "method": "extract",
+      "name": "conditions",
+      "sort_order": 13
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "returnDetails": true
+    }
+  }
+}

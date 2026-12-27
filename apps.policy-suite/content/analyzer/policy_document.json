@@ -1,0 +1,192 @@
+{
+  "description": "Policy, declarations, schedule or wording extraction",
+  "fields": [
+    {
+      "description": "Which part of a policy this document is",
+      "enum_values": [
+        "schedule_or_declarations",
+        "policy_wording",
+        "full_policy",
+        "endorsement",
+        "other"
+      ],
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "classify",
+      "name": "document_subtype",
+      "sort_order": 0
+    },
+    {
+      "description": "Policy or certificate number as printed; absent when not stated or N/A",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_number",
+      "sort_order": 1
+    },
+    {
+      "description": "Named insured or assured exactly as stated; never derive it from the sender",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "named_insured",
+      "sort_order": 2
+    },
+    {
+      "description": "Insurer, carrier or lead market named in the document",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "insurer",
+      "sort_order": 3
+    },
+    {
+      "description": "Broker or intermediary named in the document",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker",
+      "sort_order": 4
+    },
+    {
+      "description": "Line of business as stated, e.g. commercial property or commercial auto",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "line_of_business",
+      "sort_order": 5
+    },
+    {
+      "description": "Policy or cover period start (inception) date, not the document date",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "policy_start_date",
+      "sort_order": 6
+    },
+    {
+      "description": "Policy or cover period end (expiry) date",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "policy_end_date",
+      "sort_order": 7
+    },
+    {
+      "description": "Total premium stated in the policy",
+      "estimate_source_and_confidence": true,
+      "field_type": "object",
+      "method": "extract",
+      "name": "premium",
+      "properties": {
+        "amount": {
+          "description": "Amount as stated, applying only an explicitly stated scale such as thousands",
+          "type": "number"
+        },
+        "currency": {
+          "description": "ISO 4217 currency code only when unambiguous; otherwise the printed symbol",
+          "type": "string"
+        }
+      },
+      "sort_order": 8
+    },
+    {
+      "description": "Coverages and sections with limits and deductibles",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One coverage or section exactly as stated",
+        "properties": {
+          "deductible": {
+            "description": "Deductible or excess stated for this coverage",
+            "properties": {
+              "amount": {
+                "description": "Amount as stated, applying only an explicitly stated scale such as thousands",
+                "type": "number"
+              },
+              "currency": {
+                "description": "ISO 4217 currency code only when unambiguous; otherwise the printed symbol",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "limit": {
+            "description": "Limit stated for this coverage",
+            "properties": {
+              "amount": {
+                "description": "Amount as stated, applying only an explicitly stated scale such as thousands",
+                "type": "number"
+              },
+              "currency": {
+                "description": "ISO 4217 currency code only when unambiguous; otherwise the printed symbol",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "limit_basis": {
+            "description": "How the limit applies, e.g. each occurrence or annual aggregate",
+            "type": "string"
+          },
+          "name": {
+            "description": "Coverage or section name as printed",
+            "type": "string"
+          },
+          "peril": {
+            "description": "Covered peril or cause of loss when stated",
+            "type": "string"
+          },
+          "scope_wording": {
+            "description": "Original wording that defines the coverage scope",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "method": "extract",
+      "name": "coverages",
+      "sort_order": 9
+    },
+    {
+      "description": "Insured premises or addresses listed",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One address",
+        "type": "string"
+      },
+      "method": "extract",
+      "name": "insured_locations",
+      "sort_order": 10
+    },
+    {
+      "description": "Endorsements or forms listed",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One endorsement or form reference",
+        "type": "string"
+      },
+      "method": "extract",
+      "name": "endorsement_references",
+      "sort_order": 11
+    },
+    {
+      "description": "Policy wording name and edition",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "wording_edition",
+      "sort_order": 12
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "returnDetails": true
+    }
+  }
+}

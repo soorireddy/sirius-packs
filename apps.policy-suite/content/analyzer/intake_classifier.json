@@ -1,0 +1,79 @@
+{
+  "categories": [
+    {
+      "category": "broker_email",
+      "description": "Broker email, submission email or covering letter that instructs the insurer: new business or renewal requests, requested coverages, deadlines, target premium and references to attached documents. Classify each attachment by its own content, not as part of the email.",
+      "sort_order": 0,
+      "target": "broker_email"
+    },
+    {
+      "category": "placement_slip",
+      "description": "Placement slip, quote slip or Market Reform Contract (MRC): a structured summary of a risk placed with insurers, with headings such as Unique Market Reference, Type, Insured, Period, Interest, Limit, Deductible, Premium, Conditions and Subscription Agreement, plus insurer participations. A schedule of property values alone is a statement of values.",
+      "sort_order": 1,
+      "target": "placement_slip"
+    },
+    {
+      "category": "insurance_application",
+      "description": "Insurance application, proposal form or ACORD form completed by the applicant: question-and-answer sections about the business, operations, exposures, locations, prior insurance and declarations, often with a printed form number and a signature. An email that merely mentions an application is a broker email.",
+      "sort_order": 2,
+      "target": "insurance_application"
+    },
+    {
+      "category": "statement_of_values",
+      "description": "Statement or schedule of values (SOV): a table of insured locations or buildings with declared values such as building, contents, stock and business interruption, often with construction, occupancy and protection columns and totals. A narrative inspection report is a risk survey; a list of vehicles is a vehicle schedule.",
+      "sort_order": 3,
+      "target": "statement_of_values"
+    },
+    {
+      "category": "loss_run",
+      "description": "Loss run or claims history report from an insurer or broker: individual claims with loss dates, descriptions, status and paid, outstanding and incurred amounts for a stated period and valuation date, or an explicit no-losses statement. Premium and loss ratio summaries by period are a loss ratio report.",
+      "sort_order": 4,
+      "target": "loss_run"
+    },
+    {
+      "category": "loss_ratio_report",
+      "description": "Loss ratio report: premiums, losses and loss ratios organised by policy, accident or underwriting period, possibly with claim counts. A list of individual claims without period ratios is a loss run.",
+      "sort_order": 5,
+      "target": "loss_ratio_report"
+    },
+    {
+      "category": "policy_document",
+      "description": "Existing or expiring insurance policy, policy schedule, declarations page or policy wording issued by an insurer: policy number, period, insured, coverages, limits, deductibles, conditions, exclusions and endorsements. A broker's proposed terms are a placement slip.",
+      "sort_order": 6,
+      "target": "policy_document"
+    },
+    {
+      "category": "risk_survey",
+      "description": "Risk survey, engineering, loss control or inspection report written after a site visit: narrative findings on construction, occupancy, fire protection, security and hazards, loss estimates and risk improvement recommendations. A location values table alone is a statement of values.",
+      "sort_order": 7,
+      "target": "risk_survey"
+    },
+    {
+      "category": "vehicle_schedule",
+      "description": "Vehicle or fleet schedule for commercial auto or motor insurance: a list of vehicles with registration or VIN, make, model, year, use, garaging location and values. A list of drivers is a driver schedule.",
+      "sort_order": 8,
+      "target": "vehicle_schedule"
+    },
+    {
+      "category": "driver_schedule",
+      "description": "Driver schedule or named driver list for commercial auto or motor insurance: drivers with licence details, experience, claims or convictions and vehicle assignments. A list of vehicles without drivers is a vehicle schedule.",
+      "sort_order": 9,
+      "target": "driver_schedule"
+    },
+    {
+      "category": "other",
+      "description": "Readable content outside the supported categories, such as invoices, financial statements or unrelated correspondence. This is a business classification for review, not a processing failure.",
+      "sort_order": 10
+    }
+  ],
+  "description": "Commercial property and auto submission document classifier with routing to dedicated extractors",
+  "kind": "classifier",
+  "model_role": "classification",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "enableSegment": true,
+      "returnDetails": true
+    }
+  }
+}

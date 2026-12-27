@@ -1,0 +1,103 @@
+{
+  "description": "Loss ratio report extraction",
+  "fields": [
+    {
+      "description": "Named insured or assured exactly as stated; never derive it from the sender",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "named_insured",
+      "sort_order": 0
+    },
+    {
+      "description": "Lines, policies or programs the report covers",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "report_scope",
+      "sort_order": 1
+    },
+    {
+      "description": "Date the figures are valued as of",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "valuation_date",
+      "sort_order": 2
+    },
+    {
+      "description": "Currency of premiums and losses as ISO 4217 code when unambiguous",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "currency",
+      "sort_order": 3
+    },
+    {
+      "description": "One row per reported period",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One reporting period",
+        "properties": {
+          "claim_count": {
+            "description": "Number of claims for the period",
+            "type": "number"
+          },
+          "end_date": {
+            "description": "Period end date",
+            "type": "date"
+          },
+          "loss_basis": {
+            "description": "Loss basis, e.g. paid or incurred",
+            "type": "string"
+          },
+          "losses": {
+            "description": "Losses for the period",
+            "type": "number"
+          },
+          "period_label": {
+            "description": "Period exactly as stated, e.g. 2023/24 policy year",
+            "type": "string"
+          },
+          "premium": {
+            "description": "Premium for the period",
+            "type": "number"
+          },
+          "premium_basis": {
+            "description": "Premium basis, e.g. earned or written, gross or net",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Period start date",
+            "type": "date"
+          },
+          "stated_loss_ratio_percent": {
+            "description": "Loss ratio as printed; never calculate it",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "method": "extract",
+      "name": "periods",
+      "sort_order": 4
+    },
+    {
+      "description": "Overall loss ratio as printed; never calculate it",
+      "estimate_source_and_confidence": true,
+      "field_type": "number",
+      "method": "extract",
+      "name": "stated_overall_loss_ratio_percent",
+      "sort_order": 5
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "returnDetails": true
+    }
+  }
+}

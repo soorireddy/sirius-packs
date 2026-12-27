@@ -1,0 +1,14 @@
+{
+  "values": {
+    "accepted": 8,
+    "agent_name": "document-classifier-agent",
+    "avg_confidence": 0.95,
+    "corrected": 1,
+    "model_version": "<exact-version>",
+    "override_rate": 0.1111,
+    "period_kind": "day",
+    "period_start": 1791763200000,
+    "rejected": 0,
+    "total_decisions": 9
+  }
+}

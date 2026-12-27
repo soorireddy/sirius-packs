@@ -1,0 +1,145 @@
+{
+  "description": "Statement / schedule of values (SOV) extraction",
+  "fields": [
+    {
+      "description": "Named insured or assured exactly as stated; never derive it from the sender",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "named_insured",
+      "sort_order": 0
+    },
+    {
+      "description": "Date the values are stated as of",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "as_of_date",
+      "sort_order": 1
+    },
+    {
+      "description": "Currency of the scheduled values as ISO 4217 code when unambiguous",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "currency",
+      "sort_order": 2
+    },
+    {
+      "description": "One entry per scheduled location or building; keep missing values absent",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One scheduled location",
+        "properties": {
+          "address": {
+            "description": "Full address as stated",
+            "type": "string"
+          },
+          "building_value": {
+            "description": "Building value",
+            "type": "number"
+          },
+          "business_interruption_value": {
+            "description": "Business interruption or rental income value",
+            "type": "number"
+          },
+          "construction": {
+            "description": "Construction class or description",
+            "type": "string"
+          },
+          "contents_value": {
+            "description": "Contents value",
+            "type": "number"
+          },
+          "country": {
+            "description": "Country",
+            "type": "string"
+          },
+          "location_reference": {
+            "description": "Location or building number as stated",
+            "type": "string"
+          },
+          "occupancy": {
+            "description": "Occupancy or use",
+            "type": "string"
+          },
+          "sprinklered": {
+            "description": "Sprinkler wording, e.g. Yes, No or partial",
+            "type": "string"
+          },
+          "stock_value": {
+            "description": "Stock value",
+            "type": "number"
+          },
+          "stories": {
+            "description": "Number of stories",
+            "type": "number"
+          },
+          "total_insured_value": {
+            "description": "Total insured value stated for the location",
+            "type": "number"
+          },
+          "valuation_basis": {
+            "description": "Valuation basis, e.g. replacement cost or actual cash value",
+            "type": "string"
+          },
+          "year_built": {
+            "description": "Year built",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "method": "extract",
+      "name": "locations",
+      "sort_order": 3
+    },
+    {
+      "description": "Number of locations stated in the schedule",
+      "estimate_source_and_confidence": true,
+      "field_type": "number",
+      "method": "extract",
+      "name": "stated_location_count",
+      "sort_order": 4
+    },
+    {
+      "description": "Total insured value stated for the whole schedule",
+      "estimate_source_and_confidence": true,
+      "field_type": "object",
+      "method": "extract",
+      "name": "stated_total_insured_value",
+      "properties": {
+        "amount": {
+          "description": "Amount as stated, applying only an explicitly stated scale such as thousands",
+          "type": "number"
+        },
+        "currency": {
+          "description": "ISO 4217 currency code only when unambiguous; otherwise the printed symbol",
+          "type": "string"
+        }
+      },
+      "sort_order": 5
+    },
+    {
+      "description": "Notes or qualifications printed on the schedule",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One note",
+        "type": "string"
+      },
+      "method": "extract",
+      "name": "notes",
+      "sort_order": 6
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "returnDetails": true
+    }
+  }
+}

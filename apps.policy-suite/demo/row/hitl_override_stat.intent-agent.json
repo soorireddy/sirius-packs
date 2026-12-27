@@ -1,0 +1,14 @@
+{
+  "values": {
+    "accepted": 3,
+    "agent_name": "intent-agent",
+    "avg_confidence": 0.78,
+    "corrected": 2,
+    "model_version": "<exact-version>",
+    "override_rate": 0.4,
+    "period_kind": "day",
+    "period_start": 1791763200000,
+    "rejected": 0,
+    "total_decisions": 5
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "assigned_to": "operations",
+  "case_type": "servicing",
+  "category": "policy_servicing",
+  "channel": "email",
+  "class": "case",
+  "comments": [
+    "We have received your request and will confirm the change."
+  ],
+  "description": "Broker asks to add one vehicle from next Monday.",
+  "group": "user_group.customer-service",
+  "priority": 2,
+  "short_description": "Add a vehicle to the fleet policy",
+  "state": 10,
+  "type": "endorsement",
+  "work_notes": [
+    "Vehicle check raised as TASK9000001 for underwriting."
+  ]
+}

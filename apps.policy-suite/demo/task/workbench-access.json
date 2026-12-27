@@ -1,0 +1,10 @@
+{
+  "category": "system_access",
+  "class": "request",
+  "description": "New underwriter needs rating workbench access.",
+  "group": "user_group.request-approvers",
+  "priority": 4,
+  "short_description": "Access to the rating workbench",
+  "state": 2,
+  "type": "access"
+}

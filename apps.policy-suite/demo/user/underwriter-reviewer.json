@@ -1,0 +1,10 @@
+{
+  "display_name": "Underwriter and Reviewer",
+  "groups": [
+    "user_group.underwriting-operations"
+  ],
+  "roles": [
+    "hitl_reviewer",
+    "underwriter"
+  ]
+}

@@ -10,5 +10,5 @@
     "sirius.connectors-starter"
   ],
   "summary": "External data providers ready to connect: business and consumer credit, property and catastrophe risk, location and mapping, vehicle history, sanctions and public data (weather, floods, recalls). Each tenant adds its own credentials.",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

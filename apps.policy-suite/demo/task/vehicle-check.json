@@ -1,0 +1,11 @@
+{
+  "assigned_to": "underwriter",
+  "category": "underwriting",
+  "class": "task",
+  "group": "user_group.underwriting-operations",
+  "parent": "vehicle-add",
+  "priority": 3,
+  "short_description": "Check the added vehicle against fleet guidelines",
+  "state": 1,
+  "type": "review"
+}

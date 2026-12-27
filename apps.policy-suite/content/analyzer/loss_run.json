@@ -1,0 +1,155 @@
+{
+  "description": "Claims history / loss run extraction",
+  "fields": [
+    {
+      "description": "Named insured or assured exactly as stated; never derive it from the sender",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "named_insured",
+      "sort_order": 0
+    },
+    {
+      "description": "Insurer or organization that issued the loss run",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "insurer",
+      "sort_order": 1
+    },
+    {
+      "description": "Policy or certificate number as printed; absent when not stated or N/A",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_number",
+      "sort_order": 2
+    },
+    {
+      "description": "Line of business as stated, e.g. commercial property or commercial auto",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "line_of_business",
+      "sort_order": 3
+    },
+    {
+      "description": "Start of the period the loss run covers",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "reporting_period_start",
+      "sort_order": 4
+    },
+    {
+      "description": "End of the period the loss run covers",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "reporting_period_end",
+      "sort_order": 5
+    },
+    {
+      "description": "Date the claim figures are valued as of",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "valuation_date",
+      "sort_order": 6
+    },
+    {
+      "description": "Currency of the claim amounts as ISO 4217 code when unambiguous",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "currency",
+      "sort_order": 7
+    },
+    {
+      "description": "True only for an explicit nil-loss statement; empty tables are not proof",
+      "estimate_source_and_confidence": true,
+      "field_type": "boolean",
+      "method": "extract",
+      "name": "no_losses_declared",
+      "sort_order": 8
+    },
+    {
+      "description": "One entry per claim row",
+      "estimate_source_and_confidence": true,
+      "field_type": "array",
+      "items": {
+        "description": "One claim",
+        "properties": {
+          "cause_of_loss": {
+            "description": "Cause of loss or peril",
+            "type": "string"
+          },
+          "claim_reference": {
+            "description": "Claim number",
+            "type": "string"
+          },
+          "description": {
+            "description": "Claim description",
+            "type": "string"
+          },
+          "incurred": {
+            "description": "Total incurred amount",
+            "type": "number"
+          },
+          "loss_date": {
+            "description": "Date of loss",
+            "type": "date"
+          },
+          "outstanding": {
+            "description": "Outstanding or reserved amount",
+            "type": "number"
+          },
+          "paid": {
+            "description": "Paid amount",
+            "type": "number"
+          },
+          "policy_number": {
+            "description": "Policy number on the claim row",
+            "type": "string"
+          },
+          "reported_date": {
+            "description": "Date reported",
+            "type": "date"
+          },
+          "status": {
+            "description": "Claim status, e.g. open or closed",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "method": "extract",
+      "name": "claims",
+      "sort_order": 9
+    },
+    {
+      "description": "Number of claims stated in the report",
+      "estimate_source_and_confidence": true,
+      "field_type": "number",
+      "method": "extract",
+      "name": "stated_claim_count",
+      "sort_order": 10
+    },
+    {
+      "description": "Total incurred stated in the report; do not calculate",
+      "estimate_source_and_confidence": true,
+      "field_type": "number",
+      "method": "extract",
+      "name": "stated_total_incurred",
+      "sort_order": 11
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "returnDetails": true
+    }
+  }
+}

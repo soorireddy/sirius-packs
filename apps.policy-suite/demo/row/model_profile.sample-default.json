@@ -1,0 +1,16 @@
+{
+  "values": {
+    "content_hash": "53cfd017dd14b7f8bb0fd982703b63ce089ad111e08767e7c0e8a1fde21decde",
+    "deployment": "<deployment>",
+    "endpoint": "<foundry-project-endpoint>",
+    "model_family": "gpt",
+    "model_version": "<exact-version>",
+    "name": "sample-default",
+    "parameters": {
+      "temperature": 0
+    },
+    "provider": "foundry",
+    "status": "draft",
+    "version_no": 1
+  }
+}

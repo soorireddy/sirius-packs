@@ -1,0 +1,14 @@
+{
+  "values": {
+    "api_version": "<api-version>",
+    "auth": "api_key",
+    "base_url": "https://<resource>.openai.azure.com",
+    "description": "Shows how a model connection looks. Add a real endpoint and key to use it.",
+    "is_default": false,
+    "is_enabled": false,
+    "model_id": "<deployment>",
+    "name": "Sample model (placeholder)",
+    "provider": "azure_openai",
+    "temperature": 0.0
+  }
+}
