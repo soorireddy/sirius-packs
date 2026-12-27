@@ -1,0 +1,15 @@
+{
+  "values": {
+    "active": true,
+    "expression": "sub.totals.coverage_count <= 15 && (!has(sub.totals.total_per_occurrence_limit) || sub.totals.total_per_occurrence_limit <= money(\"250M\"))",
+    "kind": "fit",
+    "message_template": "More than 15 coverages or total limit above 250,000,000",
+    "name": "Coverage count and total limit",
+    "rule_key": "cp-prem.coverage_count_and_total_limit",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "scope_product_code": "CP-PREM",
+    "scope_product_type": "rigid",
+    "weight": 5
+  }
+}

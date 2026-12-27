@@ -1,0 +1,18 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [
+      "Locations",
+      "Location Count"
+    ],
+    "criteria_key": "locations",
+    "destination": "size(sub.locations) > 0 ? size(sub.locations) : null",
+    "implicit": false,
+    "label": "Number of locations",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "sort_order": 50,
+    "source": "crit.value",
+    "value_type": "number"
+  }
+}

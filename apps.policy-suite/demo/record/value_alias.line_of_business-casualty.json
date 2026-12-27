@@ -1,0 +1,7 @@
+{
+  "values": {
+    "alias": "casualty",
+    "code": "general_liability",
+    "normaliser": "line_of_business"
+  }
+}

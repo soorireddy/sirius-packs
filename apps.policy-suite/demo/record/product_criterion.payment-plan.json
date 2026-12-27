@@ -1,0 +1,16 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [],
+    "criteria_key": "payment_plan",
+    "destination": "sub.payment_plan",
+    "implicit": false,
+    "label": "Payment plan",
+    "normaliser": "text",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "sort_order": 200,
+    "source": "crit.value",
+    "value_type": "text"
+  }
+}

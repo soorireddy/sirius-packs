@@ -1,0 +1,17 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [
+      "Loss Ratio (3 yr)"
+    ],
+    "criteria_key": "loss_ratio_3_yr",
+    "destination": "sub.loss_ratio_3yr_percent",
+    "implicit": false,
+    "label": "3-year loss ratio (%)",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "sort_order": 120,
+    "source": "crit.value",
+    "value_type": "number"
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "values": {
+    "outcome": "full_fit",
+    "request": {
+      "aggregate_groups": [
+        {
+          "amount": 200000,
+          "applies_to": [
+            "L1:PROP-BLD",
+            "L2:PROP-BLD",
+            "L3:PROP-BLD"
+          ],
+          "kind": "deductible",
+          "name": "Annual aggregate 1"
+        }
+      ],
+      "annual_premium": 61000,
+      "broker_code": "MARSH",
+      "causes_of_loss_form": "special",
+      "commission_rate_percent": 10,
+      "country": "US",
+      "coverages": [
+        {
+          "aggregate_limit": 2000000,
+          "coverage_code": "GL",
+          "name": "General Liability",
+          "per_occurrence_limit": 1000000
+        }
+      ],
+      "currency": "USD",
+      "effective_date": "2027-01-01",
+      "exclusions": [
+        {
+          "peril": "earthquake"
+        }
+      ],
+      "expiration_date": "2028-01-01",
+      "inclusions": [
+        {
+          "code": "IL 09 85",
+          "name": "Terrorism (TRIA)"
+        },
+        {
+          "peril": "flood",
+          "sublimit": 1000000
+        }
+      ],
+      "intent_summary": "Renewal: 3 locations CA/NY/TX, TIV 4.75M; broker asks 1M flood sublimit and 5% TIV wind deductible at Galveston.",
+      "limits": {
+        "annual_aggregate_deductible": 200000,
+        "annual_aggregate_limit": 10000000,
+        "policy_deductible": 25000,
+        "policy_limit": 5000000
+      },
+      "line_of_business": "commercial_property",
+      "locations": [
+        {
+          "address": {
+            "city": "Los Angeles",
+            "country": "US",
+            "county": "Los Angeles"
+          },
+          "cope": {
+            "alarm": "central_station",
+            "construction_class": "masonry_non_combustible",
+            "occupancy": "office",
+            "protection_class": "3",
+            "roof_type": "built_up",
+            "sprinklered": true,
+            "square_feet": 40000,
+            "stories": 3,
+            "year_built": 2005
+          },
+          "coverages": [
+            {
+              "coinsurance_percent": 90,
+              "coverage_code": "PROP-BLD",
+              "deductibles": [
+                {
+                  "amount": 25000,
+                  "basis": "per_occurrence",
+                  "interaction": "higher_of",
+                  "peril": "all_perils",
+                  "value_base": "flat"
+                }
+              ],
+              "name": "Building Coverage",
+              "per_occurrence_limit": 2000000,
+              "valuation": "rcv"
+            },
+            {
+              "coinsurance_percent": 90,
+              "coverage_code": "PROP-BPP",
+              "deductibles": [
+                {
+                  "amount": 10000,
+                  "basis": "per_occurrence",
+                  "interaction": "higher_of",
+                  "peril": "all_perils",
+                  "value_base": "flat"
+                }
+              ],
+              "name": "Business Personal Property",
+              "per_occurrence_limit": 500000,
+              "valuation": "rcv"
+            },
+            {
+              "coverage_code": "PROP-BIEE",
+              "name": "Business Income & Extra Expense",
+              "per_occurrence_limit": 2000000,
+              "waiting_period_hours": 72
+            }
+          ],
+          "exclusions": [
+            {
+              "peril": "earthquake"
+            }
+          ],
+          "inclusions": [],
+          "jurisdiction": "US-CA",
+          "location_ref": "L1",
+          "values": {
+            "building": 1500000,
+            "business_income": 200000,
+            "contents": 400000,
+            "tiv": 2100000
+          }
+        },
+        {
+          "address": {
+            "city": "New York",
+            "country": "US",
+            "county": "New York"
+          },
+          "cope": {
+            "alarm": "central_station",
+            "construction_class": "fire_resistive",
+            "occupancy": "office",
+            "protection_class": "3",
+            "roof_type": "built_up",
+            "sprinklered": true,
+            "square_feet": 40000,
+            "stories": 3,
+            "year_built": 2005
+          },
+          "coverages": [
+            {
+              "coinsurance_percent": 90,
+              "coverage_code": "PROP-BLD",
+              "deductibles": [
+                {
+                  "amount": 25000,
+                  "basis": "per_occurrence",
+                  "interaction": "higher_of",
+                  "peril": "all_perils",
+                  "value_base": "flat"
+                }
+              ],
+              "name": "Building Coverage",
+              "per_occurrence_limit": 900000,
+              "valuation": "rcv"
+            },
+            {
+              "coinsurance_percent": 90,
+              "coverage_code": "PROP-BPP",
+              "deductibles": [
+                {
+                  "amount": 10000,
+                  "basis": "per_occurrence",
+                  "interaction": "higher_of",
+                  "peril": "all_perils",
+                  "value_base": "flat"
+                }
+              ],
+              "name": "Business Personal Property",
+              "per_occurrence_limit": 250000,
+              "valuation": "rcv"
+            }
+          ],
+          "exclusions": [],
+          "inclusions": [],
+          "jurisdiction": "US-NY",
+          "location_ref": "L2",
+          "values": {
+            "building": 900000,
+            "business_income": 0,
+            "contents": 250000,
+            "tiv": 1150000
+          }
+        },
+        {
+          "address": {
+            "city": "Galveston",
+            "country": "US",
+            "county": "Galveston"
+          },
+          "cope": {
+            "alarm": "central_station",
+            "construction_class": "joisted_masonry",
+            "occupancy": "retail",
+            "protection_class": "3",
+            "roof_type": "built_up",
+            "sprinklered": true,
+            "square_feet": 40000,
+            "stories": 2,
+            "year_built": 1988
+          },
+          "county_tier": "tier_1",
+          "coverages": [
+            {
+              "coinsurance_percent": 90,
+              "coverage_code": "PROP-BLD",
+              "deductibles": [
+                {
+                  "amount": 25000,
+                  "basis": "per_occurrence",
+                  "interaction": "higher_of",
+                  "peril": "all_perils",
+                  "value_base": "flat"
+                }
+              ],
+              "name": "Building Coverage",
+              "per_occurrence_limit": 1200000,
+              "valuation": "rcv"
+            },
+            {
+              "coinsurance_percent": 90,
+              "coverage_code": "PROP-BPP",
+              "deductibles": [
+                {
+                  "amount": 10000,
+                  "basis": "per_occurrence",
+                  "interaction": "higher_of",
+                  "peril": "all_perils",
+                  "value_base": "flat"
+                }
+              ],
+              "name": "Business Personal Property",
+              "per_occurrence_limit": 300000,
+              "valuation": "rcv"
+            },
+            {
+              "coverage_code": "PROP-WH",
+              "deductibles": [
+                {
+                  "basis": "per_location",
+                  "floor": 50000,
+                  "interaction": "higher_of",
+                  "percentage_base": "tiv",
+                  "peril": "wind_hail",
+                  "rate_percent": 5,
+                  "value_base": "percentage"
+                }
+              ],
+              "name": "Wind & Hail"
+            },
+            {
+              "coverage_code": "OL",
+              "name": "Ordinance or Law",
+              "ordinance_or_law": {
+                "coverage_a": true,
+                "coverage_b": 250000,
+                "coverage_c": 250000
+              },
+              "per_occurrence_limit": 200000,
+              "tier": "jurisdiction"
+            }
+          ],
+          "exclusions": [],
+          "inclusions": [
+            {
+              "peril": "wind_hail"
+            }
+          ],
+          "jurisdiction": "US-TX",
+          "location_ref": "L3",
+          "values": {
+            "building": 1200000,
+            "business_income": 0,
+            "contents": 300000,
+            "tiv": 1500000
+          }
+        }
+      ],
+      "loss_ratio_3yr_percent": 40,
+      "naics_code": "531120",
+      "payment_plan": "Annual",
+      "policy_period_months": 12,
+      "program": "Middle Market Commercial",
+      "revenue": 45000000,
+      "submission_reference": "SUB0001010",
+      "transaction_type": "renewal",
+      "years_in_business": 12
+    },
+    "round": 1,
+    "scope": "rigid",
+    "submission_reference": "SUB0001010",
+    "summary": "Premier fully covers the request; Standard is a partial fit because its flood sublimit (500K) is below the 1M requested."
+  }
+}

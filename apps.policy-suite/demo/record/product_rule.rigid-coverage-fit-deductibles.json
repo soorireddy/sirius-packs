@@ -1,0 +1,14 @@
+{
+  "values": {
+    "active": false,
+    "expression": "sub.locations.all(l, l.coverages.all(c, !(c.code in prod.coverages) || prod.coverages[c.code].deductible <= c.deductible))",
+    "kind": "fit",
+    "message_template": "A product deductible is above the requested deductible",
+    "name": "Deductibles not higher than requested",
+    "rule_key": "rigid.coverage_fit.deductibles",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "scope_product_type": "rigid",
+    "weight": 8
+  }
+}

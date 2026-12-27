@@ -1,0 +1,14 @@
+{
+  "values": {
+    "active": true,
+    "expression": "!has(sub.annual_premium) || sub.annual_premium <= money(\"25M\")",
+    "kind": "fit",
+    "message_template": "Annual GWP exceeds 25,000,000",
+    "name": "Max annual GWP",
+    "rule_key": "guideline.max_annual_gwp",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "scope_product_type": "rigid",
+    "weight": 4
+  }
+}

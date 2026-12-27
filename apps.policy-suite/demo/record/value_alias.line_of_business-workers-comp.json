@@ -1,0 +1,7 @@
+{
+  "values": {
+    "alias": "workers_comp",
+    "code": "workers_compensation",
+    "normaliser": "line_of_business"
+  }
+}

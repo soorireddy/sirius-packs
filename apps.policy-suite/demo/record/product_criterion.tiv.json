@@ -1,0 +1,17 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [
+      "TIV"
+    ],
+    "criteria_key": "tiv",
+    "destination": "sub.totals.tiv",
+    "implicit": false,
+    "label": "Total insured value",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "sort_order": 40,
+    "source": "crit.value",
+    "value_type": "number"
+  }
+}

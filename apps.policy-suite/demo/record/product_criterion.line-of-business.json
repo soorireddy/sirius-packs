@@ -1,0 +1,16 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [],
+    "criteria_key": "line_of_business",
+    "destination": "sub.line_of_business",
+    "implicit": false,
+    "label": "Line of business",
+    "normaliser": "line_of_business",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "sort_order": 160,
+    "source": "crit.value",
+    "value_type": "set"
+  }
+}

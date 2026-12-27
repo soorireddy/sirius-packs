@@ -1,0 +1,17 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [
+      "Commission Rate"
+    ],
+    "criteria_key": "commission_rate",
+    "destination": "sub.commission_rate_percent",
+    "implicit": false,
+    "label": "Commission rate (%)",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "sort_order": 100,
+    "source": "crit.value",
+    "value_type": "number"
+  }
+}

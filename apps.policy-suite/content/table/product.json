@@ -1,0 +1,166 @@
+{
+  "description": "The products underwriters can offer, each revision with its coverages and terms",
+  "label": "Products",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "label": "Product name",
+        "max_length": 120,
+        "name": "name",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Product code",
+        "max_length": 40,
+        "name": "product_code",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Revision",
+        "min_value": 1,
+        "name": "revision",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Rigid",
+            "order": 1,
+            "value": "rigid"
+          },
+          {
+            "active": true,
+            "label": "Specialty",
+            "order": 2,
+            "value": "specialty"
+          }
+        ],
+        "label": "Product type",
+        "name": "product_type",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Commercial property",
+            "order": 1,
+            "value": "commercial_property"
+          },
+          {
+            "active": true,
+            "label": "Motor fleet",
+            "order": 2,
+            "value": "motor_fleet"
+          }
+        ],
+        "label": "Line of business",
+        "name": "line_of_business",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Draft",
+            "order": 1,
+            "value": "draft"
+          },
+          {
+            "active": true,
+            "label": "Published",
+            "order": 2,
+            "value": "published"
+          },
+          {
+            "active": true,
+            "label": "Retired",
+            "order": 3,
+            "value": "retired"
+          }
+        ],
+        "default": "draft",
+        "label": "Status",
+        "name": "status",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Product values",
+            "order": 1,
+            "value": "product_values"
+          },
+          {
+            "active": true,
+            "label": "Submitted values",
+            "order": 2,
+            "value": "submitted_values"
+          }
+        ],
+        "label": "Values from",
+        "name": "value_source_mode",
+        "type": "choice"
+      },
+      {
+        "label": "Effective",
+        "name": "effective_date",
+        "type": "date"
+      },
+      {
+        "label": "Expires",
+        "name": "expiration_date",
+        "type": "date"
+      },
+      {
+        "label": "Countries served",
+        "name": "serving_locations",
+        "type": "json"
+      },
+      {
+        "label": "States served",
+        "name": "jurisdictions",
+        "type": "json"
+      },
+      {
+        "default": false,
+        "label": "Active revision",
+        "name": "active",
+        "type": "boolean"
+      },
+      {
+        "hint": "Coverages, limits, deductibles and terms of this revision",
+        "label": "Definition",
+        "max_length": 20000,
+        "name": "definition",
+        "type": "json"
+      }
+    ],
+    "display_column": "name",
+    "numbering": {
+      "digits": 7,
+      "prefix": "PRD",
+      "start": 1
+    }
+  }
+}

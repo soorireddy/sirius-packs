@@ -1,0 +1,16 @@
+{
+  "values": {
+    "effective_date": "2024-11-01",
+    "expiry_date": "2025-10-31",
+    "external_id": "PAS-DEV-POL-0003",
+    "external_system": "generic_rest",
+    "insured_name": "Northwind Bakery Ltd",
+    "line_of_business": "commercial_property",
+    "policy_number": "DEV-POL-0003",
+    "snapshot": {
+      "policy_number": "DEV-POL-0003",
+      "product": "commercial_property"
+    },
+    "status": "expired"
+  }
+}

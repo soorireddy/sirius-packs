@@ -1,0 +1,16 @@
+{
+  "values": {
+    "effective_date": "2026-01-01",
+    "expiry_date": "2026-12-31",
+    "external_id": "PAS-DEV-POL-0004",
+    "external_system": "generic_rest",
+    "insured_name": "Tailspin Toys Inc",
+    "line_of_business": "commercial_property",
+    "policy_number": "DEV-POL-0004",
+    "snapshot": {
+      "policy_number": "DEV-POL-0004",
+      "product": "commercial_property"
+    },
+    "status": "active"
+  }
+}

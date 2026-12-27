@@ -1,0 +1,14 @@
+{
+  "values": {
+    "active": true,
+    "expression": "sub.locations.all(l, !has(l.values.tiv) || l.values.tiv <= money(\"25M\"))",
+    "kind": "knockout",
+    "message_template": "A location's TIV exceeds 25,000,000",
+    "name": "Location TIV cap",
+    "rule_key": "rigid.property.location_tiv_cap",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "scope_product_type": "rigid",
+    "weight": 10
+  }
+}

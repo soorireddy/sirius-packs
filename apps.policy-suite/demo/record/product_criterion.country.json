@@ -1,0 +1,16 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [],
+    "criteria_key": "country",
+    "destination": "sub.countries",
+    "implicit": false,
+    "label": "Country",
+    "normaliser": "country",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "sort_order": 150,
+    "source": "crit.value",
+    "value_type": "set"
+  }
+}

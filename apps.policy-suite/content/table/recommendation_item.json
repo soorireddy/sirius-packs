@@ -1,0 +1,121 @@
+{
+  "description": "Each product ranked for a recommendation: how well it fits and why",
+  "label": "Recommended products",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "label": "Recommendation",
+        "name": "recommendation",
+        "reference": "product_recommendation",
+        "required": true,
+        "type": "reference"
+      },
+      {
+        "label": "Product",
+        "name": "product",
+        "reference": "product",
+        "required": true,
+        "type": "reference"
+      },
+      {
+        "label": "Rank",
+        "min_value": 1,
+        "name": "rank",
+        "type": "integer"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Full fit",
+            "order": 1,
+            "value": "full_fit"
+          },
+          {
+            "active": true,
+            "label": "Partial fit",
+            "order": 2,
+            "value": "partial_fit"
+          },
+          {
+            "active": true,
+            "label": "No fit",
+            "order": 3,
+            "value": "no_fit"
+          },
+          {
+            "active": true,
+            "label": "Referral",
+            "order": 4,
+            "value": "referral"
+          }
+        ],
+        "label": "Outcome",
+        "name": "outcome",
+        "type": "choice"
+      },
+      {
+        "label": "Match",
+        "max_value": 100,
+        "min_value": 0,
+        "name": "match_percent",
+        "type": "percent"
+      },
+      {
+        "default": false,
+        "label": "Can be priced",
+        "name": "pricing_allowed",
+        "type": "boolean"
+      },
+      {
+        "label": "Summary",
+        "max_length": 2000,
+        "name": "summary",
+        "type": "text"
+      },
+      {
+        "label": "Checks",
+        "max_length": 20000,
+        "name": "checks",
+        "type": "json"
+      },
+      {
+        "label": "Gaps",
+        "max_length": 20000,
+        "name": "gaps",
+        "type": "json"
+      },
+      {
+        "label": "Reasons",
+        "name": "reasons",
+        "type": "json"
+      },
+      {
+        "label": "Watch-outs",
+        "name": "watch_outs",
+        "type": "json"
+      }
+    ],
+    "display_column": "summary",
+    "numbering": {
+      "digits": 7,
+      "prefix": "RIT",
+      "start": 1
+    }
+  }
+}

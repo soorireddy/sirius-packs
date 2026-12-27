@@ -1,0 +1,14 @@
+{
+  "values": {
+    "active": false,
+    "expression": "sub.coverages.all(c, c.code in prod.coverages)",
+    "kind": "fit",
+    "message_template": "A requested coverage is not offered by the product",
+    "name": "Requested coverages offered",
+    "rule_key": "rigid.coverage_fit.offered",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "scope_product_type": "rigid",
+    "weight": 10
+  }
+}

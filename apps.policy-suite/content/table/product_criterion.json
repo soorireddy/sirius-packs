@@ -1,0 +1,192 @@
+{
+  "description": "What a submission asks for and how it is compared with each product",
+  "label": "Product criteria",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "label": "Criterion key",
+        "max_length": 80,
+        "name": "criteria_key",
+        "required": true,
+        "type": "string",
+        "unique": true
+      },
+      {
+        "label": "Criterion",
+        "max_length": 120,
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Also called",
+        "name": "aliases",
+        "type": "json"
+      },
+      {
+        "default": false,
+        "label": "Always checked",
+        "name": "implicit",
+        "type": "boolean"
+      },
+      {
+        "label": "Product value",
+        "max_length": 400,
+        "name": "source",
+        "type": "string"
+      },
+      {
+        "label": "Submission value",
+        "max_length": 1000,
+        "name": "destination",
+        "type": "text"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Is equal to",
+            "order": 1,
+            "value": "is_equal_to"
+          },
+          {
+            "active": true,
+            "label": "Is one of",
+            "order": 2,
+            "value": "is_one_of"
+          }
+        ],
+        "label": "Comparison",
+        "name": "operator",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Number",
+            "order": 1,
+            "value": "number"
+          },
+          {
+            "active": true,
+            "label": "Set",
+            "order": 2,
+            "value": "set"
+          },
+          {
+            "active": true,
+            "label": "Text",
+            "order": 3,
+            "value": "text"
+          }
+        ],
+        "label": "Value type",
+        "name": "value_type",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Country",
+            "order": 1,
+            "value": "country"
+          },
+          {
+            "active": true,
+            "label": "Jurisdiction",
+            "order": 2,
+            "value": "jurisdiction"
+          },
+          {
+            "active": true,
+            "label": "Line of business",
+            "order": 3,
+            "value": "line_of_business"
+          },
+          {
+            "active": true,
+            "label": "Text",
+            "order": 4,
+            "value": "text"
+          }
+        ],
+        "label": "Normalise as",
+        "name": "normaliser",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Fail",
+            "order": 1,
+            "value": "fail"
+          },
+          {
+            "active": true,
+            "label": "Unknown",
+            "order": 2,
+            "value": "unknown"
+          }
+        ],
+        "label": "When it fails",
+        "name": "on_fail",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Skip",
+            "order": 1,
+            "value": "skip"
+          },
+          {
+            "active": true,
+            "label": "Unknown",
+            "order": 2,
+            "value": "unknown"
+          }
+        ],
+        "label": "When missing",
+        "name": "on_missing",
+        "type": "choice"
+      },
+      {
+        "label": "Order",
+        "min_value": 0,
+        "name": "sort_order",
+        "type": "integer"
+      },
+      {
+        "default": true,
+        "label": "Active",
+        "name": "active",
+        "type": "boolean"
+      }
+    ],
+    "display_column": "label",
+    "numbering": {
+      "digits": 7,
+      "prefix": "CRT",
+      "start": 1
+    }
+  }
+}

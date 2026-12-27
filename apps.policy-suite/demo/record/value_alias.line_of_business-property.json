@@ -1,0 +1,7 @@
+{
+  "values": {
+    "alias": "property",
+    "code": "commercial_property",
+    "normaliser": "line_of_business"
+  }
+}

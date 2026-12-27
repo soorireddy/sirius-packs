@@ -1,0 +1,14 @@
+{
+  "values": {
+    "active": true,
+    "expression": "sub.locations.all(l, l.coverages.all(c, c.code != 'PROP-BIEE' || !has(c.per_occurrence_limit) || c.per_occurrence_limit <= money(\"10M\")))",
+    "kind": "fit",
+    "message_template": "Business income limit exceeds 10,000,000",
+    "name": "Max business income limit",
+    "rule_key": "guideline.max_bi_limit",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "scope_product_type": "rigid",
+    "weight": 4
+  }
+}

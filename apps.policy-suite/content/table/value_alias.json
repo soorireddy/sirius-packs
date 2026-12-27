@@ -1,0 +1,75 @@
+{
+  "description": "Words a submission may use for a country, state or line of business, and the code each means",
+  "label": "Value aliases",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Country",
+            "order": 1,
+            "value": "country"
+          },
+          {
+            "active": true,
+            "label": "Jurisdiction",
+            "order": 2,
+            "value": "jurisdiction"
+          },
+          {
+            "active": true,
+            "label": "Line of business",
+            "order": 3,
+            "value": "line_of_business"
+          },
+          {
+            "active": true,
+            "label": "Text",
+            "order": 4,
+            "value": "text"
+          }
+        ],
+        "label": "Kind",
+        "name": "normaliser",
+        "required": true,
+        "type": "choice"
+      },
+      {
+        "label": "Alias",
+        "max_length": 120,
+        "name": "alias",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Code",
+        "max_length": 40,
+        "name": "code",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "display_column": "alias",
+    "numbering": {
+      "digits": 7,
+      "prefix": "ALS",
+      "start": 1
+    }
+  }
+}

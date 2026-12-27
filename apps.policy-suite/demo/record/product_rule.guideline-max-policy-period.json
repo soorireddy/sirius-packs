@@ -1,0 +1,14 @@
+{
+  "values": {
+    "active": true,
+    "expression": "!has(sub.policy_period_months) || sub.policy_period_months <= 12",
+    "kind": "fit",
+    "message_template": "Policy period exceeds 12 months",
+    "name": "Max policy period",
+    "rule_key": "guideline.max_policy_period",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "scope_product_type": "rigid",
+    "weight": 3
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "values": {
+    "active": false,
+    "expression": "sub.totals.perils_included.all(p, !(p.peril in prod.peril_sublimits) || prod.peril_sublimits[p.peril] >= p.sublimit)",
+    "kind": "fit",
+    "message_template": "A peril sublimit is below the requested sublimit",
+    "name": "Peril sublimits cover the request",
+    "rule_key": "rigid.coverage_fit.peril_sublimits",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "scope_product_type": "rigid",
+    "weight": 6
+  }
+}

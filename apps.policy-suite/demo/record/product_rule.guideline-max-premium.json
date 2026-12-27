@@ -1,0 +1,14 @@
+{
+  "values": {
+    "active": false,
+    "expression": "!has(sub.annual_premium) || sub.annual_premium <= money(\"2500\")",
+    "kind": "fit",
+    "message_template": "Premium exceeds 2,500",
+    "name": "Max premium",
+    "rule_key": "guideline.max_premium",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "scope_product_type": "rigid",
+    "weight": 3
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [],
+    "criteria_key": "jurisdictions_served",
+    "destination": "sub.locations.map(l, has(l.jurisdiction) ? l.jurisdiction : null)",
+    "implicit": true,
+    "label": "States served",
+    "normaliser": "jurisdiction",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "operator": "is_one_of",
+    "sort_order": 10,
+    "source": "prod.jurisdictions",
+    "value_type": "set"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "refs": {
+    "product": "product.cp-std-r2",
+    "recommendation": "product_recommendation.sub0001010-round-1"
+  },
+  "values": {
+    "checks": [
+      {
+        "actual": "500,000 offered",
+        "category": "rule",
+        "code": "rule.rigid.coverage_fit.peril_sublimits",
+        "credit": 0.5,
+        "expected": "flood sublimit >= 1,000,000",
+        "rule": "rigid.coverage_fit.peril_sublimits@v1",
+        "status": "fail"
+      }
+    ],
+    "gaps": [
+      {
+        "field": "inclusions.flood.sublimit",
+        "product_range": {
+          "default": 500000,
+          "max": 500000,
+          "min": 250000
+        },
+        "requested_value": 1000000,
+        "severity": "referral",
+        "status": "review"
+      }
+    ],
+    "match_percent": 100.0,
+    "outcome": "partial_fit",
+    "pricing_allowed": false,
+    "rank": 2,
+    "reasons": [
+      "All 4 policy criteria met",
+      "Building and BPP limits meet the request"
+    ],
+    "summary": "Standard fits every criterion but its flood sublimit is half of what the broker asked for.",
+    "watch_outs": [
+      "Flood sublimit 500K vs 1M requested — manual pricing or refer"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [],
+    "criteria_key": "annual_premium",
+    "destination": "sub.annual_premium",
+    "implicit": false,
+    "label": "Annual premium",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "sort_order": 80,
+    "source": "crit.value",
+    "value_type": "number"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "values": {
+    "active": false,
+    "expression": "sub.locations.all(l, !has(l.coinsurance_ratio) || l.coinsurance_ratio >= 1.0)",
+    "kind": "warning",
+    "message_template": "Coinsurance shortfall: limit below TIV x coinsurance at a location",
+    "name": "Coinsurance check",
+    "rule_key": "warning.coinsurance_check",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "weight": 0
+  }
+}

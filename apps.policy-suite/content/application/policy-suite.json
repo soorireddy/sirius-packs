@@ -1,5 +1,5 @@
 {
-  "description": "Insured fleets, vehicles, trucks and the sanctions list.",
+  "description": "Products, rules and recommendations, policies, insured fleets, vehicles, trucks and the sanctions list.",
   "icon": "shield-check",
   "menu": [
     {
@@ -32,6 +32,62 @@
       "module": "Policy Suite",
       "permission": "record.read",
       "target": "/builder/tables/sanction_entry/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "package",
+      "label": "Products",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "target": "/builder/tables/product/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "list-checks",
+      "label": "Product rules",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "target": "/builder/tables/product_rule/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "sliders-horizontal",
+      "label": "Product criteria",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "target": "/builder/tables/product_criterion/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "tags",
+      "label": "Value aliases",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "target": "/builder/tables/value_alias/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "file-text",
+      "label": "Policies",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "target": "/builder/tables/policy/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "sparkles",
+      "label": "Recommendations",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "target": "/builder/tables/product_recommendation/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "list-ordered",
+      "label": "Recommended products",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "target": "/builder/tables/recommendation_item/records",
       "target_kind": "route"
     }
   ],

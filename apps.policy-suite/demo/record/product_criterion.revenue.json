@@ -1,0 +1,17 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [
+      "Revenue"
+    ],
+    "criteria_key": "revenue",
+    "destination": "sub.revenue",
+    "implicit": false,
+    "label": "Annual revenue",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "sort_order": 70,
+    "source": "crit.value",
+    "value_type": "number"
+  }
+}

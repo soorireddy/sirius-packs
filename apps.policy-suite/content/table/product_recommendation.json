@@ -1,0 +1,104 @@
+{
+  "description": "Which products fit a submission, one row per recommendation round",
+  "label": "Recommendations",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "label": "Submission",
+        "max_length": 40,
+        "name": "submission_reference",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "label": "Round",
+        "min_value": 1,
+        "name": "round",
+        "type": "integer"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Rigid",
+            "order": 1,
+            "value": "rigid"
+          },
+          {
+            "active": true,
+            "label": "Specialty",
+            "order": 2,
+            "value": "specialty"
+          }
+        ],
+        "label": "Product type",
+        "name": "scope",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Full fit",
+            "order": 1,
+            "value": "full_fit"
+          },
+          {
+            "active": true,
+            "label": "Partial fit",
+            "order": 2,
+            "value": "partial_fit"
+          },
+          {
+            "active": true,
+            "label": "No fit",
+            "order": 3,
+            "value": "no_fit"
+          },
+          {
+            "active": true,
+            "label": "Referral",
+            "order": 4,
+            "value": "referral"
+          }
+        ],
+        "label": "Outcome",
+        "name": "outcome",
+        "type": "choice"
+      },
+      {
+        "label": "Summary",
+        "max_length": 4000,
+        "name": "summary",
+        "type": "text"
+      },
+      {
+        "label": "Submission as read",
+        "max_length": 20000,
+        "name": "request",
+        "type": "json"
+      }
+    ],
+    "display_column": "submission_reference",
+    "numbering": {
+      "digits": 7,
+      "prefix": "REC",
+      "start": 1
+    }
+  }
+}

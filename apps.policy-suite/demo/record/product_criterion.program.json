@@ -1,0 +1,16 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [],
+    "criteria_key": "program",
+    "destination": "sub.program",
+    "implicit": false,
+    "label": "Program",
+    "normaliser": "text",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "sort_order": 190,
+    "source": "crit.value",
+    "value_type": "text"
+  }
+}

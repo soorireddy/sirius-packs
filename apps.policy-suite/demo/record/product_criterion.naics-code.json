@@ -1,0 +1,16 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [],
+    "criteria_key": "naics_code",
+    "destination": "sub.naics_code",
+    "implicit": false,
+    "label": "NAICS code",
+    "normaliser": "text",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "sort_order": 170,
+    "source": "crit.value",
+    "value_type": "text"
+  }
+}

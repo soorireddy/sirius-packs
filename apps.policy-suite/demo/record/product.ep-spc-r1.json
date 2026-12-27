@@ -1,0 +1,176 @@
+{
+  "values": {
+    "active": true,
+    "definition": {
+      "causes_of_loss": {
+        "form": "CP 10 30 · Special",
+        "peril_specific_exclusions": [
+          {
+            "peril": "Nuclear Hazard"
+          },
+          {
+            "peril": "War & Military Action"
+          }
+        ],
+        "peril_specific_sublimits": [
+          {
+            "peril": "Named Storm",
+            "status": "Limited",
+            "sublimit": 25000000
+          },
+          {
+            "peril": "Flood",
+            "status": "Limited",
+            "sublimit": 25000000
+          },
+          {
+            "peril": "Terrorism (TRIA)",
+            "status": "Included",
+            "sublimit": null
+          }
+        ]
+      },
+      "clause_endorsements": {
+        "carrier_proprietary": [],
+        "standard_iso": [
+          {
+            "default_on": true,
+            "form": "IL 09 85",
+            "name": "TRIA Disclosure Endorsement",
+            "requirement": "Mandatory"
+          }
+        ]
+      },
+      "coverages": [
+        {
+          "code": "PROP-BLD",
+          "deductibles": [],
+          "limits": [
+            {
+              "label": "Per occurrence limit",
+              "max": 75000000,
+              "min": 1000000
+            }
+          ],
+          "mandatory": true,
+          "name": "Building Coverage",
+          "tier": "Location"
+        },
+        {
+          "code": "PROP-BIEE",
+          "deductibles": [],
+          "limits": [
+            {
+              "label": "Per occurrence limit",
+              "max": 50000000,
+              "min": 500000
+            }
+          ],
+          "mandatory": false,
+          "name": "Business Income & Extra Expense",
+          "tier": "Location"
+        },
+        {
+          "code": "PROP-NS",
+          "deductibles": [
+            {
+              "base": "Percentage",
+              "basis": "Per Location",
+              "floor": 100000,
+              "interaction": "Higher Of",
+              "label": "Deductible",
+              "peril": "Named Storm",
+              "value_base": "Total Insured Value (TIV)"
+            }
+          ],
+          "limits": [
+            {
+              "label": "Per occurrence limit",
+              "max": 25000000
+            }
+          ],
+          "mandatory": false,
+          "name": "Named Storm",
+          "tier": "Location"
+        }
+      ],
+      "currency": "USD",
+      "description": "Bespoke property for energy storage, pipeline and distribution operations. Accepts multi-state and Gulf Coast exposure with named-storm sublimits up to 25M per occurrence within a 30M Gulf accumulation. Not for nuclear, offshore platforms or refining.",
+      "effective_date": "2027-01-01",
+      "expiration_date": null,
+      "jurisdictions": [
+        "TX",
+        "LA",
+        "OK",
+        "NM",
+        "CO",
+        "PA"
+      ],
+      "line_of_business": "Commercial Property",
+      "naics": "486 · Pipeline transportation",
+      "name": "Energy Property - Specialty",
+      "policy_criteria": [
+        {
+          "field": "Line of Business",
+          "operator": "is equal to",
+          "value": "Property"
+        },
+        {
+          "field": "TIV",
+          "operator": "Less than",
+          "value": "$250,000,000"
+        },
+        {
+          "field": "NAICS Code",
+          "operator": "starts with",
+          "value": "486"
+        },
+        {
+          "field": "Country",
+          "operator": "is equal to",
+          "value": "United States"
+        },
+        {
+          "field": "Loss Ratio (3 yr)",
+          "operator": "Less than",
+          "value": "65%"
+        }
+      ],
+      "policy_period_months": 12,
+      "product_code": "EP-SPC",
+      "product_type": "Specialty",
+      "program": "Specialty Program",
+      "serving_locations": [
+        "US"
+      ],
+      "status": "Published",
+      "valuation": {
+        "coinsurance": "100%",
+        "inflation_guard": "None",
+        "method": "Replacement Cost (RCV)",
+        "value_reporting_period": "Annual"
+      },
+      "value_source_mode": "Specialty",
+      "version": "1.0"
+    },
+    "effective_date": "2027-01-01",
+    "jurisdictions": [
+      "US-TX",
+      "US-LA",
+      "US-OK",
+      "US-NM",
+      "US-CO",
+      "US-PA"
+    ],
+    "line_of_business": "commercial_property",
+    "name": "Energy Property - Specialty",
+    "product_code": "EP-SPC",
+    "product_type": "specialty",
+    "revision": 1,
+    "serving_locations": [
+      "US"
+    ],
+    "status": "published",
+    "value_source_mode": "submitted_values"
+  }
+}

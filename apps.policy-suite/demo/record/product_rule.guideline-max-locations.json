@@ -1,0 +1,14 @@
+{
+  "values": {
+    "active": true,
+    "expression": "sub.totals.location_count <= 25",
+    "kind": "fit",
+    "message_template": "More than 25 locations",
+    "name": "Max locations",
+    "rule_key": "guideline.max_locations",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "scope_product_type": "rigid",
+    "weight": 4
+  }
+}

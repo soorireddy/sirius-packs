@@ -1,0 +1,14 @@
+{
+  "values": {
+    "active": true,
+    "expression": "!has(sub.totals.max_deductible) || sub.totals.max_deductible <= money(\"250K\")",
+    "kind": "fit",
+    "message_template": "A requested deductible exceeds 250,000",
+    "name": "Max deductible",
+    "rule_key": "guideline.max_deductible",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "scope_product_type": "rigid",
+    "weight": 3
+  }
+}

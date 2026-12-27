@@ -1,0 +1,16 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [],
+    "criteria_key": "construction_class",
+    "destination": "sub.locations.map(l, has(l.cope.construction_class) ? l.cope.construction_class : null)",
+    "implicit": false,
+    "label": "Construction class",
+    "normaliser": "text",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "sort_order": 130,
+    "source": "crit.value",
+    "value_type": "set"
+  }
+}

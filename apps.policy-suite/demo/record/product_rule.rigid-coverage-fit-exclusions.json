@@ -1,0 +1,13 @@
+{
+  "values": {
+    "active": false,
+    "expression": "!sub.totals.perils_included.exists(p, p.peril in prod.peril_exclusions)",
+    "kind": "fit",
+    "message_template": "A requested peril is excluded by the product",
+    "name": "Requested perils not excluded",
+    "rule_key": "rigid.coverage_fit.exclusions",
+    "rule_revision": 2,
+    "scope_product_type": "rigid",
+    "weight": 6
+  }
+}

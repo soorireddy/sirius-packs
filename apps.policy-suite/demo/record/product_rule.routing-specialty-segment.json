@@ -1,0 +1,12 @@
+{
+  "values": {
+    "active": true,
+    "expression": "(has(sub.naics_code) && (sub.naics_code.startsWith('486') || sub.naics_code.startsWith('4247'))) || (has(sub.revenue) && sub.revenue > money(\"50M\")) || (has(sub.annual_premium) && sub.annual_premium > money(\"250K\")) || sub.multinational",
+    "kind": "routing",
+    "message_template": "Routed to specialty",
+    "name": "Specialty segment routing",
+    "rule_key": "routing.specialty_segment",
+    "rule_revision": 2,
+    "weight": 0
+  }
+}

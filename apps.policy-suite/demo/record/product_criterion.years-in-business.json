@@ -1,0 +1,15 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [],
+    "criteria_key": "years_in_business",
+    "destination": "sub.years_in_business",
+    "implicit": false,
+    "label": "Years in business",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "sort_order": 60,
+    "source": "crit.value",
+    "value_type": "number"
+  }
+}

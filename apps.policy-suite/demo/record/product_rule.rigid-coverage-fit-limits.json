@@ -1,0 +1,14 @@
+{
+  "values": {
+    "active": false,
+    "expression": "sub.coverages.all(c, !(c.code in prod.coverages) || prod.coverages[c.code].per_occurrence_limit >= c.per_occurrence_limit)",
+    "kind": "fit",
+    "message_template": "A product limit is below the requested limit",
+    "name": "Limits wider or equal",
+    "rule_key": "rigid.coverage_fit.limits",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "scope_product_type": "rigid",
+    "weight": 10
+  }
+}

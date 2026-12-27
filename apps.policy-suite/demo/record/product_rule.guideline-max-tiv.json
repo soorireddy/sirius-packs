@@ -1,0 +1,14 @@
+{
+  "values": {
+    "active": true,
+    "expression": "!has(sub.totals.tiv) || sub.totals.tiv <= money(\"100M\")",
+    "kind": "fit",
+    "message_template": "Total insured value exceeds 100,000,000",
+    "name": "Max TIV",
+    "rule_key": "guideline.max_tiv",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "scope_product_type": "rigid",
+    "weight": 5
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "description": "Fit, knockout, routing and warning rules checked when products are recommended",
+  "label": "Product rules",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "label": "Rule key",
+        "max_length": 120,
+        "name": "rule_key",
+        "required": true,
+        "type": "string",
+        "unique": true
+      },
+      {
+        "label": "Rule name",
+        "max_length": 120,
+        "name": "name",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Fit",
+            "order": 1,
+            "value": "fit"
+          },
+          {
+            "active": true,
+            "label": "Knockout",
+            "order": 2,
+            "value": "knockout"
+          },
+          {
+            "active": true,
+            "label": "Routing",
+            "order": 3,
+            "value": "routing"
+          },
+          {
+            "active": true,
+            "label": "Warning",
+            "order": 4,
+            "value": "warning"
+          }
+        ],
+        "label": "Kind",
+        "name": "kind",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Rigid",
+            "order": 1,
+            "value": "rigid"
+          },
+          {
+            "active": true,
+            "label": "Specialty",
+            "order": 2,
+            "value": "specialty"
+          }
+        ],
+        "label": "For product type",
+        "name": "scope_product_type",
+        "type": "choice"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Commercial property",
+            "order": 1,
+            "value": "commercial_property"
+          },
+          {
+            "active": true,
+            "label": "Motor fleet",
+            "order": 2,
+            "value": "motor_fleet"
+          }
+        ],
+        "label": "For line of business",
+        "name": "scope_line_of_business",
+        "type": "choice"
+      },
+      {
+        "label": "For product code",
+        "max_length": 40,
+        "name": "scope_product_code",
+        "type": "string"
+      },
+      {
+        "hint": "When the rule passes, written over the submission (sub) and product (prod)",
+        "label": "Expression",
+        "max_length": 4000,
+        "name": "expression",
+        "type": "text"
+      },
+      {
+        "label": "Weight",
+        "max_value": 100,
+        "min_value": 0,
+        "name": "weight",
+        "type": "integer"
+      },
+      {
+        "label": "Message",
+        "max_length": 1000,
+        "name": "message_template",
+        "type": "text"
+      },
+      {
+        "label": "Rule revision",
+        "min_value": 1,
+        "name": "rule_revision",
+        "type": "integer"
+      },
+      {
+        "default": true,
+        "label": "Active",
+        "name": "active",
+        "type": "boolean"
+      }
+    ],
+    "display_column": "name",
+    "numbering": {
+      "digits": 7,
+      "prefix": "RUL",
+      "start": 1
+    }
+  }
+}

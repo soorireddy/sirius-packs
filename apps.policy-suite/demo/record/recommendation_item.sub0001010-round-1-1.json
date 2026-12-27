@@ -1,0 +1,39 @@
+{
+  "refs": {
+    "product": "product.cp-prem-r3",
+    "recommendation": "product_recommendation.sub0001010-round-1"
+  },
+  "values": {
+    "checks": [
+      {
+        "actual": "4,750,000",
+        "category": "criterion",
+        "code": "criterion.tiv",
+        "credit": 1,
+        "expected": "TIV < 100,000,000",
+        "status": "pass"
+      },
+      {
+        "category": "rule",
+        "code": "rule.rigid.coverage_fit.limits",
+        "credit": 1,
+        "rule": "rigid.coverage_fit.limits@v1",
+        "status": "pass"
+      }
+    ],
+    "gaps": [],
+    "match_percent": 100.0,
+    "outcome": "full_fit",
+    "pricing_allowed": true,
+    "rank": 1,
+    "reasons": [
+      "All policy criteria met",
+      "Flood sublimit meets the 1M request",
+      "Building limit 25M exceeds 2M requested"
+    ],
+    "summary": "Premier covers all three locations and every requested coverage at or above the requested terms.",
+    "watch_outs": [
+      "Cover is wider than requested — premium likely higher"
+    ]
+  }
+}

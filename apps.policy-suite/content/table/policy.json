@@ -1,0 +1,115 @@
+{
+  "description": "Policies from the policy administration system, as last read",
+  "label": "Policies",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "delete",
+        "read",
+        "update"
+      ],
+      "roles": {
+        "delete": [
+          "admin"
+        ]
+      }
+    },
+    "columns": [
+      {
+        "label": "Policy number",
+        "max_length": 40,
+        "name": "policy_number",
+        "required": true,
+        "type": "string",
+        "unique": true
+      },
+      {
+        "label": "Insured",
+        "max_length": 160,
+        "name": "insured_name",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Commercial property",
+            "order": 1,
+            "value": "commercial_property"
+          },
+          {
+            "active": true,
+            "label": "Motor fleet",
+            "order": 2,
+            "value": "motor_fleet"
+          }
+        ],
+        "label": "Line of business",
+        "name": "line_of_business",
+        "type": "choice"
+      },
+      {
+        "label": "Effective",
+        "name": "effective_date",
+        "type": "date"
+      },
+      {
+        "label": "Expires",
+        "name": "expiry_date",
+        "type": "date"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Active",
+            "order": 1,
+            "value": "active"
+          },
+          {
+            "active": true,
+            "label": "Expired",
+            "order": 2,
+            "value": "expired"
+          },
+          {
+            "active": true,
+            "label": "Cancelled",
+            "order": 3,
+            "value": "cancelled"
+          }
+        ],
+        "label": "Status",
+        "name": "status",
+        "type": "choice"
+      },
+      {
+        "label": "Source system",
+        "max_length": 80,
+        "name": "external_system",
+        "type": "string"
+      },
+      {
+        "label": "Id in the source system",
+        "max_length": 80,
+        "name": "external_id",
+        "type": "string"
+      },
+      {
+        "label": "As read",
+        "name": "snapshot",
+        "type": "json"
+      }
+    ],
+    "display_column": "policy_number",
+    "numbering": {
+      "digits": 7,
+      "prefix": "POL",
+      "start": 1
+    }
+  }
+}

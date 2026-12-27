@@ -1,0 +1,14 @@
+{
+  "values": {
+    "active": true,
+    "expression": "!has(sub.limits.policy_limit) || sub.limits.policy_limit <= money(\"75M\")",
+    "kind": "fit",
+    "message_template": "Policy limit exceeds 75,000,000",
+    "name": "Max policy limit",
+    "rule_key": "guideline.max_policy_limit",
+    "rule_revision": 2,
+    "scope_line_of_business": "commercial_property",
+    "scope_product_type": "rigid",
+    "weight": 5
+  }
+}

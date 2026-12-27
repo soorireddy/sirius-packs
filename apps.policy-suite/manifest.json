@@ -12,6 +12,6 @@
     "sirius.ai-starter",
     "sirius.builder-starter"
   ],
-  "summary": "Insured fleets, vehicles and trucks, and the sanctions list entries screening reads.",
-  "version": "1.3.0"
+  "summary": "Products, product rules and criteria, recommendations and policies, insured fleets, vehicles and trucks, and the sanctions list entries screening reads.",
+  "version": "1.4.0"
 }

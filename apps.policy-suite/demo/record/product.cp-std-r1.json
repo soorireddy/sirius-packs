@@ -1,0 +1,400 @@
+{
+  "values": {
+    "active": false,
+    "definition": {
+      "causes_of_loss": {
+        "form": "CP 10 30 · Special",
+        "peril_specific_exclusions": [
+          {
+            "peril": "Nuclear Hazard"
+          },
+          {
+            "peril": "War & Military Action"
+          },
+          {
+            "peril": "Computer Fraud / Cyber"
+          },
+          {
+            "peril": "Wear & Tear"
+          },
+          {
+            "peril": "Government Action"
+          },
+          {
+            "peril": "Power Failure"
+          }
+        ],
+        "peril_specific_sublimits": [
+          {
+            "condition": "Flood Zone A",
+            "peril": "Flood",
+            "status": "Limited",
+            "sublimit": 250000
+          },
+          {
+            "condition": "EQ Zone 3",
+            "peril": "Earthquake",
+            "status": "Limited",
+            "sublimit": 100000
+          },
+          {
+            "condition": "Excluded Tier 3+",
+            "peril": "Windstorm (Coastal)",
+            "status": "Limited",
+            "sublimit": "% of TIV"
+          },
+          {
+            "peril": "Mold & Fungus",
+            "status": "Limited",
+            "sublimit": 15000
+          },
+          {
+            "peril": "Electronic Data",
+            "status": "Limited",
+            "sublimit": 2500
+          },
+          {
+            "peril": "Outdoor Signs",
+            "status": "Limited",
+            "sublimit": "1,000 per sign"
+          },
+          {
+            "peril": "Terrorism (TRIA)",
+            "status": "Included",
+            "sublimit": null
+          }
+        ]
+      },
+      "clause_endorsements": {
+        "carrier_proprietary": [
+          {
+            "default_on": false,
+            "name": "Communicable Disease Extension",
+            "requirement": "Optional"
+          },
+          {
+            "default_on": true,
+            "name": "Parametric Weather Trigger Clause",
+            "requirement": "Optional"
+          },
+          {
+            "default_on": false,
+            "name": "Contingent Business Interruption (CBI)",
+            "requirement": "Optional"
+          },
+          {
+            "default_on": false,
+            "name": "Tenant Lock-Out Coverage",
+            "requirement": "Optional"
+          }
+        ],
+        "standard_iso": [
+          {
+            "default_on": true,
+            "form": "CP 10 55",
+            "name": "Exclusion of Loss Due to Virus/Bacteria",
+            "requirement": "Mandatory"
+          },
+          {
+            "default_on": true,
+            "form": "IL 09 85",
+            "name": "TRIA Disclosure Endorsement",
+            "requirement": "Mandatory"
+          },
+          {
+            "default_on": false,
+            "form": "CP 04 05",
+            "name": "Ordinance or Law",
+            "requirement": "Optional"
+          },
+          {
+            "default_on": true,
+            "form": "CP 04 17",
+            "name": "Inflation Guard",
+            "requirement": "Optional"
+          },
+          {
+            "default_on": false,
+            "form": "CP 04 40",
+            "name": "Spoilage Coverage",
+            "requirement": "Optional"
+          },
+          {
+            "default_on": false,
+            "form": "CP 12 18",
+            "name": "Additional Insured — Loss Payee",
+            "requirement": "Optional"
+          },
+          {
+            "default_on": false,
+            "form": "CP 12 20",
+            "name": "Agreed Value",
+            "requirement": "Optional"
+          }
+        ]
+      },
+      "coverages": [
+        {
+          "code": "POLICY",
+          "deductibles": [
+            {
+              "label": "Policy deductible",
+              "value": 50000
+            },
+            {
+              "label": "Annual aggregate deductible",
+              "value": 1500000
+            }
+          ],
+          "limits": [
+            {
+              "label": "Policy limit",
+              "value": 5000000
+            },
+            {
+              "label": "Annual aggregate limit",
+              "value": 10000000
+            }
+          ],
+          "name": "Policy",
+          "tier": "Policy"
+        },
+        {
+          "code": "GL",
+          "deductibles": [],
+          "limits": [
+            {
+              "default": 1000000,
+              "label": "Per occurrence limit",
+              "max": 2000000,
+              "min": 1000000
+            },
+            {
+              "default": 3000000,
+              "label": "Aggregate limit",
+              "max": 4000000,
+              "min": 2000000
+            }
+          ],
+          "mandatory": true,
+          "name": "General Liability",
+          "tier": "Policy"
+        },
+        {
+          "code": "PROP-BLD",
+          "deductibles": [
+            {
+              "base": "Flat",
+              "basis": "Per Occurrence",
+              "default": 50000,
+              "interaction": "Higher Of",
+              "label": "Deductible",
+              "options": [
+                25000,
+                50000,
+                100000
+              ],
+              "peril": "All Other Perils"
+            },
+            {
+              "label": "Aggregate deductible",
+              "value": 250000
+            }
+          ],
+          "limits": [
+            {
+              "default": 2500000,
+              "label": "Per occurrence limit",
+              "max": 2500000,
+              "min": 1000000
+            }
+          ],
+          "mandatory": true,
+          "name": "Building Coverage",
+          "tier": "Location"
+        },
+        {
+          "code": "PROP-BPP",
+          "deductibles": [
+            {
+              "base": "Flat",
+              "basis": "Per Occurrence",
+              "default": 25000,
+              "interaction": "Higher Of",
+              "label": "Deductible",
+              "options": [
+                10000,
+                25000
+              ],
+              "peril": "All Perils"
+            }
+          ],
+          "limits": [
+            {
+              "default": 500000,
+              "label": "Per occurrence limit",
+              "max": 500000,
+              "min": 100000
+            }
+          ],
+          "mandatory": true,
+          "name": "Business Personal Property (BPP)",
+          "tier": "Location"
+        },
+        {
+          "code": "PROP-WH",
+          "deductibles": [
+            {
+              "base": "Flat",
+              "basis": "Per Location",
+              "default": 25000,
+              "interaction": "Higher Of",
+              "label": "Deductible",
+              "options": [
+                10000,
+                25000
+              ],
+              "peril": "Wind/Hail"
+            },
+            {
+              "base": "Percentage",
+              "basis": "Per Location",
+              "cap": 1000000,
+              "floor": 50000,
+              "interaction": "Higher Of",
+              "label": "Deductible",
+              "peril": "Named Storm",
+              "rate": "5.00",
+              "value_base": "Total Insured Value (TIV)"
+            }
+          ],
+          "limits": [],
+          "mandatory": false,
+          "name": "Wind & Hail",
+          "tier": "Location"
+        },
+        {
+          "code": "PROP-BIEE",
+          "deductibles": [
+            {
+              "default": "72 hours",
+              "label": "Waiting time",
+              "options": [
+                "72 hours",
+                "7 days",
+                "14 days"
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "default": 2000000,
+              "label": "Per occurrence limit",
+              "max": 2000000,
+              "min": 250000
+            }
+          ],
+          "mandatory": true,
+          "name": "Business Income & Extra Expense",
+          "tier": "Location"
+        },
+        {
+          "code": "OL",
+          "deductibles": [
+            {
+              "label": "Coverage A — Loss to undamaged portion",
+              "value": "Included"
+            },
+            {
+              "label": "Coverage B — Demolition cost",
+              "value": 250000
+            },
+            {
+              "label": "Coverage C — Increased cost of construction",
+              "value": 250000
+            }
+          ],
+          "limits": [
+            {
+              "default": 200000,
+              "label": "Per occurrence limit"
+            }
+          ],
+          "mandatory": false,
+          "name": "Ordinance or Law",
+          "states": [
+            "TX"
+          ],
+          "tier": "Jurisdiction"
+        }
+      ],
+      "currency": "USD",
+      "description": "Standard commercial property for offices, retail and restaurants.",
+      "effective_date": "2025-06-01",
+      "expiration_date": "2029-05-31",
+      "jurisdictions": [
+        "CA",
+        "NY",
+        "TX"
+      ],
+      "line_of_business": "Commercial Property",
+      "naics": "722511 · Full-service restaurants",
+      "name": "Commercial Property - Standard",
+      "policy_criteria": [
+        {
+          "field": "Program",
+          "operator": "is equal to",
+          "value": "Middle Market Commercial"
+        },
+        {
+          "field": "TIV",
+          "operator": "Less than",
+          "value": "$5,000,000"
+        },
+        {
+          "field": "Country",
+          "operator": "is equal to",
+          "value": "United States"
+        },
+        {
+          "field": "Jurisdictions",
+          "operator": "is one of",
+          "value": "NY, TX, CA"
+        }
+      ],
+      "policy_period_months": 12,
+      "product_code": "CP-STD",
+      "product_type": "Rigid",
+      "program": "Middle Market Commercial",
+      "serving_locations": [
+        "US"
+      ],
+      "status": "Published",
+      "valuation": {
+        "coinsurance": "90%",
+        "inflation_guard": "4% annual",
+        "method": "Replacement Cost (RCV)",
+        "value_reporting_period": "Quarterly"
+      },
+      "value_source_mode": "Rigid",
+      "version": "1.0"
+    },
+    "effective_date": "2025-06-01",
+    "expiration_date": "2029-05-31",
+    "jurisdictions": [
+      "US-CA",
+      "US-NY",
+      "US-TX"
+    ],
+    "line_of_business": "commercial_property",
+    "name": "Commercial Property - Standard",
+    "product_code": "CP-STD",
+    "product_type": "rigid",
+    "revision": 1,
+    "serving_locations": [
+      "US"
+    ],
+    "status": "published",
+    "value_source_mode": "product_values"
+  }
+}

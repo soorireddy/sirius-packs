@@ -1,0 +1,16 @@
+{
+  "values": {
+    "active": true,
+    "aliases": [],
+    "criteria_key": "sic_code",
+    "destination": "sub.sic_code",
+    "implicit": false,
+    "label": "SIC code",
+    "normaliser": "text",
+    "on_fail": "fail",
+    "on_missing": "unknown",
+    "sort_order": 180,
+    "source": "crit.value",
+    "value_type": "text"
+  }
+}
