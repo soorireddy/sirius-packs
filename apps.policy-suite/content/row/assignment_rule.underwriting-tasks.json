@@ -1,0 +1,12 @@
+{
+  "refs": {
+    "assignment_group_id": "user_group.underwriting-operations"
+  },
+  "values": {
+    "active": true,
+    "condition": "task.category == 'underwriting'",
+    "name": "Underwriting tasks",
+    "sort_order": 300,
+    "task_class": "task"
+  }
+}

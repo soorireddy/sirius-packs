@@ -1,0 +1,10 @@
+{
+  "refs": {
+    "schedule_id": "work_schedule.uk-business-hours"
+  },
+  "values": {
+    "end_minute": 1050,
+    "start_minute": 540,
+    "weekday": 3
+  }
+}

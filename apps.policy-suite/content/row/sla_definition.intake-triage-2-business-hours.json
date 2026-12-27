@@ -1,0 +1,17 @@
+{
+  "refs": {
+    "schedule_id": "work_schedule.uk-business-hours"
+  },
+  "values": {
+    "active": true,
+    "duration_ms": 7200000,
+    "name": "Intake triage (2 business hours)",
+    "retroactive_start": true,
+    "sla_type": "sla",
+    "start_condition": "task.case_type == 'intake_mail'",
+    "stop_condition": "task.state != 1.0 || !task.active",
+    "target": "response",
+    "task_class": "case",
+    "time_zone_source": "schedule"
+  }
+}

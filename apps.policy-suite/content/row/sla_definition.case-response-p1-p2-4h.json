@@ -1,0 +1,17 @@
+{
+  "refs": {
+    "schedule_id": "work_schedule.uk-business-hours"
+  },
+  "values": {
+    "active": true,
+    "duration_ms": 14400000,
+    "name": "Case response (P1-P2 4h)",
+    "retroactive_start": true,
+    "sla_type": "sla",
+    "start_condition": "task.priority <= 2.0",
+    "stop_condition": "task.state != 1.0 || !task.active",
+    "target": "response",
+    "task_class": "case",
+    "time_zone_source": "schedule"
+  }
+}

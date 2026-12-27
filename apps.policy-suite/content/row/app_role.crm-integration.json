@@ -1,0 +1,11 @@
+{
+  "values": {
+    "code": "crm_integration",
+    "description": "Machine identity of the CRM: may only run and read product recommendations.",
+    "kind": "service",
+    "name": "CRM integration",
+    "permissions": [
+      "record.read"
+    ]
+  }
+}

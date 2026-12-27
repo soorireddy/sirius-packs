@@ -1,0 +1,10 @@
+{
+  "refs": {
+    "schedule_id": "work_schedule.24-7-round-the-clock"
+  },
+  "values": {
+    "end_minute": 1440,
+    "start_minute": 0,
+    "weekday": 2
+  }
+}

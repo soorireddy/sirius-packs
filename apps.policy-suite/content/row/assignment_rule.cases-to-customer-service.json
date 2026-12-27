@@ -1,0 +1,12 @@
+{
+  "refs": {
+    "assignment_group_id": "user_group.customer-service"
+  },
+  "values": {
+    "active": true,
+    "condition": "true",
+    "name": "Cases to customer service",
+    "sort_order": 200,
+    "task_class": "case"
+  }
+}

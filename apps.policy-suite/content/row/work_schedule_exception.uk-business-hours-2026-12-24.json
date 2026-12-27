@@ -1,0 +1,11 @@
+{
+  "refs": {
+    "schedule_id": "work_schedule.uk-business-hours"
+  },
+  "values": {
+    "end_minute": 780,
+    "name": "Christmas Eve (half day)",
+    "on_date": "2026-12-24",
+    "start_minute": 540
+  }
+}

@@ -5,13 +5,13 @@
   "modules": {
     "ai": ">=0.0.14",
     "builder": ">=0.0.14",
-    "core": ">=0.0.20"
+    "core": ">=0.0.25"
   },
   "name": "Policy Suite",
   "packs": [
     "sirius.ai-starter",
     "sirius.builder-starter"
   ],
-  "summary": "Products, product rules and criteria, recommendations and policies, insured fleets, vehicles and trucks, and the sanctions list entries screening reads.",
-  "version": "1.4.0"
+  "summary": "Products, product rules and criteria, recommendations and policies, insured fleets, vehicles and trucks, the sanctions list entries screening reads, and the teams, working hours, SLAs, assignment rules and roles the work runs on.",
+  "version": "1.5.0"
 }

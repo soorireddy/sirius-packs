@@ -1,0 +1,9 @@
+{
+  "refs": {
+    "schedule_id": "work_schedule.uk-business-hours"
+  },
+  "values": {
+    "name": "Christmas Day",
+    "on_date": "2026-12-25"
+  }
+}

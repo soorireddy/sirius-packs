@@ -1,0 +1,18 @@
+{
+  "refs": {
+    "schedule_id": "work_schedule.uk-business-hours"
+  },
+  "values": {
+    "active": true,
+    "duration_ms": 91800000,
+    "name": "Case resolution (3 business days)",
+    "pause_condition": "task.state == 18.0",
+    "retroactive_start": true,
+    "sla_type": "sla",
+    "start_condition": "true",
+    "stop_condition": "task.state == 6.0 || !task.active",
+    "target": "resolution",
+    "task_class": "case",
+    "time_zone_source": "schedule"
+  }
+}

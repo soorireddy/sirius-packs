@@ -1,0 +1,12 @@
+{
+  "refs": {
+    "assignment_group_id": "user_group.request-approvers"
+  },
+  "values": {
+    "active": true,
+    "condition": "true",
+    "name": "Requests to approvers",
+    "sort_order": 100,
+    "task_class": "request"
+  }
+}

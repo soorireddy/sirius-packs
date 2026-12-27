@@ -1,0 +1,8 @@
+{
+  "values": {
+    "active": true,
+    "assignment_method": "round_robin",
+    "description": "Triages every email that arrives in an intake mailbox",
+    "name": "Intake Desk"
+  }
+}

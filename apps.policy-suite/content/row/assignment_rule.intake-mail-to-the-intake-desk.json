@@ -1,0 +1,12 @@
+{
+  "refs": {
+    "assignment_group_id": "user_group.intake-desk"
+  },
+  "values": {
+    "active": true,
+    "condition": "task.case_type == 'intake_mail'",
+    "name": "Intake mail to the intake desk",
+    "sort_order": 150,
+    "task_class": "case"
+  }
+}
