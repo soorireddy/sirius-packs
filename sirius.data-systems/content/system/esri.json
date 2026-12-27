@@ -1,0 +1,114 @@
+{
+  "format": 1,
+  "category": "location",
+  "connector": {
+    "name": "esri",
+    "display_name": "Esri ArcGIS geocoding",
+    "description": "Esri ArcGIS geocoding: addresses to coordinates and back, and address suggestions. Needs the ArcGIS API key (Bearer).",
+    "base_url": "https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "esri",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "commercial",
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "esri.find_address_candidates",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/findAddressCandidates",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "f": "{{input.f}}",
+        "outFields": "{{input.out_fields}}",
+        "SingleLine": "{{input.single_line}}",
+        "maxLocations": "{{input.max_locations}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Geocode an address",
+      "description": "Finds map coordinates and a match score for an address or place (results not stored).",
+      "status": "tested"
+    },
+    {
+      "name": "esri.reverse_geocode",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/reverseGeocode",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "f": "{{input.f}}",
+        "location": "{{input.location}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Address at a point",
+      "description": "Finds the nearest address to a longitude,latitude point.",
+      "status": "draft"
+    },
+    {
+      "name": "esri.suggest",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/suggest",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "f": "{{input.f}}",
+        "text": "{{input.text}}",
+        "maxSuggestions": "{{input.max_suggestions}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Address suggestions",
+      "description": "Suggests addresses and places while the user types.",
+      "status": "draft"
+    }
+  ]
+}

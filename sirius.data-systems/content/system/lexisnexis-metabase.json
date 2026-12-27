@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "lexisnexis-metabase",
+    "display_name": "LexisNexis Metabase",
+    "description": "LexisNexis Metabase API: near real-time news and social media articles (search, firehose, Info4C sanctions/PEP data, revoked articles, rate limits). Metabase API key (contract required).",
+    "base_url": "https://metabase.moreover.com/api/v10",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "lexisnexis",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "commercial",
+      "auto",
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "lexisnexis.metabase.get_articles",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/articles",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "limit": "{{input.limit}}",
+        "format": "{{input.format}}",
+        "compact": "{{input.compact}}",
+        "last_id": "{{input.last_id}}",
+        "sequence_id": "{{input.sequence_id}}",
+        "slice_number": "{{input.slice_number}}",
+        "num_of_slices": "{{input.num_of_slices}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Articles",
+      "description": "Consume the latest content through the Metabase Firehose API",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.metabase.get_info4c",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/info4c",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "type": "{{input.type}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Info4c content",
+      "description": "There are 5 content types available through the Info4c API. They are \"PEPs\", \"Sanctions\", \"Watchlists and Blacklists\", \"Mexico Lists\", and \"State Owned Enterprises\". The API is called to check the last updated date for each of the content types and to retrieve a download link.",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.metabase.get_rate_limits",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/rateLimits",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Rate Limit Info",
+      "description": "This endpoint returns the rate limits for a given key.",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.metabase.get_revoked_articles",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/revokedArticles",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "limit": "{{input.limit}}",
+        "format": "{{input.format}}",
+        "compact": "{{input.compact}}",
+        "sequence_id": "{{input.sequence_id}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Revoked Articles",
+      "description": "This endpoint returns a list of revoked article ids and lnis for a given key.",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.metabase.get_search_articles",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/searchArticles",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "sort": "{{input.sort}}",
+        "limit": "{{input.limit}}",
+        "query": "{{input.query}}",
+        "format": "{{input.format}}",
+        "recent": "{{input.recent}}",
+        "compact": "{{input.compact}}",
+        "sequence_id": "{{input.sequence_id}}",
+        "duplicate_order": "{{input.duplicate_order}}",
+        "filter_duplicates": "{{input.filter_duplicates}}",
+        "relevance_percent": "{{input.relevance_percent}}",
+        "sort_by_relevance": "{{input.sort_by_relevance}}",
+        "show_relevance_score": "{{input.show_relevance_score}}",
+        "sort_matching_keywords": "{{input.sort_matching_keywords}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Search For Articles",
+      "description": "Return the most recent article(s) that match your search query.",
+      "status": "draft"
+    }
+  ]
+}

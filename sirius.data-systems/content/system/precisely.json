@@ -1,0 +1,3223 @@
+{
+  "format": 1,
+  "category": "location",
+  "connector": {
+    "name": "precisely",
+    "display_name": "Precisely",
+    "description": "Precisely APIs: geocoding, address verification and autocomplete, property attributes, risks (flood, fire, crime, earthquake, wind), 911/PSAP and fire-station data, local tax, places, zones and routing. OAuth 2.0 client credentials (key and secret from the Precisely dashboard).",
+    "base_url": "https://api.precisely.com",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "precisely",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "commercial",
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "precisely.geocode",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/geocode/v1/{{input.datapack_bundle}}/geocode",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "country": "{{input.country}}",
+        "maxCands": "{{input.max_cands}}",
+        "matchMode": "{{input.match_mode}}",
+        "fallbackGeo": "{{input.fallback_geo}}",
+        "mainAddress": "{{input.main_address}}",
+        "cornerOffset": "{{input.corner_offset}}",
+        "streetOffset": "{{input.street_offset}}",
+        "fallbackPostal": "{{input.fallback_postal}}",
+        "cornerOffsetUnits": "{{input.corner_offset_units}}",
+        "removeAccentMarks": "{{input.remove_accent_marks}}",
+        "streetOffsetUnits": "{{input.street_offset_units}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Forward Geocode(Basic/Premium/Advanced)",
+      "description": "This service accepts an address and returns the location coordinates corresponding to that address. Premium offers the best accuracy and is a high precision geocoder leveraging Master Location Data - geocodes to Street or building level. Advanced offers advanced accuracy and geocodes to Street level.Basic offering will geocode to a Place or Postal level. Good accuracy.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.geocode_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/geocode/v1/{{input.datapack_bundle}}/geocode",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Forward Geocode",
+      "description": "This is a Batch offering for geocode service. It accepts a single address or a list of addresses and returns location coordinates",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_addresses_count_by_boundary_name",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/addresses/v1/addresscount/byboundaryname",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "country": "{{input.country}}",
+        "postCode": "{{input.post_code}}",
+        "areaName1": "{{input.area_name1}}",
+        "areaName2": "{{input.area_name2}}",
+        "areaName3": "{{input.area_name3}}",
+        "areaName4": "{{input.area_name4}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Addresses Count by Boundary Name.",
+      "description": "This service accepts zip code, neighborhood, county, or city names, and returns the total number of addresses associated with these names.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_addresses_countby_boundary",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/addresses/v1/addresscount/byboundary",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Addresses count by Boundary.",
+      "description": "This service accepts custom geographic boundaries or drive time & drive distance, returns the total number of addresses within these boundaries.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_addressesby_boundary",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/addresses/v1/address/byboundary",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Addresses by Boundary.",
+      "description": "This service accepts custom geographic boundaries or drive time & drive distance, returns all known & valid addresses within these boundaries.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_addressesby_boundary_name",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/addresses/v1/address/byboundaryname",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "page": "{{input.page}}",
+        "country": "{{input.country}}",
+        "postCode": "{{input.post_code}}",
+        "areaName1": "{{input.area_name1}}",
+        "areaName2": "{{input.area_name2}}",
+        "areaName3": "{{input.area_name3}}",
+        "areaName4": "{{input.area_name4}}",
+        "maxCandidates": "{{input.max_candidates}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Addresses by Boundary Name.",
+      "description": "This service accepts zip code, neighborhood, county, or city names, and returns all known & valid addresses associated with these names.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_ahjplus_psapby_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/911/v1/ahj-psap/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "AHJ & PSAP By Address.",
+      "description": "Accepts addresses as input and Returns contact details for Authorities Having Jurisdiction (AHJ) on-behalf-of local Public Safety Answering Points (PSAP). 911/PSAP accepts an address and returns PSAP contact data plus contact data for an AHJ to communicate directly with a PSAP. Details include agency name, phone number, city name, coverage, contact person's details, site details and mailing addresses for EMS, Fire, and Police PSAP contacts.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_ahjplus_psapby_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/911/v1/ahj-psap/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "AHJ & PSAP By Location",
+      "description": "Accepts latitude & longitude as input and Returns contact details for Authorities Having Jurisdiction (AHJ) on-behalf-of local Public Safety Answering Points (PSAP). 911/PSAP accepts a location coordinate and returns PSAP contact data plus contact data for an AHJ to communicate directly with a PSAP. Details include agency name, phone number, city name, coverage, contact person's details, site details and mailing addresses for EMS, Fire, and Police PSAP contacts.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_basic_boundary_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/zones/v1/basicboundary/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "country": "{{input.country}}",
+        "distance": "{{input.distance}}",
+        "resolution": "{{input.resolution}}",
+        "responseSrs": "{{input.response_srs}}",
+        "distanceUnit": "{{input.distance_unit}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Gets Basic Boundary by Address.",
+      "description": "Gets Basic Boundary by Address.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_basic_boundary_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/zones/v1/basicboundary/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "srsName": "{{input.srs_name}}",
+        "distance": "{{input.distance}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "resolution": "{{input.resolution}}",
+        "responseSrs": "{{input.response_srs}}",
+        "distanceUnit": "{{input.distance_unit}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Gets Basic Boundary by Location.",
+      "description": "Gets Basic Boundary by Location.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_batch_tax_by_address",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/localtax/v1/tax/{{input.tax_rate_type_id}}/byaddress",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Tax By Address",
+      "description": "This is a Batch offering for 'Tax By Address' service. It accepts a single address, purchase amount or a list of addresses, purchase amounts and retrieve applicable taxes.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_batch_tax_by_location",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/localtax/v1/tax/{{input.tax_rate_type_id}}/bylocation",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Tax By Location",
+      "description": "This is a Batch offering for 'Tax By Location' service. It accepts a single location coordinate, purchase amount or a list of location coordinates, purchase amounts and retrieve applicable tax.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_batch_tax_rate_by_address",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/localtax/v1/taxrate/{{input.tax_rate_type_id}}/byaddress",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Taxrate By Address",
+      "description": "This is a Batch offering for 'Taxrate By Address' service. It accepts a single address or a list of addresses and retrieve applicable tax rates.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_batch_tax_rate_by_location",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/localtax/v1/taxrate/{{input.tax_rate_type_id}}/bylocation",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Taxrate By Location",
+      "description": "This is a Batch offering for 'Taxrate By Location' service. It accepts a single location coordinate or a list of location coordinates and retrieve applicable tax rates.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_batch_timezone_by_location",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/timezone/v1/timezone/bylocation",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Timezone Batch by Location.",
+      "description": "Identifies and retrieves the local time of any location in the world for a given latitude, longitude and time. The input and retrieved time format is in milliseconds.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_category_code_metadata",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/places/v1/metadata/category",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "level": "{{input.level}}",
+        "categoryCode": "{{input.category_code}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Category Code Metadata.",
+      "description": "This service returns a list of Category codes & associated metadata which can then be used as inputs for querying the Points of Interest By Address or Location methods listed above.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_city_state_province",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/addressverification/v1/getcitystateprovince/results.json",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "GetCityStateProvince",
+      "description": "GetCityStateProvince returns a city and state/province for a given input postal code for U.S. and Canadian addresses.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_crime_risk_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v1/crime/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "type": "{{input.type}}",
+        "address": "{{input.address}}",
+        "includeGeometry": "{{input.include_geometry}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Crime Risk By Address",
+      "description": "Accepts addresses as input and Returns local crime indexes.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_crime_risk_by_address_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/risks/v1/crime/byaddress",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Crime Risk By Address",
+      "description": "This is a Batch offering for 'Crime Risk By Address' service. It accepts a single address or a list of addresses and retrieve local crime indexes.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_crime_risk_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v1/crime/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "type": "{{input.type}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "includeGeometry": "{{input.include_geometry}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Crime Risk By Location",
+      "description": "Accepts latitude/longitude as input and returns and Returns local crime indexes.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_crime_risk_by_location_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/risks/v1/crime/bylocation",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Crime Risk By Location",
+      "description": "This is a Batch offering for 'Crime Risk By Location' service. It accepts a single location coordinate or a list of location coordinates and retrieve local crime indexes.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_distance_to_coast_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v1/shoreline/distancetofloodhazard/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "maxCandidates": "{{input.max_candidates}}",
+        "waterBodyType": "{{input.water_body_type}}",
+        "searchDistance": "{{input.search_distance}}",
+        "searchDistanceUnit": "{{input.search_distance_unit}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Distance To Flood Hazard By Address",
+      "description": "Accepts addresses as input and Returns the distance from nearest water bodies along with body name and location.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_distance_to_coast_by_address_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/risks/v1/shoreline/distancetofloodhazard/byaddress",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Distance To Flood Hazard By Address",
+      "description": "This is a Batch offering for 'Distance To Flood Hazard By Address' service. It accepts a single address or a list of addresses and retrieve the distance from nearest water bodies along with body name and location.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_distance_to_coast_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v1/shoreline/distancetofloodhazard/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "maxCandidates": "{{input.max_candidates}}",
+        "waterBodyType": "{{input.water_body_type}}",
+        "searchDistance": "{{input.search_distance}}",
+        "searchDistanceUnit": "{{input.search_distance_unit}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Distance To Flood Hazard By Location",
+      "description": "Accepts latitude & longitude as input and Returns the distance from nearest water bodies along with body name and location.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_distance_to_coast_by_location_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/risks/v1/shoreline/distancetofloodhazard/bylocation",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Distance To Flood Hazard By Location",
+      "description": "This is a Batch offering for 'Distance To Flood Hazard By Location' service. It accepts a single location coordinate or a list of location coordinates and retrieve the distance from nearest water bodies along with body name and location.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_earthquake_history",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v1/earthquakehistory",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "endDate": "{{input.end_date}}",
+        "postCode": "{{input.post_code}}",
+        "startDate": "{{input.start_date}}",
+        "maxMagnitude": "{{input.max_magnitude}}",
+        "minMagnitude": "{{input.min_magnitude}}",
+        "maxCandidates": "{{input.max_candidates}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Earthquake History",
+      "description": "Accepts postcode as input and Returns historical earthquake details for a particular postcode.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_earthquake_risk_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v1/earthquake/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "richterValue": "{{input.richter_value}}",
+        "includeGeometry": "{{input.include_geometry}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Earthquake Risk By Address",
+      "description": "Accepts addresses as input and Returns counts of earthquakes for various richter measurements and values.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_earthquake_risk_by_address_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/risks/v1/earthquake/byaddress",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Earthquake Risk By Address",
+      "description": "This is a Batch offering for 'Earthquake Risk By Address' service. It accepts a single address or a list of addresses and retrieve counts of earthquakes for various richter measurements and values.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_earthquake_risk_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v1/earthquake/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "richterValue": "{{input.richter_value}}",
+        "includeGeometry": "{{input.include_geometry}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Earthquake Risk By Location",
+      "description": "Accepts latitude & longitude as input and Returns counts of earthquakes for various richter measurements and values.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_earthquake_risk_by_location_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/risks/v1/earthquake/bylocation",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Earthquake Risk By Location",
+      "description": "This is a Batch offering for 'Earthquake Risk By Location' service. It accepts a single location coordinate or a list of location coordinates and retrieve counts of earthquakes for various richter measurements and values.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_fire_history",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v1/firehistory",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "endDate": "{{input.end_date}}",
+        "postCode": "{{input.post_code}}",
+        "startDate": "{{input.start_date}}",
+        "maxCandidates": "{{input.max_candidates}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Fire History",
+      "description": "Accepts postcode as input and Returns fire event details for a particular postcode.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_fire_history_v2",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v2/firehistory",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "endDate": "{{input.end_date}}",
+        "postCode": "{{input.post_code}}",
+        "startDate": "{{input.start_date}}",
+        "maxCandidates": "{{input.max_candidates}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Fire History",
+      "description": "Accepts postcode as input and Returns fire event details for a particular postcode.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_fire_risk_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v1/fire/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "includeGeometry": "{{input.include_geometry}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Fire Risk By Address",
+      "description": "Accepts addresses as input and Returns fire risk data by risk types.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_fire_risk_by_address_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/risks/v1/fire/byaddress",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Fire Risk By Address",
+      "description": "This is a Batch offering for 'Fire Risk By Address' service. It accepts a single address or a list of addresses and retrieve fire risk data by risk types.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_fire_risk_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v1/fire/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "includeGeometry": "{{input.include_geometry}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Fire Risk By Location",
+      "description": "Accepts latitude & longitude as input and Returns fire risk data by risk types.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_fire_risk_by_location_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/risks/v1/fire/bylocation",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Fire Risk By Location",
+      "description": "This is a Batch offering for 'Fire Risk By Location' service. It accepts a single location coordinate or a list of location coordinates and retrieve fire risk data by risk types.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_fire_risk_v2_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v2/fire/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "includeGeometry": "{{input.include_geometry}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Fire Risk By Address",
+      "description": "Accepts addresses as input and Returns fire risk data by risk types.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_fire_risk_v2_by_address_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/risks/v2/fire/byaddress",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Fire Risk By Address",
+      "description": "This is a Batch offering for 'Fire Risk By Address' service. It accepts a single address or a list of addresses and retrieve fire risk data by risk types.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_fire_risk_v2_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v2/fire/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "includeGeometry": "{{input.include_geometry}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Fire Risk By Location",
+      "description": "Accepts latitude & longitude as input and Returns fire risk data by risk types.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_fire_risk_v2_by_location_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/risks/v2/fire/bylocation",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Fire Risk By Location",
+      "description": "This is a Batch offering for 'Fire Risk By Location' service. It accepts a single location coordinate or a list of location coordinates and retrieve fire risk data by risk types.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_fire_station_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v1/firestation/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "sortBy": "{{input.sort_by}}",
+        "address": "{{input.address}}",
+        "travelTime": "{{input.travel_time}}",
+        "maxCandidates": "{{input.max_candidates}}",
+        "travelDistance": "{{input.travel_distance}}",
+        "travelTimeUnit": "{{input.travel_time_unit}}",
+        "travelDistanceUnit": "{{input.travel_distance_unit}}",
+        "historicTrafficTimeBucket": "{{input.historic_traffic_time_bucket}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Fire Station By Address",
+      "description": "Accepts addresses as input and Returns nearest fire stations.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_fire_station_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v1/firestation/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "sortBy": "{{input.sort_by}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "travelTime": "{{input.travel_time}}",
+        "maxCandidates": "{{input.max_candidates}}",
+        "travelDistance": "{{input.travel_distance}}",
+        "travelTimeUnit": "{{input.travel_time_unit}}",
+        "travelDistanceUnit": "{{input.travel_distance_unit}}",
+        "historicTrafficTimeBucket": "{{input.historic_traffic_time_bucket}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Fire Station By Location",
+      "description": "Accepts latitude & longitude as input and Returns nearest fire stations.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_flood_risk_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v1/flood/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "includeGeometry": "{{input.include_geometry}}",
+        "includeZoneDesc": "{{input.include_zone_desc}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Flood Risk By Address",
+      "description": "Accepts addresses as input and Returns flood risk data for flood zones and base flood elevation values.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_flood_risk_by_address_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/risks/v1/flood/byaddress",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Flood Risk By Address",
+      "description": "This is a Batch offering for 'Flood Risk By Address' service. It accepts a single address or a list of addresses and retrieve flood risk data for flood zones and base flood elevation values.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_flood_risk_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/risks/v1/flood/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "includeGeometry": "{{input.include_geometry}}",
+        "includeZoneDesc": "{{input.include_zone_desc}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Flood Risk By Location",
+      "description": "Accepts latitude & longitude as input and Returns flood risk data for flood zones and base flood elevation values.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_flood_risk_by_location_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/risks/v1/flood/bylocation",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Flood Risk By Location",
+      "description": "This is a Batch offering for 'Flood Risk By Location' service. It accepts a single location coordinate or a list of location coordinates and retrieve flood risk data for flood zones and base flood elevation values.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_intersection_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/streets/v1/intersection/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "driveTime": "{{input.drive_time}}",
+        "roadClass": "{{input.road_class}}",
+        "searchRadius": "{{input.search_radius}}",
+        "driveTimeUnit": "{{input.drive_time_unit}}",
+        "historicSpeed": "{{input.historic_speed}}",
+        "maxCandidates": "{{input.max_candidates}}",
+        "searchRadiusUnit": "{{input.search_radius_unit}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Nearest Intesection By Address.",
+      "description": "This service accepts an address as input and returns the Nearest Intersection.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_intersection_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/streets/v1/intersection/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "latitude": "{{input.latitude}}",
+        "driveTime": "{{input.drive_time}}",
+        "longitude": "{{input.longitude}}",
+        "roadClass": "{{input.road_class}}",
+        "searchRadius": "{{input.search_radius}}",
+        "driveTimeUnit": "{{input.drive_time_unit}}",
+        "historicSpeed": "{{input.historic_speed}}",
+        "maxCandidates": "{{input.max_candidates}}",
+        "searchRadiusUnit": "{{input.search_radius_unit}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Nearest Intesection By Location.",
+      "description": "This service accepts latitude/longitude as input and returns the Nearest Intersection.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_ipdtax_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/localtax/v1/taxdistrict/ipd/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "latLongFormat": "{{input.lat_long_format}}",
+        "returnLatLongFields": "{{input.return_lat_long_fields}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get IPD Tax by Address",
+      "description": "Retrieves IPD (Insurance Premium District) tax rates applicable to a specific address. This service accepts address as input and returns one or many IPD tax rate details for that region in which address falls.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_ipdtax_by_address_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/localtax/v1/taxdistrict/ipd/byaddress",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get IPD Tax for batch requests.",
+      "description": "This is a Batch offering for 'IPD Tax rates By Address'. It accepts multiple addresses as parameters along with geocoding and matching preferences and returns one or many IPD tax rate details for each address.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_location_by_ipaddress",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/geolocation/v1/location/byipaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "ipAddress": "{{input.ip_address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Location By IP Address.",
+      "description": "This service accepts an IP address and returns the location coordinates corresponding to that IP address.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_location_by_wi_fi_access_point",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/geolocation/v1/location/byaccesspoint",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "mac": "{{input.mac}}",
+        "rsid": "{{input.rsid}}",
+        "ssid": "{{input.ssid}}",
+        "speed": "{{input.speed}}",
+        "accessPoint": "{{input.access_point}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Location by WiFi Access Point.",
+      "description": "This service accepts a WiFi access point MAC address and returns the location coordinates corresponding to that access point. Only mac or accessPoint are mandatory parameters (one of them has to be provided), rest are optional.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_nearest_speed_limit",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/streets/v1/speedlimit",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "path": "{{input.path}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Nearest Speedlimit.",
+      "description": "This service accepts point coordinates of a path as input and returns the posted speed limit of the road segment on which this path will snap.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_parcel_boundary_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/v2/parcelboundary/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Parcel Boundary By Address",
+      "description": "Accepts address as input and returns property parcel boundary around that address.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_parcel_boundary_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/v2/parcelboundary/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Parcel Boundary By Location",
+      "description": "Accepts latitude/longitude as input and returns property parcel boundary around that location.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_parcel_boundary_by_precisely_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/v2/parcelboundary/bypreciselyID",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "preciselyID": "{{input.precisely_id}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Parcel Boundary By PreciselyID",
+      "description": "Accepts PB key as input and returns property attributes for the matched address.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_pbkey",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/geocode/v1/key/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "country": "{{input.country}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get PreciselyID By Address",
+      "description": "This service accepts an address and returns the corresponding PreciselyID",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_pbkeys",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/geocode/v1/key/byaddress",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post PreciselyID By Address",
+      "description": "This is a Batch offering for 'PreciselyID By Address' service. It accepts a single address or a list of addresses and returns the corresponding PreciselyID.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_place_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/neighborhoods/v1/place/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "latitude": "{{input.latitude}}",
+        "levelHint": "{{input.level_hint}}",
+        "longitude": "{{input.longitude}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Place By Location.",
+      "description": "Identifies and retrieves the nearest neighborhood around a specific location. This service accepts latitude & longitude as input and returns a place name.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_poiboundary_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/zones/v1/poiboundary/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "sicCode": "{{input.sic_code}}",
+        "naicsCode": "{{input.naics_code}}",
+        "categoryCode": "{{input.category_code}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Gets Point of Interests Boundary by Address.",
+      "description": "Gets Point of Interests Boundary by Address.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_poiboundary_by_address_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/zones/v1/poiboundary/byaddress",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Batch method for getting Point of Interests Boundary by Address.",
+      "description": "Batch method for getting Point of Interests Boundary by Address.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_poiboundary_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/zones/v1/poiboundary/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "sicCode": "{{input.sic_code}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "naicsCode": "{{input.naics_code}}",
+        "categoryCode": "{{input.category_code}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Point of Interests Boundary by Location.",
+      "description": "Get Point of Interests Boundary by Location.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_poiboundary_by_location_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/zones/v1/poiboundary/bylocation",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Batch method for getting Point of Interests Boundary by Location.",
+      "description": "Batch method for getting Point of Interests Boundary by Location.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_poiby_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/places/v1/poi/{{input.id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Points Of Interest Details By Id",
+      "description": "This service returns complete details of a chosen point of interest by an identifier. The identifier could be selected from Autocomplete API response.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_pois_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/places/v1/poi/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "name": "{{input.name}}",
+        "page": "{{input.page}}",
+        "type": "{{input.type}}",
+        "sortBy": "{{input.sort_by}}",
+        "address": "{{input.address}}",
+        "country": "{{input.country}}",
+        "sicCode": "{{input.sic_code}}",
+        "matchMode": "{{input.match_mode}}",
+        "travelMode": "{{input.travel_mode}}",
+        "travelTime": "{{input.travel_time}}",
+        "fuzzyOnName": "{{input.fuzzy_on_name}}",
+        "categoryCode": "{{input.category_code}}",
+        "searchRadius": "{{input.search_radius}}",
+        "maxCandidates": "{{input.max_candidates}}",
+        "travelDistance": "{{input.travel_distance}}",
+        "travelTimeUnit": "{{input.travel_time_unit}}",
+        "specificMatchOn": "{{input.specific_match_on}}",
+        "searchRadiusUnit": "{{input.search_radius_unit}}",
+        "travelDistanceUnit": "{{input.travel_distance_unit}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get POIs By Address.",
+      "description": "This service accepts an address as input and returns nearby points-of-interest places around that address. Additional input features include retrieving data by name, type, standard industrial classifications and category codes, as well as geographic filtering by radius, travel times and travel distances. Response features include JSON as well as CSV download.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_pois_by_area",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/places/v1/poi/byarea",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "name": "{{input.name}}",
+        "page": "{{input.page}}",
+        "type": "{{input.type}}",
+        "country": "{{input.country}}",
+        "sicCode": "{{input.sic_code}}",
+        "areaName1": "{{input.area_name1}}",
+        "areaName3": "{{input.area_name3}}",
+        "matchMode": "{{input.match_mode}}",
+        "postcode1": "{{input.postcode1}}",
+        "postcode2": "{{input.postcode2}}",
+        "fuzzyOnName": "{{input.fuzzy_on_name}}",
+        "categoryCode": "{{input.category_code}}",
+        "maxCandidates": "{{input.max_candidates}}",
+        "specificMatchOn": "{{input.specific_match_on}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Points Of Interest By Area.",
+      "description": "This service accepts city or postcode (alongwith country) and returns points-of-interest places within a city or postcode. Additional input features include retrieving data by name, type, standard industrial classifications and category codes, as well as geographic filtering by radius, travel times and travel distances. Response features include JSON as well as CSV download.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_pois_by_geometry",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/places/v1/poi/byboundary",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Points Of Interest By Boundary",
+      "description": "Accepts a user-defined boundary as input and returns all Points of Interest within the boundary. Additionally, user can filter the response by name, type, standard industrial classifications and category codes.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_pois_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/places/v1/poi/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "name": "{{input.name}}",
+        "page": "{{input.page}}",
+        "type": "{{input.type}}",
+        "sortBy": "{{input.sort_by}}",
+        "sicCode": "{{input.sic_code}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "matchMode": "{{input.match_mode}}",
+        "travelMode": "{{input.travel_mode}}",
+        "travelTime": "{{input.travel_time}}",
+        "fuzzyOnName": "{{input.fuzzy_on_name}}",
+        "categoryCode": "{{input.category_code}}",
+        "searchRadius": "{{input.search_radius}}",
+        "maxCandidates": "{{input.max_candidates}}",
+        "travelDistance": "{{input.travel_distance}}",
+        "travelTimeUnit": "{{input.travel_time_unit}}",
+        "specificMatchOn": "{{input.specific_match_on}}",
+        "searchRadiusUnit": "{{input.search_radius_unit}}",
+        "travelDistanceUnit": "{{input.travel_distance_unit}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get POIs By Location.",
+      "description": "This service accepts latitude/longitude as input and returns nearby points-of-interest places around that location. Additional input features include retrieving data by name, type, standard industrial classifications and category codes, as well as geographic filtering by radius, travel times and travel distances. Response features include JSON as well as CSV download",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_pois_count",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/places/v1/poicount",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Points Of Interest Count",
+      "description": "Accepts a user-defined boundary as input and returns the Count number of POIs within the boundary. Additionally, user can request the count of filtered POIs by name, type, standard industrial classifications and category codes within the given polygon.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_postal_codes",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/addressverification/v1/getpostalcodes/results.json",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "GetPostalCodes",
+      "description": "GetPostalCodes takes a city and state as input for U.S. addresses and returns the postal codes for that city.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_property_attributes_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/v2/attributes/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "attributes": "{{input.attributes}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "PropertyV2 Attributes By Address.",
+      "description": "GetPropertyAttributesbyAddress Endpoint will take address as an input and will return key property attributes in response. Optionally user will have the option to filter the attributes and will pay for only returned attributes.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_property_attributes_by_address_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/property/v2/attributes/byaddress",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "PropertyV2 Attributes By Address Batch.",
+      "description": "GetPropertyAttributesbyAddressBatch Endpoint will take the list of addresses as an input and will return key property attributes for the given addresses in response. Optionally user will have the option to filter the attributes and will pay for only returned attributes.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_psapby_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/911/v1/psap/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "PSAP By Address.",
+      "description": "Accepts addresses as input and Returns contact details for local Public Safety Answering Points (PSAP). 911/PSAP accepts an address as input and returns the relevant PSAP address and contact details including agency name, phone number, county name, coverage, contact person's details, site details and mailing address.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_psapby_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/911/v1/psap/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "PSAP By Location.",
+      "description": "Accepts latitude & longitude as input and Returns contact details for local Public Safety Answering Points (PSAP). 911/PSAP accepts a location coordinate and returns the relevant PSAP address and contact details including dispatch name, phone number, county name, coverage, contact person's details, site details and mailing address.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_rate_center_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/telecomm/v1/ratecenter/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "level": "{{input.level}}",
+        "address": "{{input.address}}",
+        "country": "{{input.country}}",
+        "areaCodeInfo": "{{input.area_code_info}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Rate Center By Address.",
+      "description": "Accepts addresses as input and returns Incumbent Local Exchange Carrier (ILEC) doing-business-as names.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_rate_center_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/telecomm/v1/ratecenter/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "level": "{{input.level}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "areaCodeInfo": "{{input.area_code_info}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Rate Center By Location.",
+      "description": "Accepts latitude & longitude as input and returns Incumbent Local Exchange Carrier (ILEC) doing-business-as names.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_route_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/routing/v1/route/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "db": "{{input.db}}",
+        "oip": "{{input.oip}}",
+        "width": "{{input.width}}",
+        "height": "{{input.height}}",
+        "length": "{{input.length}}",
+        "useCvr": "{{input.use_cvr}}",
+        "weight": "{{input.weight}}",
+        "country": "{{input.country}}",
+        "language": "{{input.language}}",
+        "timeUnit": "{{input.time_unit}}",
+        "widthUnit": "{{input.width_unit}}",
+        "endAddress": "{{input.end_address}}",
+        "heightUnit": "{{input.height_unit}}",
+        "lengthUnit": "{{input.length_unit}}",
+        "majorRoads": "{{input.major_roads}}",
+        "optimizeBy": "{{input.optimize_by}}",
+        "returnTime": "{{input.return_time}}",
+        "weightUnit": "{{input.weight_unit}}",
+        "vehicleType": "{{input.vehicle_type}}",
+        "distanceUnit": "{{input.distance_unit}}",
+        "startAddress": "{{input.start_address}}",
+        "destinationSrs": "{{input.destination_srs}}",
+        "returnDistance": "{{input.return_distance}}",
+        "directionsStyle": "{{input.directions_style}}",
+        "primaryNameOnly": "{{input.primary_name_only}}",
+        "segmentGeometryStyle": "{{input.segment_geometry_style}}",
+        "intermediateAddresses": "{{input.intermediate_addresses}}",
+        "returnDirectionGeometry": "{{input.return_direction_geometry}}",
+        "returnIntermediatePoints": "{{input.return_intermediate_points}}",
+        "historicTrafficTimeBucket": "{{input.historic_traffic_time_bucket}}",
+        "looseningBarrierRestrictions": "{{input.loosening_barrier_restrictions}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Gets Route By Address.",
+      "description": "Accepts addresses as input and Returns Point-to-Point and Multi-Point travel directions by various travel modes.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_route_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/routing/v1/route/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "db": "{{input.db}}",
+        "oip": "{{input.oip}}",
+        "width": "{{input.width}}",
+        "height": "{{input.height}}",
+        "length": "{{input.length}}",
+        "useCvr": "{{input.use_cvr}}",
+        "weight": "{{input.weight}}",
+        "endPoint": "{{input.end_point}}",
+        "language": "{{input.language}}",
+        "timeUnit": "{{input.time_unit}}",
+        "widthUnit": "{{input.width_unit}}",
+        "heightUnit": "{{input.height_unit}}",
+        "lengthUnit": "{{input.length_unit}}",
+        "majorRoads": "{{input.major_roads}}",
+        "optimizeBy": "{{input.optimize_by}}",
+        "returnTime": "{{input.return_time}}",
+        "startPoint": "{{input.start_point}}",
+        "weightUnit": "{{input.weight_unit}}",
+        "vehicleType": "{{input.vehicle_type}}",
+        "distanceUnit": "{{input.distance_unit}}",
+        "destinationSrs": "{{input.destination_srs}}",
+        "returnDistance": "{{input.return_distance}}",
+        "directionsStyle": "{{input.directions_style}}",
+        "primaryNameOnly": "{{input.primary_name_only}}",
+        "intermediatePoints": "{{input.intermediate_points}}",
+        "segmentGeometryStyle": "{{input.segment_geometry_style}}",
+        "returnDirectionGeometry": "{{input.return_direction_geometry}}",
+        "returnIntermediatePoints": "{{input.return_intermediate_points}}",
+        "historicTrafficTimeBucket": "{{input.historic_traffic_time_bucket}}",
+        "looseningBarrierRestrictions": "{{input.loosening_barrier_restrictions}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Gets Route By Location.",
+      "description": "Accepts latitude & longitude as input and Returns Point-to-Point and Multi-Point travel directions by various travel modes.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_schools_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/schools/v1/school/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "gender": "{{input.gender}}",
+        "address": "{{input.address}}",
+        "edLevel": "{{input.ed_level}}",
+        "schoolType": "{{input.school_type}}",
+        "travelMode": "{{input.travel_mode}}",
+        "travelTime": "{{input.travel_time}}",
+        "searchRadius": "{{input.search_radius}}",
+        "maxCandidates": "{{input.max_candidates}}",
+        "schoolSubType": "{{input.school_sub_type}}",
+        "travelDistance": "{{input.travel_distance}}",
+        "travelTimeUnit": "{{input.travel_time_unit}}",
+        "searchRadiusUnit": "{{input.search_radius_unit}}",
+        "travelDistanceUnit": "{{input.travel_distance_unit}}",
+        "assignedSchoolsOnly": "{{input.assigned_schools_only}}",
+        "districtSchoolsOnly": "{{input.district_schools_only}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Search Nearby Schools by Address",
+      "description": "Search Nearby Schools by Address",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_sicmetadata",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/places/v1/metadata/sic",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "level": "{{input.level}}",
+        "sicCode": "{{input.sic_code}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get SIC Metadata",
+      "description": "This service returns a list of standard industrial classification codes & associated metadata which can then be used as inputs for querying the Points of Interest By Address or Location methods listed above.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_specific_tax_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/localtax/v1/tax/{{input.tax_rate_type_id}}/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "purchaseAmount": "{{input.purchase_amount}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Tax By Address",
+      "description": "This service calculates and returns taxes applicable at a specific address. Address, purchase amount and supported tax rate type are inputs to the service.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_specific_tax_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/localtax/v1/tax/{{input.tax_rate_type_id}}/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "purchaseAmount": "{{input.purchase_amount}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Tax By Location",
+      "description": "This service calculates and returns tax applicable at a specific location. Longitude, latitude, purchase amount and supported tax rate type are inputs to the service.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_specific_tax_rate_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/localtax/v1/taxrate/{{input.tax_rate_type_id}}/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Taxrate By Address",
+      "description": "Retrieves tax rates applicable to a specific address. This service accepts address and supported tax rate type as inputs to retrieve applicable tax rates.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_specific_tax_rate_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/localtax/v1/taxrate/{{input.tax_rate_type_id}}/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Taxrate By Location",
+      "description": "Retrieves tax rates applicable to a specific location. This service accepts longitude, latitude and supported tax rate type as inputs to retrieve applicable tax rates.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_timezone_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/timezone/v1/timezone/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "country": "{{input.country}}",
+        "matchMode": "{{input.match_mode}}",
+        "timestamp": "{{input.timestamp}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Timezone By Address.",
+      "description": "Identifies and retrieves the local time of any location in the world for a given address and time. The input and retrieved time format is in milliseconds.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_timezone_by_address_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/timezone/v1/timezone/byaddress",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Timezone Batch by Address.",
+      "description": "Identifies and retrieves the local time of any location in the world for a given address and time. The input and retrieved time format is in milliseconds.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_timezone_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/timezone/v1/timezone/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "timestamp": "{{input.timestamp}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Timezone By Location.",
+      "description": "Identifies and retrieves the local time of any location in the world for a given latitude, longitude and time. The input and retrieved time format is in milliseconds.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_travel_boundary_by_distance",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/zones/v1/travelboundary/bydistance",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "db": "{{input.db}}",
+        "costs": "{{input.costs}}",
+        "point": "{{input.point}}",
+        "address": "{{input.address}}",
+        "country": "{{input.country}}",
+        "costUnit": "{{input.cost_unit}}",
+        "majorRoads": "{{input.major_roads}}",
+        "returnHoles": "{{input.return_holes}}",
+        "bandingStyle": "{{input.banding_style}}",
+        "returnIslands": "{{input.return_islands}}",
+        "destinationSrs": "{{input.destination_srs}}",
+        "ambientSpeedUnit": "{{input.ambient_speed_unit}}",
+        "maxOffroadDistance": "{{input.max_offroad_distance}}",
+        "defaultAmbientSpeed": "{{input.default_ambient_speed}}",
+        "simplificationFactor": "{{input.simplification_factor}}",
+        "maxOffroadDistanceUnit": "{{input.max_offroad_distance_unit}}",
+        "historicTrafficTimeBucket": "{{input.historic_traffic_time_bucket}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get TravelBoundary By Distance.",
+      "description": "Returns the travel boundary based on travel distance.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_travel_boundary_by_time",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/zones/v1/travelboundary/bytime",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "db": "{{input.db}}",
+        "costs": "{{input.costs}}",
+        "point": "{{input.point}}",
+        "address": "{{input.address}}",
+        "country": "{{input.country}}",
+        "costUnit": "{{input.cost_unit}}",
+        "majorRoads": "{{input.major_roads}}",
+        "returnHoles": "{{input.return_holes}}",
+        "bandingStyle": "{{input.banding_style}}",
+        "returnIslands": "{{input.return_islands}}",
+        "destinationSrs": "{{input.destination_srs}}",
+        "ambientSpeedUnit": "{{input.ambient_speed_unit}}",
+        "maxOffroadDistance": "{{input.max_offroad_distance}}",
+        "defaultAmbientSpeed": "{{input.default_ambient_speed}}",
+        "simplificationFactor": "{{input.simplification_factor}}",
+        "maxOffroadDistanceUnit": "{{input.max_offroad_distance_unit}}",
+        "historicTrafficTimeBucket": "{{input.historic_traffic_time_bucket}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get TravelBoundary By Time.",
+      "description": "Travel boundary based on travel time.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_travel_cost_matrix_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/routing/v1/travelcostmatrix/byaddress",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "db": "{{input.db}}",
+        "width": "{{input.width}}",
+        "height": "{{input.height}}",
+        "length": "{{input.length}}",
+        "useCvr": "{{input.use_cvr}}",
+        "weight": "{{input.weight}}",
+        "country": "{{input.country}}",
+        "timeUnit": "{{input.time_unit}}",
+        "widthUnit": "{{input.width_unit}}",
+        "heightUnit": "{{input.height_unit}}",
+        "lengthUnit": "{{input.length_unit}}",
+        "majorRoads": "{{input.major_roads}}",
+        "optimizeBy": "{{input.optimize_by}}",
+        "returnTime": "{{input.return_time}}",
+        "weightUnit": "{{input.weight_unit}}",
+        "vehicleType": "{{input.vehicle_type}}",
+        "distanceUnit": "{{input.distance_unit}}",
+        "endAddresses": "{{input.end_addresses}}",
+        "destinationSrs": "{{input.destination_srs}}",
+        "returnDistance": "{{input.return_distance}}",
+        "startAddresses": "{{input.start_addresses}}",
+        "returnOptimalRoutesOnly": "{{input.return_optimal_routes_only}}",
+        "historicTrafficTimeBucket": "{{input.historic_traffic_time_bucket}}",
+        "looseningBarrierRestrictions": "{{input.loosening_barrier_restrictions}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Cost Matrix By Address.",
+      "description": "Accepts addresses as input and Returns travel distances and times for multiple origins to multiple destinations by various travel modes.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.get_travel_cost_matrix_by_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/routing/v1/travelcostmatrix/bylocation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "db": "{{input.db}}",
+        "width": "{{input.width}}",
+        "height": "{{input.height}}",
+        "length": "{{input.length}}",
+        "useCvr": "{{input.use_cvr}}",
+        "weight": "{{input.weight}}",
+        "timeUnit": "{{input.time_unit}}",
+        "endPoints": "{{input.end_points}}",
+        "widthUnit": "{{input.width_unit}}",
+        "heightUnit": "{{input.height_unit}}",
+        "lengthUnit": "{{input.length_unit}}",
+        "majorRoads": "{{input.major_roads}}",
+        "optimizeBy": "{{input.optimize_by}}",
+        "returnTime": "{{input.return_time}}",
+        "weightUnit": "{{input.weight_unit}}",
+        "startPoints": "{{input.start_points}}",
+        "vehicleType": "{{input.vehicle_type}}",
+        "distanceUnit": "{{input.distance_unit}}",
+        "destinationSrs": "{{input.destination_srs}}",
+        "returnDistance": "{{input.return_distance}}",
+        "returnOptimalRoutesOnly": "{{input.return_optimal_routes_only}}",
+        "historicTrafficTimeBucket": "{{input.historic_traffic_time_bucket}}",
+        "looseningBarrierRestrictions": "{{input.loosening_barrier_restrictions}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Cost Matrix By Location.",
+      "description": "Accepts latitude & longitude as input and Returns travel distances and times for multiple origins to multiple destinations by various travel modes.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.key_lookup",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/geocode/v1/keylookup",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "key": "{{input.key}}",
+        "type": "{{input.type}}",
+        "country": "{{input.country}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Key Lookup",
+      "description": "This service accepts a PreciselyID and returns the corresponding address associated with that PreciselyID.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.key_lookup_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/geocode/v1/keylookup",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Key Lookup",
+      "description": "This service accepts batches of PreciselyID's and returns the corresponding address associated with those PreciselyID's.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.list_locations",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/typeahead/v1/list/locations",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "country": "{{input.country}}",
+        "latitude": "{{input.latitude}}",
+        "postCode": "{{input.post_code}}",
+        "areaName1": "{{input.area_name1}}",
+        "areaName3": "{{input.area_name3}}",
+        "ipAddress": "{{input.ip_address}}",
+        "longitude": "{{input.longitude}}",
+        "searchText": "{{input.search_text}}",
+        "searchType": "{{input.search_type}}",
+        "searchRadius": "{{input.search_radius}}",
+        "maxCandidates": "{{input.max_candidates}}",
+        "searchOnPOBox": "{{input.search_on_pobox}}",
+        "transactionId": "{{input.transaction_id}}",
+        "searchOnUnitInfo": "{{input.search_on_unit_info}}",
+        "searchRadiusUnit": "{{input.search_radius_unit}}",
+        "autoDetectLocation": "{{input.auto_detect_location}}",
+        "includeRangesDetails": "{{input.include_ranges_details}}",
+        "matchOnAddressNumber": "{{input.match_on_address_number}}",
+        "returnAdminAreasOnly": "{{input.return_admin_areas_only}}",
+        "searchOnAddressNumber": "{{input.search_on_address_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "List locations",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "precisely.list_select",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/typeahead/v1/list/select",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "country": "{{input.country}}",
+        "transactionId": "{{input.transaction_id}}",
+        "selectedAddress": "{{input.selected_address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "List select",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "precisely.pois_autocomplete",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/places/v1/poi/autocomplete",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json",
+        "X-Forwarded-For": "{{input.x_forwarded_for}}"
+      },
+      "query_template": {
+        "type": "{{input.type}}",
+        "sortBy": "{{input.sort_by}}",
+        "country": "{{input.country}}",
+        "sicCode": "{{input.sic_code}}",
+        "latitude": "{{input.latitude}}",
+        "areaName1": "{{input.area_name1}}",
+        "areaName3": "{{input.area_name3}}",
+        "ipAddress": "{{input.ip_address}}",
+        "longitude": "{{input.longitude}}",
+        "matchMode": "{{input.match_mode}}",
+        "postcode1": "{{input.postcode1}}",
+        "postcode2": "{{input.postcode2}}",
+        "searchText": "{{input.search_text}}",
+        "travelMode": "{{input.travel_mode}}",
+        "travelTime": "{{input.travel_time}}",
+        "categoryCode": "{{input.category_code}}",
+        "searchRadius": "{{input.search_radius}}",
+        "maxCandidates": "{{input.max_candidates}}",
+        "travelDistance": "{{input.travel_distance}}",
+        "travelTimeUnit": "{{input.travel_time_unit}}",
+        "specificMatchOn": "{{input.specific_match_on}}",
+        "searchOnNameOnly": "{{input.search_on_name_only}}",
+        "searchRadiusUnit": "{{input.search_radius_unit}}",
+        "autoDetectLocation": "{{input.auto_detect_location}}",
+        "travelDistanceUnit": "{{input.travel_distance_unit}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Points Of Interest Autocomplete",
+      "description": "This service accepts partial text input and returns matching points of interest, sorted by relevance or distance.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.reverse_geocod_batch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/geocode/v1/{{input.datapack_bundle}}/reverseGeocode",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post Reverse Geocode",
+      "description": "This is a Batch offering for geocode service. It accepts a single address or a list of addresses and returns location coordinates",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.reverse_geocode",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/geocode/v1/{{input.datapack_bundle}}/reverseGeocode",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "x": "{{input.x}}",
+        "y": "{{input.y}}",
+        "country": "{{input.country}}",
+        "distance": "{{input.distance}}",
+        "coordSysName": "{{input.coord_sys_name}}",
+        "distanceUnits": "{{input.distance_units}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Reverse Geocode(Basic/Premium/Advanced)",
+      "description": "This service accepts location coordinate and returns an address.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.search_by_fcc_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/911/v1/ahj-psap/byfccid",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "fccId": "{{input.fcc_id}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "AHJ & PSAP By Fccid",
+      "description": "Accepts fccid as input and Returns contact details for Authorities Having Jurisdiction (AHJ) on-behalf-of local Public Safety Answering Points (PSAP). 911/PSAP accepts a location coordinate and returns PSAP contact data plus contact data for an AHJ to communicate directly with a PSAP. Details include agency name, phone number, city name, coverage, contact person's details, site details and mailing addresses for EMS, Fire, and Police PSAP contacts.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.search_v2",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/typeahead/v1/locations",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "country": "{{input.country}}",
+        "latitude": "{{input.latitude}}",
+        "postCode": "{{input.post_code}}",
+        "areaName1": "{{input.area_name1}}",
+        "areaName3": "{{input.area_name3}}",
+        "ipAddress": "{{input.ip_address}}",
+        "longitude": "{{input.longitude}}",
+        "searchText": "{{input.search_text}}",
+        "searchType": "{{input.search_type}}",
+        "searchRadius": "{{input.search_radius}}",
+        "maxCandidates": "{{input.max_candidates}}",
+        "searchOnPOBox": "{{input.search_on_pobox}}",
+        "searchOnUnitInfo": "{{input.search_on_unit_info}}",
+        "searchRadiusUnit": "{{input.search_radius_unit}}",
+        "autoDetectLocation": "{{input.auto_detect_location}}",
+        "includeRangesDetails": "{{input.include_ranges_details}}",
+        "matchOnAddressNumber": "{{input.match_on_address_number}}",
+        "returnAdminAreasOnly": "{{input.return_admin_areas_only}}",
+        "searchOnAddressNumber": "{{input.search_on_address_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Address Autocomplete Search",
+      "description": "Performs search to retrieve list of places by input text and location vicinity.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.validate_email_address",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/emailverification/v1/validateemailaddress/results.json",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ValidateEmailAddress",
+      "description": "Confirm that your customer’s mailing address exists and that mail and packages can be delivered to it.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.validate_mailing_address",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/addressverification/v1/validatemailingaddress/results.json",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ValidateMailingAddress",
+      "description": "ValidateMailingAddress analyses and compares the input addresses against the known address databases around the world to output a standardized detail.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.validate_mailing_address_premium",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/addressverification/v1/validatemailingaddresspremium/results.json",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ValidateMailingAddressPremium",
+      "description": "ValidateMailing AddressPremium expands on the ValidateMailingAddressPro service by adding premium address data sources to get the best address validation result possible.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.validate_mailing_address_pro",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/addressverification/v1/validatemailingaddresspro/results.json",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ValidateMailingAddressPro",
+      "description": "ValidateMailingAddressPro builds upon the ValidateMailingAddress service by using additional address databases so it can provide enhanced detail.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.validate_mailing_address_uscan",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/addressverification/v1/validatemailingaddressuscan/results.json",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ValidateMailingAddressUSCAN",
+      "description": "ValidateMailingAddressUSCAN analyses and compares the input addresses against the known address databases around the world to output a standardized detail for US and CANADAIt gives RDI and DPV also along with other US/CAN specific functionalities.",
+      "status": "draft"
+    },
+    {
+      "name": "precisely.validatephonenumber",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/phoneverification/v2/validatephonenumber/results.json",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Phone verification.",
+      "description": "This service accepts a phone number as input and returns details distinguishing landline and wireless numbers.",
+      "status": "draft"
+    }
+  ]
+}

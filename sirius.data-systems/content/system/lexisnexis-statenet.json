@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "lexisnexis-statenet",
+    "display_name": "LexisNexis State Net",
+    "description": "LexisNexis State Net API: US state and federal legislation, regulations, agency documents, executive orders and ballot measures. OAuth 2.0 client credentials from LexisNexis (contract required).",
+    "base_url": "https://services-api.lexisnexis.com/v1",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "lexisnexis",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "commercial",
+      "auto",
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "lexisnexis.statenet.post_state_net",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/StateNet",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        201
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "API to connect StateNet Service Peer",
+      "description": null,
+      "status": "draft"
+    }
+  ]
+}

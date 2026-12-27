@@ -1,0 +1,294 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "equifax",
+    "display_name": "Equifax",
+    "description": "Equifax: property insights and reports, credit scores and attributes, identity and synthetic-ID fraud checks, business verification (KYB). Sandbox host; needs an Equifax contract (OAuth client credentials).",
+    "base_url": "https://api.sandbox.equifax.com/business",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [
+      "api.equifax.com",
+      "api.uat.equifax.com"
+    ],
+    "enabled": false,
+    "icon": "equifax",
+    "access": "contract",
+    "lines_of_business": [
+      "personal"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "equifax.id_report.request_idreport",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/id-report/v1/report-requests",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Request idreport",
+      "description": "Retrieves a consumer ID Report.",
+      "status": "draft"
+    },
+    {
+      "name": "equifax.identity_scan.request_identity_scan_report",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/identity-scan/v1/report-requests",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Request identity scan report",
+      "description": "Retrieves a consumer FraudIQ™ Identity Scan Alert report.",
+      "status": "draft"
+    },
+    {
+      "name": "equifax.kyb.business_verification",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/verification/v1/business-verification",
+      "side_effect": "write",
+      "headers_template": {
+        "User": "{{input.user}}",
+        "Accept": "application/json",
+        "VendorId": "{{input.vendor_id}}",
+        "InquiryMemberNumber": "{{input.inquiry_member_number}}",
+        "CustomerCorrelationId": "{{input.customer_correlation_id}}",
+        "CustomerReferenceNumber": "{{input.customer_reference_number}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Business Verification Solution Report",
+      "description": "Retrieves the Business Verification Solution Report and TIN Match.",
+      "status": "draft"
+    },
+    {
+      "name": "equifax.kyb.generate_report",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/verification/v1/pdf-report",
+      "side_effect": "write",
+      "headers_template": {
+        "User": "{{input.user}}",
+        "Accept": "application/json",
+        "VendorId": "{{input.vendor_id}}",
+        "InquiryMemberNumber": "{{input.inquiry_member_number}}",
+        "CustomerCorrelationId": "{{input.customer_correlation_id}}",
+        "CustomerReferenceNumber": "{{input.customer_reference_number}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "PDF Report",
+      "description": "Produces a PDF of the Business Verification Post response.",
+      "status": "draft"
+    },
+    {
+      "name": "equifax.property.queryservice",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/property/v1/queryservice",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Query service to get property data",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "equifax.property.run",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/property/v1/appraisalcompservice",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Service to run Appraisal Comp Service reports",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "equifax.property.run_report",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/property/v1/propertyreport",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Service to run property reports",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "equifax.property_report.verify_property_ownership",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/verifications/v1/property",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "user_id": "{{input.user_id}}",
+        "user_pin": "{{input.user_pin}}",
+        "sourceName": "{{input.source_name}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Verify property ownership",
+      "description": "Property Verification shows properties a consumer owns. This service requires an OAuth access token that can be obtained by first making the OAuth 2.0 Access Token call.",
+      "status": "draft"
+    },
+    {
+      "name": "equifax.scores.request_consumer_credit_report",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/scores-and-attributes/v1/reports/score-attributes",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "oneview": "{{input.oneview}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Request consumer credit report",
+      "description": "Scores and Attributes from Equifax leverage our broad library of data assets and proprietary explainable artificial intelligence tools to deliver insights for our clients, including use of various types of data such as core credit and alternative data. The optional oneView header parameter (true/false) directs the request to the OneView product processing. Setting it to true allows you to retrieve OneScore models.",
+      "status": "draft"
+    },
+    {
+      "name": "equifax.synthetic_id.synthetic_flags",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/syntheticid/v1/flags",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "efx-client-correlation-id": "{{input.efx_client_correlation_id}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Process input CID or CNX, PII and generate SyntheticID flags.",
+      "description": "This API provides SyntheticID flags for CID or CNX Key, PII.",
+      "status": "draft"
+    }
+  ]
+}

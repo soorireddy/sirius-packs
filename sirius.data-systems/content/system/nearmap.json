@@ -1,0 +1,930 @@
+{
+  "format": 1,
+  "category": "location",
+  "connector": {
+    "name": "nearmap",
+    "display_name": "Nearmap",
+    "description": "Nearmap aerial imagery: tiles, static maps, DSM and true ortho, coverage by date, and AI property features (roof condition, roof age, damage after events). API key (apikey query parameter).",
+    "base_url": "https://api.nearmap.com",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "nearmap",
+    "access": "contract",
+    "lines_of_business": [
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "nearmap.ai_feature.get_ai_features_v4_classes_json",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/ai/features/v4/classes.json",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get ai features v4 classes json",
+      "description": "Returns detailed information about the feature and attribute classes available to the user calling the API.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.ai_feature.get_ai_features_v4_packs_json",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/ai/features/v4/packs.json",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "V4 /packs.json /packs.json",
+      "description": "Returns detailed information about the packs available to the user calling the API. Details include which feature and attribute classes are available as part of each pack.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.ai_feature.get_rollups_csvby_survey_resource_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/ai/features/v4/surveyresources/{{input.survey_resource_id}}/rollups.csv",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "V4 /surveyresources",
+      "description": "Returns aggregated (rolled up) values computed from all AI features within the given survey resource and polygon.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.ai_feature.post_coverage",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ai/features/v4/coverage.json",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post coverage",
+      "description": "Returns survey resources at a particular location, filtered by date.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.ai_feature.post_features_by_date",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ai/features/v4/features.json",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post features by date",
+      "description": "Returns features, their attributes and optional supplementary data within the given AOI or address, and date range. Operates semantically the same way as the GET variant but allows the AOI and classes to be passed inside the request body rather than as a polygon query parameter. This may be required for AOIs and classes whose representations are large, in order to avoid URL length limitations.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.ai_feature.post_features_by_survey_resource_id",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ai/features/v4/surveyresources/{{input.survey_resource_id}}/features.json",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "V4 /surveyresources/{surveyResourceId}/features.json /surveyresources/",
+      "description": "Returns features, their attributes and optional supplementary data within the given AOI or address, for the given survey resource. Operates semantically the same way as the GET variant but allows the AOI and classes to be passed inside the request body rather than as a polygon query parameter. This may be required for polygons and classes whose representations are large, in order to avoid URL length limitations.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.ai_feature.post_rollups_csvby_date",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ai/features/v4/rollups.csv",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "V4 /rollups.csv",
+      "description": "Returns aggregated (rolled up) values computed from all AI features within the given polygon/address and date range.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.ai_feature.post_rollups_geo_jsonby_date",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ai/features/v4/rollups.geojson",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "V4 /rollups.geojson",
+      "description": "Returns aggregated (rolled up) values computed from all AI features within the given polygon/address and date range.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.ai_feature.post_rollups_geo_jsonby_survey_resource_id",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ai/features/v4/surveyresources/{{input.survey_resource_id}}/rollups.geojson",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post rollups geo jsonby survey resource id",
+      "description": "Returns aggregated (rolled up) values computed from all AI features within the given survey resource and polygon.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.ai_feature.post_rollups_jsonby_date",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ai/features/v4/rollups.json",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "V4 /rollups.json",
+      "description": "Returns aggregated (rolled up) values computed from all AI features within the given polygon/address and date range.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.ai_feature.post_rollups_jsonby_survey_resource_id",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ai/features/v4/surveyresources/{{input.survey_resource_id}}/rollups.json",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post rollups jsonby survey resource id",
+      "description": "Returns aggregated (rolled up) values computed from all AI features within the given survey resource and polygon.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.ai_roof_age.post_ai_roofage_v1_resources_latest_file_format",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ai/roofage/v1/resources/latest.{{input.file_format}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "V1/resources/latest.{fileFormat}",
+      "description": "Returns roof age information for the latest resource within the supplied AOI.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.ai_roof_age.post_ai_roofage_v1_resources_resource_id_file_format",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ai/roofage/v1/resources/{{input.resource_id}}.{{input.file_format}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Returns roof age information for resource ID within the supplied AOI.",
+      "description": "summary: Returns roof age information for resource ID within the supplied AOI.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.conflation_damage.get_latest_for_event",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ai/damage/v2/events/{{input.event_id}}/latest.geojson",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get latest for event",
+      "description": "Retrieves the latest damage assessment for a specific event, filtered by area of interest or address. The event ID is the postCatEventId tag on the surveys returned by the Coverage API. Send either 'aoi' or 'address', not both. Results are paged. If more results are available, the response includes nextCursor. Send the same request again with that value as 'cursor', and stop when no nextCursor is returned.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.content.find_by_address",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/content/v1/search/address",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Find by address",
+      "description": "Geocodes `address` within `country` and returns content for the parcel at that location. * Usually returns one `parcel` property. * If the address resolves but no parcel exists there (for example, a new subdivision), returns one `aoi` property covering a box of about 30 m around the geocoded point instead. * Returns `404` if the address cannot be found, and `400` `MULTIPLE_PARCELS_FOUND` if it matches more than one parcel.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.content.find_by_parcels",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/content/v1/search/parcels",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "V1/search/parcels",
+      "description": "Finds the parcel that contains the point `aoi` and returns content for that parcel's boundary. Use this endpoint when you already have coordinates, for example from your own geocoder. * Returns one `parcel` property. * Returns `404` if no parcel contains the point, and `400` `MULTIPLE_PARCELS_FOUND` if more than one does.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.coverage.aggregate_boundaries",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/coverage/v2/aggregate/boundaries.{{input.file_format}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "types": "{{input.types}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Aggregate boundaries for all areas with coverage",
+      "description": "Returns the aggregate boundaries per category for all areas where there is coverage. Category types to return can be specified as a query parameter",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.coverage.boundaries_by_poly",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/coverage/v2/surveyresources/boundaries.{{input.file_format}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "line": "{{input.line}}",
+        "sort": "{{input.sort}}",
+        "limit": "{{input.limit}}",
+        "since": "{{input.since}}",
+        "until": "{{input.until}}",
+        "offset": "{{input.offset}}",
+        "exclude": "{{input.exclude}}",
+        "include": "{{input.include}}",
+        "overlap": "{{input.overlap}}",
+        "polygon": "{{input.polygon}}",
+        "resources": "{{input.resources}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Survey resource boundaries that intersect with a polygon",
+      "description": "Return all survey resources with boundaries that intersect with the given polygon specified in the path. Sorted by date in ascending order.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.coverage.photo_timestamp_by_point",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/coverage/v2/point/{{input.x}},{{input.y}}/timestamp.{{input.format}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "since": "{{input.since}}",
+        "until": "{{input.until}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Timestamp of photos taken at a point",
+      "description": "Return 'average' timestamp of photos of given point",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.coverage.resources_by_aoi",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/coverage/v2/aoi",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "sort": "{{input.sort}}",
+        "limit": "{{input.limit}}",
+        "fields": "{{input.fields}}",
+        "offset": "{{input.offset}}"
+      },
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Survey resources that intersect within an area of interest (polygon or multipolygon)",
+      "description": "Return all survey resources that intersect with the given aoi specified in POST body.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.coverage.resources_by_coord",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/coverage/v2/coord/{{input.z}}/{{input.x}}/{{input.y}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "sort": "{{input.sort}}",
+        "limit": "{{input.limit}}",
+        "since": "{{input.since}}",
+        "until": "{{input.until}}",
+        "fields": "{{input.fields}}",
+        "offset": "{{input.offset}}",
+        "exclude": "{{input.exclude}}",
+        "include": "{{input.include}}",
+        "resources": "{{input.resources}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Survey resources at a tile coordinate",
+      "description": "Return all survey resources at a tile coordinate that match the given criteria. The tile coordinate follows the [Google Maps Tile Coordinate system](https://developers.google.com/maps/documentation/javascript/coordinates).",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.coverage.resources_by_point",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/coverage/v2/point/{{input.coord}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "sort": "{{input.sort}}",
+        "limit": "{{input.limit}}",
+        "since": "{{input.since}}",
+        "until": "{{input.until}}",
+        "fields": "{{input.fields}}",
+        "offset": "{{input.offset}}",
+        "exclude": "{{input.exclude}}",
+        "include": "{{input.include}}",
+        "resources": "{{input.resources}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Survey resources that intersect with a point",
+      "description": "Return all survey resources that intersect with a point specified in the path.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.coverage.resources_by_poly",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/coverage/v2/poly/{{input.polygon}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "sort": "{{input.sort}}",
+        "limit": "{{input.limit}}",
+        "since": "{{input.since}}",
+        "until": "{{input.until}}",
+        "fields": "{{input.fields}}",
+        "offset": "{{input.offset}}",
+        "exclude": "{{input.exclude}}",
+        "include": "{{input.include}}",
+        "overlap": "{{input.overlap}}",
+        "resources": "{{input.resources}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Survey resources that intersect with a polygon",
+      "description": "Return all survey resources that intersect with the given polygon specified in the path.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.dsm_and_trueortho.get_staticmap_v2_coverage_json",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/staticmap/v2/coverage.json",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Return surveys that are available at the requested location.",
+      "description": "Query survey resources of the requested type that are available in the given AOI. Surveys are returned in order of most to least recent.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.dsm_and_trueortho.get_staticmap_v2_surveys_survey_id_type_format",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/staticmap/v2/surveys/{{input.survey_id}}/{{input.type}}.{{input.format}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Returns raster content based on the location, image type and output format.",
+      "description": "This call returns raster content based on the location, content type and output format. The same request with different content types will return an image of the same area.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.staticmap.get_staticmap_v3_surveys_survey_id_type_format",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/staticmap/v3/surveys/{{input.survey_id}}/{{input.type}}.{{input.format}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "V3/surveys/{surveyId}/{type}.{format}",
+      "description": "This call returns raster content based on the location, image type and output format. The same request with different content types will return an image of the same area.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.tiles.get_tiles_v3_content_type_z_x_y_format",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/tiles/v3/{{input.content_type}}/{{input.z}}/{{input.x}}/{{input.y}}.{{input.format}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retrieve a tile at a tile coordinate",
+      "description": "Retrieves a tile of the specified type at the given tile coordinate, using [Google Maps Tile Coordinates](https://developers.google.com/maps/documentation/javascript/coordinates). Additional query parameters includes 'since' and 'until' dates can be provided to select a specific capture time.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.tiles.get_tiles_v3_surveys_surveyid_content_type_z_x_y_format",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/tiles/v3/surveys/{{input.surveyid}}/{{input.content_type}}/{{input.z}}/{{input.x}}/{{input.y}}.{{input.format}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "V3/surveys/{surveyid}/{contentType}/{z}/{x}/{y}.{format}",
+      "description": "Retrieves a tile of the specified type for the given survey at the tile coordinate, using [Google Maps Tile Coordinates](https://developers.google.com/maps/documentation/javascript/coordinates). The survey ID can be obtained from the Coverage API.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.transactional_coverage.post_transaction_by_address",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/coverage/v2/tx/address",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Return the surveys intersecting/overlapping the parcel boundary (based off address)",
+      "description": "Return the surveys intersecting/overlapping the parcel boundary (based off address). The caller has the option of passing the following parameter combinations: * country + address * country + streetAddress + state + postcode + city * country + Address ID (GNAF ID for Australia) If country + Address ID is provided any address parameters will be ignored.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.transactional_coverage.resources_by_transaction_token",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/coverage/v2/tx",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get the next page of requests with an existing transaction token",
+      "description": "Return surveys matching the parameters of the request that generated the given transaction token. This request can provide a different offset and limit to fetch another page of surveys, and can change the sorting order.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.transactional_coverage.transaction_by_aoi",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/coverage/v2/tx/aoi",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Return the surveys intersecting/overlapping with point + given radius",
+      "description": "Return the surveys intersecting/overlapping with point + given radius",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.transactional_coverage.transaction_by_bbox",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/coverage/v2/tx/bbox/{{input.bbox}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Return the surveys intersecting/overlapping with a bounding box",
+      "description": "Return the surveys intersecting/overlapping with a bounding box.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.transactional_coverage.transaction_by_point",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/coverage/v2/tx/point/{{input.x}},{{input.y}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "parcelLookup": "{{input.parcel_lookup}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Return the surveys intersecting/overlapping with a point + given radius or a parcel boundary",
+      "description": "If parcelLookup is set to 'true', the API will perform a parcel lookup for the given point and return the surveys intersecting/overlapping with the parcel boundary if a parcel is found. When a parcel is not found and a radius parameter is provided, the API will return the surveys intersecting/overlapping with the given point + radius. radius is not required in this case. If parcelLookup is not 'true', the API will return the surveys intersecting/overlapping with point + given radius. Radius is required in this case.",
+      "status": "draft"
+    },
+    {
+      "name": "nearmap.transactional_coverage.transaction_by_poly",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/coverage/v2/tx/poly/{{input.poly}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Return the surveys intersecting/overlapping with polygon",
+      "description": "Return the surveys intersecting/overlapping with polygon",
+      "status": "draft"
+    }
+  ]
+}

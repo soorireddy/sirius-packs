@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "category": "public",
+  "connector": {
+    "name": "fema",
+    "display_name": "FEMA flood maps (NFHL)",
+    "description": "FEMA National Flood Hazard Layer: flood zone at a map point. Free; reachable only from the US.",
+    "base_url": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "fema",
+    "access": "free",
+    "lines_of_business": [
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "fema.flood_zone_at_point",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/28/query",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "f": "{{input.f}}",
+        "inSR": "{{input.in_sr}}",
+        "geometry": "{{input.geometry}}",
+        "outFields": "{{input.out_fields}}",
+        "spatialRel": "{{input.spatial_rel}}",
+        "geometryType": "{{input.geometry_type}}",
+        "returnGeometry": "{{input.return_geometry}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Flood zone at a point",
+      "description": "Flood hazard zone (NFHL layer 28) at a longitude,latitude point.",
+      "status": "draft"
+    }
+  ]
+}

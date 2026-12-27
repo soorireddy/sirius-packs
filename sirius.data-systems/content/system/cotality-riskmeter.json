@@ -1,0 +1,4048 @@
+{
+  "format": 1,
+  "category": "location",
+  "connector": {
+    "name": "cotality-riskmeter",
+    "display_name": "Cotality RiskMeter & spatial",
+    "description": "Cotality RiskMeter (formerly Spatial API): over 70 property hazard reports (flood, wildfire, wind, hail, earthquake, crime, fire station distance), plus spatial tiles and WVS. OAuth 2.0 client credentials.",
+    "base_url": "https://api.cotality.com",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "cotality",
+    "access": "contract",
+    "lines_of_business": [
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "cotality.riskmeter.address_standardization",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/address-standardization",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "address": "{{input.address}}",
+        "mailing": "{{input.mailing}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Address standardization",
+      "description": "<p>Address standardization provides a standard format for displaying the parts of an address, i.e. always in all uppercase letters and meets USPS standards. In addition &quot;Mailing&quot; can be used which will provide information on if the input address is a deliverable/mailable address.</p><br><p><strong>Standardization:</strong> Puts the input address into a standardized format that meets USPS standards, i.e. turning 'street' into 'ST'.</p><br><p><strong>Mailing:</strong> Returns information on if the input address is a deliverable address (can mail be delivered to the address).</p><br><p>*This endpoint does not return Latitude or Longitude, for this you must use a Geocoding endpoint.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.age_of_roof",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/age-of-roof",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "address": "{{input.address}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Age of roof",
+      "description": "This report uses various data points or modeling as defined by the Age of Roof Confidence to provide the Age of Roof for residential / non-commercial properties. <p></p>&nbsp;<p></p><b>Availability:</b> Entire United States. Permit data may not be available for every jurisdiction <br><p><strong>Additional Information:</strong> Permit data may not be available for every jurisdiction. The response structure supports multiple responses to a single address. While this is currently rare, future updates may provide additional data details when there are multiple structures.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.building_characteristics",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/building-characteristics",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "zip": "{{input.zip}}",
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "address": "{{input.address}}",
+        "useFirst": "{{input.use_first}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Building characteristics",
+      "description": "Report that returns all known building characteristics at the property, to include ownership, land, and building information. Only attributes that will be returned are those with a vale for that property, therefore the output may be different for each property. <br>In the case of multiple candidates, to obtain characteristics for a specific building submit a new request using the desired full candidate string as the input for the address parameter.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.cable_tax",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/cable-tax",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Cable tax",
+      "description": "<p>The Cable Tax Feature provides information about the taxes applicable to the cable industry.</p><p>Report includes all the incorporated cities, towns, villages, boroughs, and unincorporated areas in the U.S. It does not include Puerto Rico or territories. The report includes civil township and county subdivision information. That is because cable industry franchises in some states are based on county, city, and township.</p><p>The report is created by returning information from CoreLogic's following geospatial boundary layers and then appending cable industry specific tax information: County Boundaries, Township Boundaries, and Municipal Boundaries.</p><br> <p><strong>Availability:</strong>&nbsp;Entire United States</p><br> <p><strong>Additional Information:</strong>&nbsp;Special Tax Districts are only returned if they are present at the location</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.canada_crime_risk_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/canada-crime-risk-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Canada crime risk score",
+      "description": "An important component to underwriting personal and commercial lines policies is exposure to crime risk. Insurers who overlook crime exposure could be writing business in high risk areas. Not only could your business experience an increase in crime-related property damage claims, but areas prone to theft-related crimes could mean more stolen property claims. Because both property damage and stolen property replacement are covered in most standard homeowner and commercial policies, it's important to understand exposure to property-related crime to set accurate deductibles and premiums.<p>CoreLogic provides the most detailed national database of neighborhood crime statistics available today through our partner, Location, Inc. These crime scores and indexes are created using proprietary methodology. First, raw crime data is collected from the 544 Police Service Areas for in Canada. This raw data as well as severity information is then run through hundreds of sophisticated spatial algorith",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.canada_flood_risk_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/canada-flood-risk-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Canada flood risk score",
+      "description": "This report provides a Flood Risk Score in addition to identifying the type of flood risk most susceptible for the property location to provide an extensive flood risk management solution.CoreLogic Canada Flood Risk Score is an advanced risk assessment tool that utilizes a 2D hydraulic flood model, flow accumulation grids, national hydro networks, average annual rainfall data and incorporates a coastal surge component to provide a risk score from 1-100 and risk rating from Very Low to Extreme.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.city",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/city",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "City",
+      "description": "<p>This report shows which city or town the address entered is located in. These cities and towns are referred to as Minor Civil Divisions (MCDs). These are the official town boundaries as defined by government entities. This has recently been changed. In states where significant development and annexations occur, this can look at cities and unincorporated areas.</p> <p><strong>Fields:</strong>&nbsp;City</p> <p><strong>City:</strong>&nbsp;This is the name of the city, or unincorporated area.</p> <p><strong>Availability:</strong> Entire United States</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.claim_likelihood",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/claim-likelihood",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "address": "{{input.address}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Claim likelihood",
+      "description": "<p>Claim Likelihood is a predictive, property-level score that estimates the probability that a claim occurs at a property over the next twelve months, across the country. It looks at a property's structural and location characteristics, learns how those characteristics have related to claiming outcomes in historical industry data, and returns a single, peril-agnostic read that sits alongside the hazard and peril scores you already use in RiskMeter. Hazard scores describe what could happen at a property. Claim Likelihood adds the next question: how likely is this property to actually produce a claim?<br> The score is a calibrated probability expressed as a percent, so a score of 3.5 represents an estimated 3.5% probability of a claim at that property in the next twelve months. A higher score indicates a higher likelihood, which matches the direction of our hazard products. Because the delivered signal is built from property and location characteristics, it does not use a policyholder's",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.climate_risk",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/climate-risk",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "clip": "{{input.clip}}",
+        "address": "{{input.address}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Climate risk",
+      "description": "Climate Risk offers a comprehensive model of the future at an unprecedented level of detail. In the ever-evolving landscape of risk assessment, the integration of climate risk analytics has emerged as a crucial component in the underwriting process. Underwriters can now access detailed, property-level climate risk data, allowing for more accurate risk assessment and pricing. This granular approach enables insurers to differentiate between properties in the same geographic area based on their specific climate risk profiles. CoreLogic has developed a comprehensive suite of climate risk analytics tools that are transforming how insurers, lenders, and other stakeholders evaluate and mitigate climate-related risks. <br><br> <b>Availability:</b> Entire United States <br><br> <table> <tr> <td><strong>PERIL ID</strong></td> <td><strong>PERIL DESCRIPTION</strong></td> </tr> <tr> <td>CALL</td> <td>Composite All Perils</td> </tr> <tr> <td>CFL</td> <td>Composite Flood</td> </tr> <tr> <td>CNFW</td>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.coastal_distance",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/coastal-distance",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Coastal distance",
+      "description": "<p>The Coastal Distance Feature informs you whether a location is on the mainland, how near it is to coastal water, and what type of water (ocean or gulf, and so on) it is near. Data is available for all 48 contiguous states and is provided at the county level. Island features not attached to the mainland and barrier islands attached by a land or causeway connection are not recognized.</p> <p>A major seaward is a larger body of water, such as a large bay, sound, or estuary. A minor seaward is a smaller body of water, such as a small bay, sound, or estuary. An ocean or gulf is a large body of water, such as the Atlantic Ocean, the Gulf of Mexico, or the Great Lakes. Distances are measured up to 500 miles, and any distances beyond that are returned with “-1” in the response.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.coastal_storm_risk_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/coastal-storm-risk-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Coastal storm risk score",
+      "description": "Although many storm hazards are associated with hurricanes, storm surge flooding is known by experts to be the primary cause of hurricane property damage along the Atlantic coast, Gulf of Mexico and - under the right conditions - even inland waterways. In a matter of minutes, storm surge resulting from hurricanes can wipe out homes and businesses - including the comprehensive health of your portfolio. CoreLogic Coastal Storm data can help provide an accurate assessment of storm surge risk. <p></p>&nbsp;<p></p><b>Availability:</b> Alabama, Connecticut, Washington D.C., Delaware, Florida, Georgia, Louisiana, Maine, Maryland, Massachusetts, Mississippi, North Carolina, New Hampshire, New Jersey, New York, Pennsylvania, Rhode Island, South Carolina, Texas, and Virginia<p></p><br> <table> <p><strong>Coastal Storm Risk Score - Scoring Chart</strong></p> <tr> <td><strong>RISK_SCORE_RANGE</strong></td> <td><strong>RISK_RATING_DESCRIPTOR</strong></td> </tr> <tr> <td style=\"width: 20%;\">0</td> <",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.combined_sewer_area",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/combined-sewer-area",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Combined sewer area",
+      "description": "A combined sewer is a type of sewer system that collects and transports sanitary sewage and storm water runoff in a single pipe system. There are over 700 cities in the United States with these types of systems, most located in the Northeast and Midwest. During times of heavy rainfall or snowmelt, the wastewater volume in a combined sewer system can exceed the capacity of the sewer system or treatment plant, causing serious water pollution problems and sewer backups.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.commercial_replacement_cost",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/commercial-replacement-cost",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "zip": "{{input.zip}}",
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "address": "{{input.address}}",
+        "yearBuilt": "{{input.year_built}}",
+        "livingArea": "{{input.living_area}}",
+        "businessName": "{{input.business_name}}",
+        "occupancyCode": "{{input.occupancy_code}}",
+        "numberOfStories": "{{input.number_of_stories}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "constructionCode": "{{input.construction_code}}",
+        "numberOfBuildings": "{{input.number_of_buildings}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Commercial replacement cost",
+      "description": "<p>The Commercial Replacement Cost Report provides the core handful of fields that drive the calculation of a Replacement Cost should the building undergo a total loss.</p> <p>In the request section below there are tables that will help you provide the most accurate input parameters. First table shows the different Construction Codes and their descriptions. Second table shows the different Occupancy Codes and their descriptions.</p> <p><strong>Availability:</strong> Entire United States</p> <br> <p><strong>Table 1:</strong> Construction Codes</p> <table style=\"border:1px solid black;border-collapse:collapse;\"> <tr><th class=\"\">Construction Code</th><th class=\"\">Construction Description</th></tr> <tr><td class=\"\">1</td><td class=\"\">Frame (ISO 1)</td></tr> <tr><td class=\"\">2</td><td class=\"\">Masonry (ISO 2)</td></tr> <tr><td class=\"\">3</td><td class=\"\">Pre-Engineered Metal (ISO 3)</td></tr> <tr><td class=\"\">4</td><td class=\"\">Steel Frame (ISO 4)</td></tr> <tr><td class=\"\">5</td><td class",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.comprehensive_foundation_type",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/comprehensive-foundation-type",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Comprehensive foundation type",
+      "description": "<p> CoreLogic's Comprehensive Foundation Type report provides a comprehensive dataset of building foundation types along with a 'presence of basement' indicator. The results available for foundation type are one of four; basement, slab, crawl space, or piles/piers. The second attribute included in this report is 'presence of basement' which is a simple yes or no. While a dataset of building foundation types is currently available in the market, results are only available for less than half of properties in the US. CoreLogic's data science team and subject matter experts developed a model to impute the foundation type of buildings where it was previously unknown.</p> <p><strong>Fields:</strong> Foundation Type, Presence of Basement</p> <p><strong>Availability:</strong> Continental United States</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.county",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/county",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "County",
+      "description": "<p>This report shows which county the address entered is located.</p> <p><strong>Fields:</strong> County and FIPS</p> <p><strong>County:</strong> Name of the county.</p> <p><strong>FIPS:</strong> Federal Information Processing Standard - The standardized code corresponding to the county.</p> <p><strong>Availability:</strong> Entire United States.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.crime_risk_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/crime-risk-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Crime risk score",
+      "description": "<p>An important component to underwriting personal and commercial policies is exposure to crime risk. Insurers who overlook crime exposure could be writing business in high-risk areas. Not only could your business experience an increase in crime-related property damage claims, but areas prone to theft-related crimes could mean more stolen property claims. Because both property damage and stolen property replacement are covered in most standard homeowner and commercial policies, it's important to understand exposure to property-related crime to set accurate deductibles and premiums.</p> <p>CoreLogic provides the most detailed national database of neighborhood crime statistics available today. These crime scores and indexes are created using proprietary methodology. Our Crime Risk Score has been built using a distance weighted cone of influence sampling methodology to portray reality more accurately. The database includes statistics for murder, aggravated assault, larceny, robbery, prope",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.custom_territory",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/custom-territory",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "dataSet": "{{input.data_set}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "effectiveDate": "{{input.effective_date}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "useEffectiveDate": "{{input.use_effective_date}}",
+        "useLatestEffectiveDate": "{{input.use_latest_effective_date}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Custom territory",
+      "description": "Provides custom territory",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.distance_to_custom_shore",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/distance-to-custom-shore",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "dataSet": "{{input.data_set}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "distance": "{{input.distance}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Distance to custom shore",
+      "description": "Given a latitude and longitude, this resource will return data and distance for the closest shore to that point up to a limit of 150 miles.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.distance_to_fire_station",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/distance-to-fire-station",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "distance": "{{input.distance}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "maxFireStations": "{{input.max_fire_stations}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "ignoreFireDistrict": "{{input.ignore_fire_district}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Distance to fire station",
+      "description": "This report provides a listing and the distance of the three closest fire stations.<p></p>&nbsp;<p></p><b>Availability:</b> Entire United States",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.distance_to_shore",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/distance-to-shore",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "distance": "{{input.distance}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Distance to shore",
+      "description": "Given a latitude and longitude, this resource will return data and distance for the closest shore to that point up to a limit of 150 miles.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.earthquake_risk_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/earthquake-risk-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Earthquake risk score",
+      "description": "<p>Earthquake Risk Score predicts a location's risk for earthquake damage, along with the potential earthquake severity. Earthquake Risk Score incorporates the most current earthquake science and data available to produce a probabilistic risk model covering the entire United States. The information is intended to serve as an indicator of the extent of ground shaking that could occur at a location in the event of seismic activity.</p> <p>Our earthquake risk score is derived from our proprietary model that incorporates a comprehensive view of how soil type affects ground shaking. The model combines two factors to determine an overall earthquake risk score - ranging from Very Low to Very High risk; normalized to give a useful scoring system from 1-100; where 100 is the highest risk. These factors are:</p> <ul> <li>Spectral Acceleration (SA), which more accurately reflects the shaking experienced by a building and is mathematically computed in the CoreLogic US Earthquake simulation. </li>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.elevation_slope_aspect",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/elevation-slope-aspect",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Elevation slope aspect",
+      "description": "This data is derived from the National Elevation Data set (NED) recently released by the USGS.The grid size (distance between readings) in the NED range varies from 10 to 100 meters, depending on the area. The best data available is always used.Additionally, since this data is based upon gridded values, the slope and elevation may not be exact for very small areas.<p></p>&nbsp;<p></p><b>Availability:</b> Entire United States",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.fire_protection_class",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/fire-protection-class",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Fire protection class",
+      "description": "<p>Understanding a property&#39;s risk of fire damage based on the ability of firefighting personnel to suppress a fire is essential when establishing policy fire protection premiums.</p><p>CoreLogic data assigns the property&#39;s correct responding fire station and identifies the driving distance, within 5 miles, from the nearest responding fire station as well as the nearest fire station inside or outside the property&#39;s fire response area.</p><b>Availability:</b> Entire United States",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.fire_resiliency",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/fire-resiliency",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "address": "{{input.address}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Fire resiliency",
+      "description": "<p>Fire Resiliency is a predictive solution that identifies the probability of a non-weather fire claim and classifies national fire protection at the property-level. This is accomplished by utilizing 2.2 million fire incident reports gathered from 53,000+ fire stations in a nationwide database covering 29,000+ fire response areas. Our new market solution combines understanding property-level fire protection along with our expansive property data to provide insights into the structural resiliency to non-weather fire, resulting in reduced claims and losses.</p><br> <p><strong>Availability:</strong>&nbsp;Entire United States</p><br>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.first_floor_height",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/first-floor-height",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "usePreviousData": "{{input.use_previous_data}}",
+        "includeVersionDate": "{{input.include_version_date}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "First floor height",
+      "description": "This report provides structural elevation data critical for rating flood risk. The elevations provided include the height of a structure's first floor measured above the lowest point of the structure above ground as well as the lowest and highest adjacent grade elevations of each structure. It leverages CoreLogic's vast flood and real estate industry knowledge, data assets, and technology to model the most accurate and comprehensive structural elevation data possible. Until now, such data has only been available through manually surveyed Elevation Certificates.<br>To calculate the First Floor Elevation (FFE) simply add the firstFloorHeight (FFH) and the lowestAdjacentGrade (LAG). <b>FFE = FFH + LAG</b>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.first_floor_height_only",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/first-floor-height-only",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "First floor height only",
+      "description": "CoreLogic's First Floor Height Only product provides structural elevation data critical for rating risk. The elevation provided includes the height of a structure's first floor measured above the lowest point of the structure above ground. It leverages CoreLogic's vast flood and real estate industry knowledge, data assets, and technology to model the most accurate and comprehensive structural elevation data possible. <p></p>&nbsp;<p></p> <b>Availability:</b> Entire United States",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.flash_flood_risk_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/flash-flood-risk-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "structureIntersect": "{{input.structure_intersect}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Flash flood risk score",
+      "description": "The Flash Flood Risk Score Feature helps you identify and measure potential risk for areas for flash flooding. Flash flooding differs from riverine flooding and therefore does not rely on Federal Emergency Management Agency (FEMA) flood maps in order to determine flash flooding risk. Instead, CoreLogic Flash Flood Risk Score uses a number of different datasets such as flow accumulation, ground elevation, rain intensity and frequency, and imperviousness to identify the Flash Flood Potential (FFP) for a specific area which are used in conjunction with one another to generate a Flash Flood Risk Score.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.flood",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/flood",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "distance": "{{input.distance}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Flood",
+      "description": "The Flood product allows clients to have a holistic view of our best flood offerings together in one request. The Flood Risk Score is based on the Average Annual Loss (AAL) — the expected yearly flood damage — compared to the cost to replace the property. The score is ranked on a 1-100 scale and represents how much flood risk a property has compared to others in the same category (such as residential or commercial). A higher score indicates a higher risk. <ul> <li>Flood Risk Score + FFH – an advanced risk assessment tool that combines FEMA flood zones with hydrological science and critical risk data. CoreLogic property elevation and CoreLogic water surface elevation at 1 meter provides comprehensive hydrology data to provide an extensive flood risk management solution.</li> <li>Flash Flood Risk Score - identifies and measures potential risk for areas for flash flooding.</li> <li>Coastal Storm Risk Score - provides an accurate assessment of storm surge risk.</li> <li>Distance to Shore -",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.flood_risk_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/flood-risk-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "include500YearElevation": "{{input.include500_year_elevation}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Flood risk score",
+      "description": "<p>CoreLogic Flood Risk Score (FRS) is an advanced risk assessment tool that combines FEMA flood zones with hydrological science and critical risk data. CoreLogic property elevation and CoreLogic water surface elevation at 1 meter provides comprehensive hydrology data to provide an extensive flood risk management solution.</p> <br><p>Please note: The visual component of Flood Risk Score employs Risk Ranking (e.g., low, moderate, high) on a 10m Scale to offer a comprehensive visual depiction of risk. Structures near the boundary of a risk ranking zone should refer to the data output, especially concerning their proximity to the 100-year and 500-year flood zones, instead of solely relying on the risk ranking.</p> <br><table> <p><strong>Flood Risk Score - Scoring Chart</strong></p> <tr> <td><strong>RISK_SCORE_RANGE</strong></td> <td><strong>RISK_RATING_DESCRIPTOR</strong></td> <td><strong>DESCRIPTION</strong></td> </tr> <tr> <td style=\"width: 20%;\">Less than 20</td> <td style=\"width: 20%;",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.flood_risk_score_ffh",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/flood-risk-score-ffh",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "include500YearElevation": "{{input.include500_year_elevation}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Flood risk score ffh",
+      "description": "<p>CoreLogic Flood Risk Score (FRS) is an advanced risk assessment tool that combines FEMA flood zones with hydrological science and critical risk data. CoreLogic property elevation and CoreLogic water surface elevation at 1 meter provides comprehensive hydrology data to provide an extensive flood risk management solution.</p> <br><p>Please note: The visual component of Flood Risk Score employs Risk Ranking (e.g., low, moderate, high) on a 10m Scale to offer a comprehensive visual depiction of risk. Structures near the boundary of a risk ranking zone should refer to the data output, especially concerning their proximity to the 100-year and 500-year flood zones, instead of solely relying on the risk ranking.</p> <br><table> <p><strong>Flood Risk Score - Scoring Chart</strong></p> <tr> <td><strong>RISK_SCORE_RANGE</strong></td> <td><strong>RISK_RATING_DESCRIPTOR</strong></td> <td><strong>DESCRIPTION</strong></td> </tr> <tr> <td style=\"width: 20%;\">Less than 20</td> <td style=\"width: 20%;",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.flood_zone_determination",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/flood-zone-determination",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Flood zone determination",
+      "description": "This report provides flood zone information based on the FEMA Flood Insurance Rate Maps (FIRMs). Also provides whether the property location is within a Special Flood Hazard Area (SFHA) and whether the property location is within 250 feet of the SFHA. <p></p>&nbsp;<p></p> <b>Availability:</b> Entire US",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.foreclosure",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/foreclosure",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "zip": "{{input.zip}}",
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "address": "{{input.address}}",
+        "useFirst": "{{input.use_first}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Foreclosure",
+      "description": "With the large number of properties in various stages of foreclosure across the US there is constant demand to insure these properties. Foreclosed homes traditionally run a higher risk of theft, vandalism and arson than a typical owner-occupied property therefore it is imperative to be able to identify if a property is in foreclosure while considering it for either new or renewal business. <br>The CoreLogic Foreclosure Report utilizes current property information to determine if a property is actively in foreclosure, the stage of foreclosure and the date the foreclosure was recorded along with the assessor's parcel ID.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.general_property_tax",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/general-property-tax",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "General property tax",
+      "description": "<p>This report provides property tax information for general businesses.</p><p>It queries a contiguous spatial data that includes all the incorporated cities, towns, villages, boroughs, and unincorporated areas in the U.S. It does not include Puerto Rico or territories.</p><p>The spatial data Layer is created by merging the following geospatial boundary Layers together - and then appending industry-specific property tax information: County Boundary, Municipal Boundary, Township Boundary, and School District Boundary.</p><br><p><strong>Availability:</strong>&nbsp;Entire United States</p><br><p><strong>Additional Information:</strong>&nbsp;We provide two different property tax Features (one for general business, another for regulated business). Why? Because of the tax information contained within the files for the lowest level for asset accumulation and the rendering of the property return. Also, due to various reporting requirements of company assets, the associated data Layers were exp",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.generate_pdf",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/generate-pdf",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "trackingIds": "{{input.tracking_ids}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Generate pdf",
+      "description": "This feature generates data in PDF format using the trackingId value(s). TrackingId values are obtained from responses where the PDF request parameter is set to true. These trackingIds are then passed in to generate the PDF format.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.geocode",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/geocode",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "address": "{{input.address}}",
+        "census2010": "{{input.census2010}}",
+        "useDataset": "{{input.use_dataset}}",
+        "fullGeocode": "{{input.full_geocode}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "multipleCandidate": "{{input.multiple_candidate}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Geocode",
+      "description": "<p>Geocoding is the process of transforming an address into a pair of coordinates (latitude & longitude). CoreLogic leverages our proprietary PxPoint&trade; geocoder to return the most accurate coordinates available.</p><p>There are optional parameters available for customizing the geocode results. When no optional parameters are used, the geocode coordinates returned will be the Best Match as determined by PxPoint algorithms and data.</p><p><strong>Full Geocode Parameter:</strong> if true then the geocode endpoint will return the PxPoint matches for each dataset PxPoint uses (Parcel, NavteqStreet, and USPS).</p><p><strong>Multiple Candidate Parameter:</strong> if true the geocode endpoint will return other possible matches for the result (example: for 100 Main Street, PxPoint may not have an exact match for the address but does have a match for 100 N Main Street or 100 S Main Street so both are returned).</p><p><strong>Use Dataset Parameter:</strong> this parameter allows users to req",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.geocode_reverse",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/geocode-reverse",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Geocode reverse",
+      "description": "Returns address information from a specified latitude and longitude",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.geocode_structure",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/geocode-structure",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "address": "{{input.address}}",
+        "census2010": "{{input.census2010}}",
+        "useDataset": "{{input.use_dataset}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "isOneToManyEnabled": "{{input.is_one_to_many_enabled}}",
+        "isStructureEnabled": "{{input.is_structure_enabled}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Geocode structure",
+      "description": "<p>Geocoding is the process of transforming an address into a pair of coordinates (latitude & longitude). CoreLogic leverages our proprietary PxPoint&trade; geocoder to return the most accurate coordinates available.</p><p>Leveraging our structure geocoding provides the ability to receive geocode accuracy at the structure or building level.</p><p>There are optional parameters available for customizing the geocode results. When no optional parameters are used, the geocode coordinates returned will be the Best Match as determined by PxPoint algorithms and data.</p><li><strong>Is One To Many Enabled Parameter:</strong> if true the geocode endpoint will return all possible structure matches for the address submitted.</li><br/><li><Strong>Use Dataset Parameter:</strong> this parameter allows users to request specific PxPoint datasets to be utilized for the geocode request. Dataset options include Structure, Parcel, NavteqStreet, USPS, and Google. The results will only include matches from t",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.hail",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/hail",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "ageOfRoof": "{{input.age_of_roof}}",
+        "longitude": "{{input.longitude}}",
+        "roofShape": "{{input.roof_shape}}",
+        "yearBuilt": "{{input.year_built}}",
+        "roofMaterial": "{{input.roof_material}}",
+        "occupancyType": "{{input.occupancy_type}}",
+        "roofCondition": "{{input.roof_condition}}",
+        "structureType": "{{input.structure_type}}",
+        "numberOfStories": "{{input.number_of_stories}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "exteriorWallType": "{{input.exterior_wall_type}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Hail",
+      "description": "<p>This report provides a comprehensive, property-specific view of hail risk across the contiguous United States.</p> <p>At its core is the Hail Impact Score (1–100), derived from the modeled Average Annual Loss (AAL) for each property, based on the hail sub-peril of Cotality’s U.S. Severe Convective Storm (SCS) CAT Model. The score incorporates detailed property characteristics drawn from aerial imagery, proprietary assessor data, and reconstruction cost information.</p> <p>But the Hail Impact Score is only the starting point. The report is designed to give a full view of hail risk — not a single number — so you can anchor your underwriting and rating decisions on the metric that best fits how your organization evaluates risk.</p> <p>Alongside the score, the report displays the Loss Cost per $1,000 of exposure, the annual probability of loss at multiple damage thresholds (>1%, >5%, and >10% of TIV), and the property-level probability of a hail claim at a 1% deductible. Whether your ap",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.hail_basic",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/hail-basic",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Hail basic",
+      "description": "<p>This report provides a comprehensive, property-specific view of hail risk across the contiguous United States.</p> <p>At its core is the Hail Impact Score (1–100), derived from the modeled Average Annual Loss (AAL) for each property, based on the hail sub-peril of Cotality’s U.S. Severe Convective Storm (SCS) CAT Model. The score incorporates detailed property characteristics drawn from aerial imagery, proprietary assessor data, and reconstruction cost information.</p> <p>But the Hail Impact Score is only the starting point. The report is designed to give a full view of hail risk — not a single number — so you can anchor your underwriting and rating decisions on the metric that best fits how your organization evaluates risk.</p> <p>Alongside the score, the report displays the Loss Cost per $1,000 of exposure, the annual probability of loss at multiple damage thresholds (>1%, >5%, and >10% of TIV), and the property-level probability of a hail claim at a 1% deductible. Whether your ap",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.hail_insight",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/hail-insight",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Hail insight",
+      "description": "<p>Hail Insight&reg; is a precise solution that enables risk selection around one of the most misunderstood problems that carriers face today: The Roof Problem.</p><p>Powered by historical hail event data, Hail Insight&reg; integrates address-specific hail risk scores to determine pre-existing hail damage at the property level. This provides insight into a property's roof condition which was previously unknown.</p><p>Hail Insight&reg; provides the data necessary to solve two issues &ndash; the lack of information on roof condition and the questionable accuracy of policyholder-submitted roof information, which, until now, carriers have been forced to use.</p><p>Historical hail event data can truly help carriers determine a property's roof condition and pre-existing hail damage. Armed with this insight, carriers can utilize hail event-based risk scores couple with roof age to proactively optimize condition-related roof losses.</p><p><b>Availability:</b> Entire United States</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.hail_risk",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/hail-risk",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "hailRiskType": "{{input.hail_risk_type}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Hail risk",
+      "description": "<p>This report provides a Hail Claim Score (1-100) based on the probability of a hail claim being submitted for a property location for both Personal Lines and Commercial Lines properties at the census block level.</p><p>In addition, a Hail Storm Risk Score (1-100) of 1\" hail stones impacting a property location is provided along with the annual probability of 0.75\" hail stones, 1.0\" inch hail stones, 1.5\" hail stones, and greater than 2\" hail stones.</p><p>Utilizing CoreLogic Hail Verification Technology, Storm Prediction Data, and North American Regional Reanalysis data we have created a 20km x 20km grid for the continental U.S to identify the annual probability for hail risk at distinct sizes.</p><p></p>&nbsp;<p></p><b>Availability:</b> Entire US with the exception of AK and HI.<p></p> <br><table> <p><strong>Hail Risk - Scoring Chart - National mean risk score is approximately 35</strong></p> <tr> <td><strong>RISK_SCORE_RANGE</strong></td> <td><strong>RISK_RATING_DESCRIPTOR</strong>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.jurisdiction",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/jurisdiction",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "layer": "{{input.layer}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Jurisdiction",
+      "description": "<p>This report provides location information for jurisdictions the property is located in. This includes municipality, township, school district, county, and state.</p> <br><p><strong>Availability:</strong>&nbsp;Entire United States.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.lava_flow",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/lava-flow",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Lava flow",
+      "description": "<p>This report provides lava flow hazard zone information for the large island of Hawaii.</p> <p>The lava flow hazard zones depicted in this were developed for the five volcanoes on the Island of Hawaii by the United States Geological Survey (USGS), Hawaii Volcanoes Observatory in 1991.</p> <p>Per the USGS, the primary source of information for the generalized ages of lava flows for all five volcanoes on the Island of Hawaii is the \"Geologic Map of Hawaii\" (Wolfe and Morris, in press). More detailed information for the three active volcanoes is available from other sources.</p> <p>The Lava flow hazard maps are based on three factors: Location of past eruptive events; past lava coverage; and topography.</p> <br><p><strong>Availability:</strong>&nbsp;Island of Hawaii</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.lease_and_rental_tax",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/lease-rental-tax",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Lease and rental tax",
+      "description": "<p>The report provides information about taxes applicable to leases and rentals. It queries a contiguous spatial data that includes all the incorporated cities, towns, villages, boroughs, and unincorporated areas in the U.S. It does not include Puerto Rico or territories.</p><p>The spatial data is created by merging the following CoreLogic geospatial boundary layer - and then appending lease and rental industry specific tax information: County Boundary Layer.</p> <br><p><strong>Availability:</strong>&nbsp;Entire United States</p> <br><p><strong>Additional Information:</strong>&nbsp;Special Tax Districts are only returned if they are present at the location</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.lightning_risk_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/lightning-risk-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Lightning risk score",
+      "description": "<p>This report provides information about a property location's lightning risk. Lightning Risk Score utilizes a comprehensive data set of recorded lightning strikes across the continental United States from 2005-2012. By evaluating the frequency of data strikes in specific areas, this report provides a lightning risk assessment featuring an intuitive risk score.</p> <br><p><strong>Availability:</strong>&nbsp;Entire United States, except Alaska and Hawaii.</p><br><p><strong>Additional Information:</strong>&nbsp;Sourced by WSI.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.major_system_permits",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/major-system-permits",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "zip": "{{input.zip}}",
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "address": "{{input.address}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Major system permits",
+      "description": "The Major System Permits Report provides building, electrical mechanical and plumbing permit data for a specific property. This underwriting and data verification tool provides insurers with need-to-know property history intelligence on residential and commercial structures. It provides summary information on many updates affecting building, electrical, mechanical, and plumbing systems for a property to validate application points, uncover hidden loss history, improve risk assessment and reduce inspection time. <p></p>&nbsp;<p></p> <b>Availability:</b> Entire United States. Permit data may not be available for every jurisdiction",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.mine_subsidence",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/mine-subsidence",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Mine subsidence",
+      "description": "<p>Mine subsidence is the movement of the ground surface that results from the collapse of underground mining operations. In active underground mining operations, subsidence can occur concurrently with the mining operation in a predictable manner. In abandoned mines, however, it may be impossible to predict when subsidence will occur.</p><p>Mine subsidence can generally be classified as either sinkhole subsidence or trough subsidence. Ground movement within a subsidence sinkhole or trough can result in damage to any structure or feature that may be present including buildings, road and underground utilities.</p><br><p><strong>Availability:</strong>&nbsp;Entire United States, except Florida and Hawaii</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.non_weather_fire_risk_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/non-weather-firerisk-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Non weather fire risk score",
+      "description": "Non-Weather FireRisk is a location-based risk score that assesses the frequency and severity of man-made fire damage losses to structures. Non-Weather FireRisk Score is a measure of loss of risk relative to a combination of the probability that there will be a claim (frequency) and the likely size of the claim (severity). This provides insurers with powerful insights on knowing where fires are more likely to start before they do. Continuous coverage of all 50 U.S. states + D.C. at Census Block level. <table> <p><strong>Non-Weather Fire Risk - Scoring Chart - National mean risk score is approximately 40</strong></p> <tr> <td><strong>RISK_SCORE_RANGE</strong></td> <td><strong>RISK_RATING_DESCRIPTOR</strong></td> <td><strong>DESCRIPTION</strong></td> </tr> <tr> <td style=\"width:20%;\">1 - 19.9</td> <td style=\"width: 20%;\">Very Low</td> <td>Very Low Fire scores comprise approximately 20% of US addresses.</td> </tr> <tr> <td style=\"width:20%;\">20 - 34.9</td> <td style=\"width: 20%; \">Low</td>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.non_weather_water_risk_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/non-weather-waterrisk-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Non weather water risk score",
+      "description": "This report provides a risk assessment for non-weather related water damage. <br> <table> <p><strong>Non-Weather Water Risk - Scoring Chart - National mean risk score is approximately 30</strong></p> <tr> <td><strong>RISK_SCORE_RANGE</strong></td> <td><strong>RISK_RATING_DESCRIPTOR</strong></td> <td><strong>DESCRIPTION</strong></td> </tr> <tr> <td style=\"width: 20%;\">1 - 16.9</td> <td style=\"width: 20%;\">Very Low</td> <td>Very Low Water scores comprise approximately 30% of US addresses.</td> </tr> <tr> <td style=\"width: 20%;\">17 - 26.9</td> <td style=\"width: 20%;\">Low</td> <td>Low Water scores comprise approximately 20% of US addresses.</td> </tr> <tr> <td style=\"width: 20%;\">27 - 54.9</td> <td style=\"width: 20%;\">Moderate</td> <td>Locations with Moderate Water score comprise approximately 30% of US addresses.</td> </tr> <tr> <td style=\"width: 20%;\">55 - 69.9</td> <td style=\"width: 20%;\">High</td> <td>Locations with High Water score comprise approximately 10% of US addresses.</td> </tr",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.payroll_tax",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/payroll-tax",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Payroll tax",
+      "description": "<p>This report provides information about payroll taxes that businesses with employees must pay.</p><p>It queries a contiguous spatial data that includes all the incorporated cities, towns, villages, boroughs, and unincorporated areas in the U.S. It does not include Puerto Rico or territories.</p><p>Due to various withholding and reporting requirements of state and local income tax, the underlying Payroll Tax report includes townships and school districts. That is because in various states these are the level at which payroll taxes need to be withheld, or employer taxes need to be accrued for reporting and payment.</p><p>The report has no accompanying special tax district file; however, it does include several Joint Economic Development Districts or Zones (JEDD; JEDZ), plus transit districts in the states of Kentucky, New York, Ohio, and Oregon.</p><p>The Payroll Tax report is created by merging the following geospatial boundary data together - and then appending payroll industry speci",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.premium_tax",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/premium-tax",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Premium tax",
+      "description": "The CoreLogic Premium Tax report contains information for 20 states which is provided at the state, county, municipal and fire district level (where applicable). The municipality data contains boundaries for cities, towns, villages, and boroughs.Insurance companies use this data to assign the proper tax jurisdiction for policy premium taxes. Many states assess premium taxes that do not conform to ZIP Code boundaries.Availability: Alabama, Arizona, California, Delaware, Florida, Georgia, Illinois, Kentucky, Louisiana, Maryland, Minnesota, Mississippi, Missouri, New Jersey, New York, North Carolina, North Dakota, Pennsylvania, South Carolina, and West Virginia",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.regulated_property_tax",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/regulated-property-tax",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Regulated property tax",
+      "description": "<p>This report provides property tax information for certain regulated businesses. It queries a contiguous spatial data that includes all the incorporated cities, towns, villages, boroughs, and unincorporated areas in the U.S. It does not include Puerto Rico or territories.</p> <p>The spatial data is created by merging the following geospatial boundary datasets together - and then appending industry-specific property tax information: County Boundary, Municipal Boundary, Township Boundary, and School District Boundary.</p> <br><p><strong>Availability:</strong>&nbsp;Entire United States</p> <br><p><strong>Additional Information:</strong>&nbsp;We provide two different property tax Features (one for general business, another for regulated business). Why? Because of the tax information contained within the files for the lowest level for asset accumulation and the rendering of the property return. Also, due to various reporting requirements of company assets, the associated data Layers were",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.residential_replacement_cost",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/residential-replacement-cost",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "zip": "{{input.zip}}",
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "address": "{{input.address}}",
+        "yearBuilt": "{{input.year_built}}",
+        "livingArea": "{{input.living_area}}",
+        "numberOfStories": "{{input.number_of_stories}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "architecturalCode": "{{input.architectural_code}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Residential replacement cost",
+      "description": "<p>The Residential Replacement Cost Report provides the core handful of fields that drive the calculation of a Replacement Cost should the building undergo a total loss.</p><p>In the request section below there is a table that will help you provide the most accurate input parameters. The table shows the different architectural Codes and then the corresponding minimum year built and range for number of stories for each architectural code. The minimum year built means for that architectural code the year built as to be that year or newer. Then the number of stories has to be within the range listed.</p> <p><strong>Availability:</strong> Entire United States</p> <table style=\"border:1px solid black;border-collapse:collapse;\"> <tr> <th class=\"\">architecturalCode</th> <th class=\"\">Min yearBuilt</th> <th class=\"\">Min numberOfStories</th> <th class=\"\">Max numberOfStories</th> <th class=\"\">Default numberOfStories</th> </tr> <tr> <td class=\"\">Style.Condo</td> <td class=\"\">1870</td> <td class=\"\"",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.sales_and_use_tax",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/sales-use-tax",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Sales and use tax",
+      "description": "<p>This report provides information about sales and use taxes. Sales taxes are those taxes imposed on the sale of taxable products and services. Use taxes are those imposed on the consumer of goods that were purchased without sales tax, such as when the goods were purchased from a vendor in another state.</p> <p>The report queries a contiguous spatial data that includes all the incorporated cities, towns, villages, boroughs, and unincorporated areas in the U.S. It does not include Puerto Rico or territories.</p> <p>The spatial data is created by merging the following CoreLogic geospatial boundary data and then appending sales and use industry specific tax information: County Boundary Layer.</p> <br><p><strong>Availability:</strong>&nbsp;Entire United States</p> <br><p><strong>Additional Information:</strong>&nbsp;Special Tax Districts are only returned if they are present at the location.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.search",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/search-report",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "page": "{{input.page}}",
+        "userId": "{{input.user_id}}",
+        "endDate": "{{input.end_date}}",
+        "location": "{{input.location}}",
+        "reportId": "{{input.report_id}}",
+        "startDate": "{{input.start_date}}",
+        "productType": "{{input.product_type}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Search",
+      "description": "This API allows you to search for reports in the RM2 system using various filters and parameters. The results are returned in JSON format and include metadata such as the total number of items, the current page number, and the number of items per page. You can use the page parameter to control the pagination of the results. For example, if you want to get the first 20 items, you can use page=0. If you want to get next 20 items, you can use page=1. The API will return an error if you request a page with malformed queries (startDate/endDate/productType). You can also use other parameters to filter and sort the results by different criteria, such as reportId, startDate, endDate, location, productType.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.sewer_backup_risk_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/sewer-backup-risk-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Sewer backup risk score",
+      "description": "CoreLogic Sewer Backup Risk Score provides insurers with insight into a property's risk of sewer backup and basement flooding risk exposure. Backed up sewers and flooded basements can wreak havoc on a home, causing thousands of dollars in damage to floors, walls, furniture and electrical systems. Sewer lines in particular can back up during heavy rainfall as a result of an aging sewer system, through combined storm and sewer lines, blockages in the sewer line from root intrusion, from FOGG (fats, oil, grease and grit), or debris. It is estimated that 500k sewer claims occur annually in the U.S. and continues to rise at an average of 3% annually. <br/><br/> CoreLogic Sewer Backup and Basement Flood Risk Scores build upon our existing robust offerings including Flash Flood Risk Score, Flood Risk Score, Combined Sewer Area and proprietary geospatial datasets to identify potential risk for sewer backup and basement flooding. Both scores deliver increased insight to potential risk that can",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.sinkhole_integrated",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/sinkhole-integrated",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "summary": "{{input.summary}}",
+        "distance": "{{input.distance}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Sinkhole integrated",
+      "description": "The Sinkhole Feature helps you identify the risk potential for sinkholes in Florida. <br/><br/>The sinkhole risk model uses three Datasets to predict the relative risk of sinkhole collapse across Florida: <br/><br/>Bedrock geology - Geologic units composed of limestone at or near the surface are most susceptible to karst (rock dissolution) development. The model ranks risk on the basis of susceptibility to dissolve and the areal (surface area) coverage of each. This factor is divided into three categories (high, medium, low) and in the final model receives 40 percent of the weight. <br/><br/>Elevation - The landscape of Florida consists of a series of ancient marine terraces that step-up in elevation inland from the coast. Sinkholes preferentially develop at breaks in elevation between terrace levels, or on certain terraces because of the bedrock exposed or covering sediment thickness at that elevation. The factor is divided into three categories that correspond to mapped terrace level",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.telecommunication_tax",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/telecommunication-tax",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Telecommunication tax",
+      "description": "<p>This Feature provides tax information applicable to the telecommunications industry.</p><p>The Feature queries a contiguous spatial data Layer that includes all the incorporated cities, towns, villages, boroughs, and unincorporated areas in the U.S. It does not include Puerto Rico or territories but does include the other areas mentioned in \"Coverage Areas for Tax Layers.\"</p><p>The spatial data Layer is created by merging the following geospatial boundary Layer - and then appending telecom industry specific tax information: County Boundary Layer.</p><br><p><strong>Availability:</strong>&nbsp;Entire United States</p><br><p><strong>Additional Information:</strong>&nbsp;Special Tax Districts are only returned if they are present at the location.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.tier_1_county",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/tier-one-county",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Tier 1 county",
+      "description": "<p>Tier 1 counties are counties that border the coastline. They are used by many insurers and reinsurers to quickly and broadly identify coastal risks. <br/><br/>Availability: Entire United States</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.tsunami_evacuation_zone",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/tsunami-evacuation-zone",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Tsunami evacuation zone",
+      "description": "<p>The Tsunami Feature shows you planned areas of evacuation in the event of tsunami. It is based on source data available from the Pacific Disaster Center, the National Geophysical Data Center, the Washington Department of Natural Resources, and the California Department of Conservation.</p> <p>Evacuation zones are those areas that should be evacuated in the case of an impending tsunami. The zones are identified by both an Evacuation Zone and an Evacuation Zone Number. If the Evacuation Zone is anything other than \"Outside Evacuation Zone\" then the location is in a zone subject to tsunami hazard risk.</p> <p>The evacuation zones were mapped by analyzing:</p> <ul> <li>Maximum wave height of a tsunami</li> <li>Coastal elevation and topography</li> <li>Past tsunami events</li> </ul> <p>We have normalized, re-projected, and aligned the digitized data to our county boundaries. The data has also been aligned to our coastline for California, Oregon, and Washington, providing you with the mos",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.underground_storage_tank",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/underground-storage-tank",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "distance": "{{input.distance}}",
+        "latitude": "{{input.latitude}}",
+        "maxTanks": "{{input.max_tanks}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Underground storage tank",
+      "description": "This report provides a listing of Underground Storage Tanks or Leaking Underground storage tanks found within the proximity of the provided location (lat/long).Availability: Entire United States.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.us_earthquake_cat_model",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/us-earthquake-cat-model",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "siteLimit": "{{input.site_limit}}",
+        "timeLimit": "{{input.time_limit}}",
+        "yearBuilt": "{{input.year_built}}",
+        "timeMaxValue": "{{input.time_max_value}}",
+        "buildingLimit": "{{input.building_limit}}",
+        "buildingValue": "{{input.building_value}}",
+        "contentsLimit": "{{input.contents_limit}}",
+        "contentsValue": "{{input.contents_value}}",
+        "occupancyType": "{{input.occupancy_type}}",
+        "structureType": "{{input.structure_type}}",
+        "siteDeductible": "{{input.site_deductible}}",
+        "timeDeductible": "{{input.time_deductible}}",
+        "numberOfStories": "{{input.number_of_stories}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "buildingDeductible": "{{input.building_deductible}}",
+        "contentsDeductible": "{{input.contents_deductible}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Us earthquake cat model",
+      "description": "CoreLogic's US Earthquake model is consistent with the latest science, providing the underwriter with loss metrics used to directly develop pricing based on potential damage to the structure, and the hazard. Several outputs are provided to assist the underwriter in understanding the earthquake ground shake risk at each site. Financial metrics provided include the AAL (or Pure Premium) as well as the PML (or return period losses)<br/>The US Earthquake model from CoreLogic incorporates the latest science. Ground Motion intensity defines the hazard to a site, and this intensity changes as seismic waves travel outward from an earthquake rupture area; this is captured by our up-to-date Ground Motion Prediction Equations (GMPE); and the model also accounts for the effect of Soil Types on Ground Motions.<br/> Damage from these seismic sources is captured using a robust list of vulnerability functions that are specific to the property characteristics, structure type and occupancy type of a bui",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.us_earthquake_cat_model_banking",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/us-earthquake-cat-model-banking",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "siteLimit": "{{input.site_limit}}",
+        "timeLimit": "{{input.time_limit}}",
+        "yearBuilt": "{{input.year_built}}",
+        "timeMaxValue": "{{input.time_max_value}}",
+        "buildingLimit": "{{input.building_limit}}",
+        "buildingValue": "{{input.building_value}}",
+        "contentsLimit": "{{input.contents_limit}}",
+        "contentsValue": "{{input.contents_value}}",
+        "occupancyType": "{{input.occupancy_type}}",
+        "structureType": "{{input.structure_type}}",
+        "siteDeductible": "{{input.site_deductible}}",
+        "timeDeductible": "{{input.time_deductible}}",
+        "numberOfStories": "{{input.number_of_stories}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "buildingDeductible": "{{input.building_deductible}}",
+        "contentsDeductible": "{{input.contents_deductible}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Us earthquake cat model banking",
+      "description": "CoreLogic's US Earthquake model is consistent with the latest science, providing the underwriter with loss metrics used to directly develop pricing based on potential damage to the structure, and the hazard. Several outputs are provided to assist the underwriter in understanding the earthquake ground shake risk at each site. Financial metrics provided include the AAL (or Pure Premium) as well as the PML (or return period losses) The US Earthquake model from CoreLogic incorporates the latest science. Ground Motion intensity defines the hazard to a site, and this intensity changes as seismic waves travel outward from an earthquake rupture area; this is captured by our up-to-date Ground Motion Prediction Equations (GMPE); and the model also accounts for the effect of Soil Types on Ground Motions.<br/><br/> Damage from these seismic sources is captured using a robust list of vulnerability functions that are specific to the property characteristics, structure type and occupancy type of a bu",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.us_earthquake_hazard",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/us-earthquake-hazard",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Us earthquake hazard",
+      "description": "CoreLogic's US Earthquake model is consistent with the latest science, providing the underwriter with loss metrics used to directly develop pricing based on potential damage to the structure, and the hazard. Several outputs are provided to assist the underwriter in understanding the earthquake ground shake risk at each site. Hazard metrics are provided on the locations, giving return periods of ground shaking; two intensity measures are provided, the MMI and 1-Second Spectral Acceleration.<br/><br/>The US Earthquake model from CoreLogic incorporates the latest science. Ground Motion intensity defines the hazard to a site, and this intensity changes as seismic waves travel outward from an earthquake rupture area; this is captured by our up-to-date Ground Motion Prediction Equations (GMPE); and the model also accounts for the effect of Soil Types on Ground Motions.<br/> Modified Mercalli Index - (MMI)<br/><br/>Spectral Acceleration - (1-Sec SA)",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.us_hurricane_cat_model",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/us-hurricane-cat-model",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "siteLimit": "{{input.site_limit}}",
+        "timeLimit": "{{input.time_limit}}",
+        "yearBuilt": "{{input.year_built}}",
+        "timeMaxValue": "{{input.time_max_value}}",
+        "buildingLimit": "{{input.building_limit}}",
+        "buildingValue": "{{input.building_value}}",
+        "contentsLimit": "{{input.contents_limit}}",
+        "contentsValue": "{{input.contents_value}}",
+        "occupancyType": "{{input.occupancy_type}}",
+        "structureType": "{{input.structure_type}}",
+        "siteDeductible": "{{input.site_deductible}}",
+        "timeDeductible": "{{input.time_deductible}}",
+        "numberOfStories": "{{input.number_of_stories}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "buildingDeductible": "{{input.building_deductible}}",
+        "contentsDeductible": "{{input.contents_deductible}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Us hurricane cat model",
+      "description": "CoreLogic's North Atlantic Hurricane Model delivers solutions to insurance, reinsurance companies and capital markets to make key business decision about pricing, capital adequacy and enterprise risk management. The probabilistic model emulate reality closely and provides the possibility of occurrences of extremely severe events which have yet to occur. The model uses high resolution hazard model, vulnerability model, consistent with the latest science and comprehensive financial model to help clients make business decisions confidently and remain credible.<br/><br/>Damage from wind is calculated using a series of vulnerability functions specific to construction type and occupancy. Vulnerability functions are created to calculate damage impacts for different building heights. Vulnerability functions are based on historically observed damage, experimental research conducted by Professors Kishor Mehta and James McDonald at Texas Tech, and structural calculations performed by CoreLogic en",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.us_hurricane_hazard",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/us-hurricane-hazard",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Us hurricane hazard",
+      "description": "CoreLogic's North Atlantic Hurricane Model delivers solutions to insurance, reinsurance companies and capital markets to make key business decision about pricing, capital adequacy and enterprise risk management. The probabilistic model emulate reality closely and provides the possibility of occurrences of extremely severe events which have yet to occur. The model uses high resolution hazard model, vulnerability model, consistent with the latest science and comprehensive financial model to help clients make business decisions confidently and remain credible.<br/><br/>Damage from wind is calculated using a series of vulnerability functions specific to construction type and occupancy. Vulnerability functions are created to calculate damage impacts for different building heights. Vulnerability functions are based on historically observed damage, experimental research conducted by Professors Kishor Mehta and James McDonald at Texas Tech, and structural calculations performed by CoreLogic en",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.us_inland_flood_cat_model",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/us-inland-flood-cat-model",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "siteLimit": "{{input.site_limit}}",
+        "timeLimit": "{{input.time_limit}}",
+        "yearBuilt": "{{input.year_built}}",
+        "timeMaxValue": "{{input.time_max_value}}",
+        "buildingLimit": "{{input.building_limit}}",
+        "buildingValue": "{{input.building_value}}",
+        "contentsLimit": "{{input.contents_limit}}",
+        "contentsValue": "{{input.contents_value}}",
+        "occupancyType": "{{input.occupancy_type}}",
+        "structureType": "{{input.structure_type}}",
+        "siteDeductible": "{{input.site_deductible}}",
+        "timeDeductible": "{{input.time_deductible}}",
+        "numberOfStories": "{{input.number_of_stories}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "buildingDeductible": "{{input.building_deductible}}",
+        "contentsDeductible": "{{input.contents_deductible}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Us inland flood cat model",
+      "description": "The CoreLogic probabilistic U.S. Inland Flood model provides the underwriter with loss metrics used to directly develop pricing based on not just hazard, but also potential damage to the structure. The U.S. Flood Model single site metrics include multiple risk attributes to improve the understanding of modeled outputs. These include a selection of probabilistic loss metrics, ground elevation, distance to flood zone, the hydrologic unit code and probabilistic water depths.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.us_inland_flood_hazard",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/us-inland-flood-hazard",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Us inland flood hazard",
+      "description": "The CoreLogic probabilistic U.S. Inland Flood model provides the underwriter with loss metrics used to directly develop pricing based on not just hazard, but also potential damage to the structure. The U.S. Flood Model single site metrics include multiple risk attributes to improve the understanding of modeled outputs. These include a selection of probabilistic loss metrics, ground elevation, distance to flood zone, the hydrologic unit code and probabilistic water depths.<br/><br/> Leveraging more than 80 distinct geographic data sets, 300,000 simulations of seasonal flooding, and 10-meter resolution elevation data, the U.S. Inland Flood Model from CoreLogic&reg; provides a granular, up-to-date, detailed risk model. Allied with parcel-level geocoding from CoreLogic PxPoint&trade; the release of the single-site flood metrics in RiskMeter Online empowers the industry to appropriately and rationally estimate risk to obtain better business outcomes. <br/><br/>Availability: United States lo",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.us_severe_convective_storm_cat_model",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/us-severe-convective-storm-cat-model",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "scsPeril": "{{input.scs_peril}}",
+        "ageOfRoof": "{{input.age_of_roof}}",
+        "longitude": "{{input.longitude}}",
+        "roofShape": "{{input.roof_shape}}",
+        "siteLimit": "{{input.site_limit}}",
+        "timeLimit": "{{input.time_limit}}",
+        "yearBuilt": "{{input.year_built}}",
+        "roofMaterial": "{{input.roof_material}}",
+        "timeMaxValue": "{{input.time_max_value}}",
+        "buildingLimit": "{{input.building_limit}}",
+        "buildingValue": "{{input.building_value}}",
+        "contentsLimit": "{{input.contents_limit}}",
+        "contentsValue": "{{input.contents_value}}",
+        "occupancyType": "{{input.occupancy_type}}",
+        "structureType": "{{input.structure_type}}",
+        "siteDeductible": "{{input.site_deductible}}",
+        "timeDeductible": "{{input.time_deductible}}",
+        "numberOfStories": "{{input.number_of_stories}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "exteriorWallType": "{{input.exterior_wall_type}}",
+        "buildingDeductible": "{{input.building_deductible}}",
+        "contentsDeductible": "{{input.contents_deductible}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Us severe convective storm cat model",
+      "description": "Cotality’s US Severe Convective Storm (SCS) Catastrophe Model estimates the financial impact of hail, tornadoes, and straight-line winds—both individually and in combination. It uses weather forensics, scientific research, and detailed vulnerability functions to analyze how frequently these storms occur and how severe they are likely to be.<br/>The model in RiskMeter supports analysis at the property-level, helping clients make smarter, more confident underwriting and risk management decisions.<br/><br/>User Inputs: Users can input property-specific details such as occupancy type (residential, commercial, or industrial), roof material, structure type, and year built for a more tailored analysis.<br/><br/>Default Values: If specific property details are unknown, the model will apply default values based on common construction practices, building vintage, and local building codes and enforcement standards specific to the region where the property is located.<br/><br/>Outputs: The model c",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.us_severe_convective_storm_hazard",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/us-severe-convective-storm-hazard",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Us severe convective storm hazard",
+      "description": "Cotality’s U.S. Severe Convective Storm (SCS) Hazard Model provides location-specific intensity metrics for hail, tornadoes, and straight-line winds. Unlike catastrophe models that focus on financial impact, the Hazard Model analyzes the scientific frequency and potential severity of weather events at a specific site. This allows users to understand the probabilistic intensity of weather threats, supporting more informed site-selection and risk-mitigation strategies.<br/><br/>Function: This model evaluates the threat of a storm by measuring atmospheric force rather than structural vulnerability or dollar loss.<br/><br/>Return Periods: It delivers scientific estimates across the 50, 100, 250, and 500-year return periods, representing the statistical probability of specific weather intensities occurring in any given year.<br/><br/>Outputs: The model provides granular data for three distinct perils, delivering Estimated Hail Size (measured in inches) and Estimated Wind Speeds (measured in",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.us_wildfire_cat_model",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/us-wildfire-cat-model",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "siteLimit": "{{input.site_limit}}",
+        "timeLimit": "{{input.time_limit}}",
+        "yearBuilt": "{{input.year_built}}",
+        "timeMaxValue": "{{input.time_max_value}}",
+        "buildingLimit": "{{input.building_limit}}",
+        "buildingValue": "{{input.building_value}}",
+        "contentsLimit": "{{input.contents_limit}}",
+        "contentsValue": "{{input.contents_value}}",
+        "enclosedEaves": "{{input.enclosed_eaves}}",
+        "occupancyType": "{{input.occupancy_type}}",
+        "structureType": "{{input.structure_type}}",
+        "siteDeductible": "{{input.site_deductible}}",
+        "timeDeductible": "{{input.time_deductible}}",
+        "numberOfStories": "{{input.number_of_stories}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "roofingFireClass": "{{input.roofing_fire_class}}",
+        "buildingDeductible": "{{input.building_deductible}}",
+        "contentsDeductible": "{{input.contents_deductible}}",
+        "clearanceReduceFuel": "{{input.clearance_reduce_fuel}}",
+        "fireResistiveSiding": "{{input.fire_resistive_siding}}",
+        "fireCompliantPRC4291": "{{input.fire_compliant_prc4291}}",
+        "fireResistiveWindows": "{{input.fire_resistive_windows}}",
+        "combustibleAttachments": "{{input.combustible_attachments}}",
+        "clearanceLeanCleanGreen": "{{input.clearance_lean_clean_green}}",
+        "clearanceNoncombustible": "{{input.clearance_noncombustible}}",
+        "emberFlameResistantVents": "{{input.ember_flame_resistant_vents}}",
+        "vegetationDebrisUnderDeck": "{{input.vegetation_debris_under_deck}}",
+        "automaticFireExtinguishing": "{{input.automatic_fire_extinguishing}}",
+        "communityLevelFireMitigation": "{{input.community_level_fire_mitigation}}",
+        "combustibleStructureWithin30ft": "{{input.combustible_structure_within30ft}}",
+        "minimum6inNoncombustibleVertical": "{{input.minimum6in_noncombustible_vertical}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Us wildfire cat model",
+      "description": "The CoreLogic probabilistic U.S. Wildfire model provides the underwriter with loss metrics used to directly develop pricing based on not just hazard, but also potential damage and financial loss to the structure. The U.S. Wildfire Model single site metrics include multiple risk attributes to improve the understanding of modeled outputs. These include input such as roof type and perimeter clearance and a selection of probabilistic loss metrics including Average Annual Loss (AAL) and Probability of non-exceedance. <br/><br/> Leveraging more than 80 distinct geographic data sets, 300,000 simulations of wildfire and 10-meter resolution elevation data, the U.S. Wildfire Model from CoreLogic&reg; provides a granular, up-to-date, detailed risk model. Allied with parcel-level geocoding from CoreLogic PxPoint&trade; the release of the single-site wildfire metrics in RiskMeter empowers the industry to appropriately and rationally estimate risk to obtain better business outcomes.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.utility_tax",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/utility-tax",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Utility tax",
+      "description": "<p>This feature provides tax information applicable to utility companies.</p><p>The Feature queries a contiguous spatial data Layer that includes all the incorporated cities, towns, villages, boroughs, and unincorporated areas in the U.S. It does not include Puerto Rico or territories but does include the other areas mentioned in \"Coverage Areas for Tax Layers.\"</p><p>The spatial data Layer is created by merging the following geospatial boundary Layers together - and then appending utility industry specific tax information: County Boundary Layer and Municipal Boundary Layer.</p><br><p><strong>Availability:</strong>&nbsp;Entire United States</p><br><p><strong>Additional Information:</strong>&nbsp;Special Tax Districts are only returned if they are present at the location.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.water_resiliency",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/water-resiliency",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "address": "{{input.address}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Water resiliency",
+      "description": "<p>Water Resiliency is a predictive solution that identifies the probability of a non-weather water event at the property-level, across the country. Factoring everything from a property's structural characteristics to water quality, combined with local climatological data, permit data and more to create a 0-100 non-weather water resiliency score.<br> But we don't stop there. County and state-level averages enable comparison of a property’s score to others in its area, giving increased context. In addition to the score, a frequency and severity score is broken out which helps further understand how often and how severe the impact could be.<br> Water Resiliency then breaks down what drives the score by showcasing five risk impact categories-Property Characteristics, Internal Building Characteristics, External Building Characteristics, Water Quality and Regional Characteristics-each rated from Very Low to Very High. These risk impacts create transparency and understanding into what's infl",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.wildfire",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/wildfire",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "includeStateBoundaryInfo": "{{input.include_state_boundary_info}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Wildfire",
+      "description": "The Wildfire Feature provides detailed information about a locations wildfire risk. Wildfire is a natural hazard that isn't always the result of a natural occurrence. A single misplaced cigarette can wipe out entire communities-and also the health of a portfolio. As our growing population continues to expand development into high risk vegetation areas of wildland urban sectors, property and casualty portfolios are becoming more exposed to wildfire risk. The Wildfire Feature scores risk on a scale of 0-100 based on a locations distance to high risk vegetation, the Wildland Urban Interface (WUI), and the surrounding area's residential density class. An additional ranking for brushfire risk from Low to Very High is also provided based upon landscape factors such as slope, aspect, vegetation (fuel) and surface composition. Wildfire data is available for the following states: AK, AZ, CA, CO, FL, ID, MT, NM, NV, OK, OR, SD, TX, UT, WA, and WY.<br> The Wildfire Conflagration Model is a determ",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.wildfire_mitigation_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/wildfire-mitigation-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "latitude": "{{input.latitude}}",
+        "caBOFFRRC": "{{input.ca_boffrrc}}",
+        "longitude": "{{input.longitude}}",
+        "classARoof": "{{input.class_aroof}}",
+        "firewiseUSA": "{{input.firewise_usa}}",
+        "vegFreeZone0": "{{input.veg_free_zone0}}",
+        "enclosedEaves": "{{input.enclosed_eaves}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "vegDebrisUnderDeck": "{{input.veg_debris_under_deck}}",
+        "combustibleAttachment": "{{input.combustible_attachment}}",
+        "dualPaneWindowsShutters": "{{input.dual_pane_windows_shutters}}",
+        "emberFlameResistantVents": "{{input.ember_flame_resistant_vents}}",
+        "movableCombustiblesZone0": "{{input.movable_combustibles_zone0}}",
+        "prc4291LocalOrdCompliant": "{{input.prc4291_local_ord_compliant}}",
+        "sixInchVerticalClearance": "{{input.six_inch_vertical_clearance}}",
+        "combustibleStructureWithin30ft": "{{input.combustible_structure_within30ft}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Wildfire mitigation score",
+      "description": "This report provides information regarding a property's wildfire risk and associated mitigation reduction. The Wildfire Mitigation Score is a 0.1-100 scale, that evaluates a property based on the property, community and structure level mitigation actions taken by owners. Wildfire Mitigation Score is built off the CoreLogic Wildfire Risk Score model, while incorporating the US Wildfire CAT model to validate the relativities associated with each of the mitigating factors. Wildfire Mitigation Score provides a comprehensive view of risk by providing both the hazard-only risk score as well as the mitigated score. The more mitigating factors applied at the property the lower the score.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.wildfire_mitigation_score_fw",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/wildfire-mitigation-score-fw",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "latitude": "{{input.latitude}}",
+        "caBOFFRRC": "{{input.ca_boffrrc}}",
+        "longitude": "{{input.longitude}}",
+        "classARoof": "{{input.class_aroof}}",
+        "firewiseUSA": "{{input.firewise_usa}}",
+        "vegFreeZone0": "{{input.veg_free_zone0}}",
+        "enclosedEaves": "{{input.enclosed_eaves}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "vegDebrisUnderDeck": "{{input.veg_debris_under_deck}}",
+        "combustibleAttachment": "{{input.combustible_attachment}}",
+        "dualPaneWindowsShutters": "{{input.dual_pane_windows_shutters}}",
+        "emberFlameResistantVents": "{{input.ember_flame_resistant_vents}}",
+        "movableCombustiblesZone0": "{{input.movable_combustibles_zone0}}",
+        "prc4291LocalOrdCompliant": "{{input.prc4291_local_ord_compliant}}",
+        "sixInchVerticalClearance": "{{input.six_inch_vertical_clearance}}",
+        "combustibleStructureWithin30ft": "{{input.combustible_structure_within30ft}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Wildfire mitigation score fw",
+      "description": "This report provides information regarding a property's wildfire risk and associated mitigation reduction. The Wildfire Mitigation Score is a 0.1-100 scale, that evaluates a property based on the property, community and structure level mitigation actions taken by owners. Wildfire Mitigation Score is built off the CoreLogic Wildfire Risk Score model, while incorporating the US Wildfire CAT model to validate the relativities associated with each of the mitigating factors. Wildfire Mitigation Score provides a comprehensive view of risk by providing both the hazard-only risk score as well as the mitigated score. The more mitigating factors applied at the property the lower the score.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.wildfire_risk_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/wildfire-risk",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "includeEnhancedData": "{{input.include_enhanced_data}}",
+        "includeStateBoundaryInfo": "{{input.include_state_boundary_info}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Wildfire risk score",
+      "description": "The Wildfire Feature provides detailed information about a locations wildfire risk. Wildfire is a natural hazard that isn't always the result of a natural occurrence. A single misplaced cigarette can wipe out entire communities-and also the health of a portfolio. As our growing population continues to expand development into high risk vegetation areas of wildland urban sectors, property and casualty portfolios are becoming more exposed to wildfire risk. The Wildfire Feature scores risk on a scale of 0-100 based on a locations distance to high risk vegetation, the Wildland Urban Interface (WUI), and the surrounding area's residential density class. An additional ranking for brushfire risk from Low to Very High is also provided based upon landscape factors such as slope, aspect, vegetation (fuel) and surface composition. Wildfire data is available for the following states: AK, AZ, CA, CO, FL, ID, MT, NM, NV, OK, OR, SD, TX, UT, WA, and WY.<br> <table><p><strong>Wildfire Risk Score - Scor",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.wildfire_risk_score_independent_mitigation",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/wildfire-risk-im",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}",
+        "includeStateBoundaryInfo": "{{input.include_state_boundary_info}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Wildfire risk score independent mitigation",
+      "description": "The Wildfire Feature provides detailed information about a locations wildfire risk. Wildfire is a natural hazard that isn't always the result of a natural occurrence. A single misplaced cigarette can wipe out entire communities-and also the health of a portfolio. As our growing population continues to expand development into high risk vegetation areas of wildland urban sectors, property and casualty portfolios are becoming more exposed to wildfire risk. The Wildfire Feature scores risk on a scale of 0-100 based on a locations distance to high risk vegetation, the Wildland Urban Interface (WUI), and the surrounding area's residential density class. An additional ranking for brushfire risk from Low to Very High is also provided based upon landscape factors such as slope, aspect, vegetation (fuel) and surface composition. Wildfire data is available for the following states: AK, AZ, CA, CO, FL, ID, MT, NM, NV, OK, OR, SD, TX, UT, WA, and WY.<br><br> The Independent Mitigation Information M",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.wind_borne_debris_2_0",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/wind-borne-debris-2",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Wind borne debris 2 0",
+      "description": "Wind-Borne Debris V2 provides information about locations in Florida that are susceptible to damage from debris caused by high winds.<br/><br/>The Florida Building Code requires new buildings constructed in hurricane-prone regions of the state to be designed and constructed to withstand the impact of debris carried by high winds (wind-borne debris). With the 2010 edition of the Florida Building Code there were changes implemented to enhance the 2007 edition of Florida Building Codes.<br/><br/>Changes that were incorporated include: updated wind speed maps, changes to Wind-borne Debris Regions, introduction of Exposure Category D and wind speed loads based on Risk Category formerly known as Occupancy Category.<br/><br/>Availability: Florida",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.wind_loss_mitigation",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/wind-loss-mitigation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Wind loss mitigation",
+      "description": "<p>This report provides the three critical pieces of information needed by insurers to meet requirements for the Florida Wind Loss Mitigation Credits program</p> <p></p>&nbsp;<p></p> <b>Availability:</b> Florida</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.wind_pool",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/wind-pool",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Wind pool",
+      "description": "The Windpool Feature identifies the territories or zones in coastal areas that are eligible for participation in state-sponsored insurance pools. These territories represent mandated shared risk market areas in several hurricane-prone states: AL, FL, GA, LA, MS, NC, NJ, SC, and TX. With CoreLogic&#39;s precise county, municipal, and parcel data as sources for digitizing the boundaries, our windpool information offers the most accurate and updated representation of these state-defined windpool areas.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.wind_probability",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/wind-probability",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Wind probability",
+      "description": "Damaging winds, defined as those greater than 65 knots (74.8 miles per hour), represent one of the most significant sources of loss for both Property & Casualty and Commercial Lines insurance providers. CoreLogic has developed a comprehensive probability layer providing the 10-year probability for damaging straight-line and tornadic wind events for each cell covering the contiguous United States. Also included is the 100-Year probability of hurricane-based winds and whether the location is in a Special Wind Region.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.wind_resiliency",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/wind-resiliency",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "address": "{{input.address}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Wind resiliency",
+      "description": "<p>Wind Resiliency is a predictive solution for catastrophic hurricane events to provide the probability of a claim and/or loss severity for insurers at the property level.</p><br> <p><strong>Availability:</strong>&nbsp;Florida</p><br>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.wind_risk_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/wind-risk-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "mapTile": "{{input.map_tile}}",
+        "mapZoom": "{{input.map_zoom}}",
+        "latitude": "{{input.latitude}}",
+        "longitude": "{{input.longitude}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Wind risk score",
+      "description": "Wind Risk Score provides information about a locations risk score (1-100) for each of: tornadic, straight-line and hurricane wind risk events.<br/><br/>Utilizing CoreLogic Wind Verification Technology and historical wind storm data we have created a grid for the continental U.S to identify the annual probability for tornadic and straight line wind events with 20km resolution and for hurricane wind probabilities generated grid cells at 1km resolution.<br/><br/>Availability: Entire US with the exception of Alaska and Hawaii. <table> <p><strong>Wind Risk Score - Scoring Chart</strong></p> <tr> <td><strong>RISK_SCORE_RANGE</strong></td> <td><strong>RISK_RATING_DESCRIPTOR</strong></td> </tr> <td style=\"width: 20%;\">1 - 20</td> <td>Very Low</td> </tr> <tr> <td style=\"width: 20%;\">21 - 35</td> <td>Low</td> </tr> <tr> <td style=\"width: 20%;\">36 - 55</td> <td>Moderate</td> </tr> <tr> <td style=\"width: 20%;\">56 - 70</td> <td>High</td> </tr> <tr> <td style=\"width: 20%;\">71 - 85</td> <td>Very High",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.riskmeter.winter_storm",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/riskmeter-api/winter-storm",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}",
+        "clip": "{{input.clip}}",
+        "address": "{{input.address}}",
+        "referenceNumber": "{{input.reference_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Winter storm",
+      "description": "<p>Winter Storm Risk is a predictive, property-level score that quantifies the likelihood and severity of winter-weather damage from snow, ice, and wind. It blends an extensive library of 17,000+ stochastic winter storm events with observations from national weather station networks to evaluate structural load, icing, and wind exposure.</p> <p>Calibrated to insurance claims and building characteristics, the score highlights where roofs are prone to overload, pipes are likely to freeze and burst, and ice dams can drive damage, helping carriers improve underwriting, risk selection, and portfolio resilience.</p> <p>The model blends long-term winter storm histories with high-quality observations to capture how intense snowfall, icing conditions, and strong winds translate into property damage. It uses claims validated vulnerability relationships that reflect structure attributes and incorporates a climate-aware view so results stay aligned with evolving patterns of severe winter weather. T",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.parcel_point",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/spatial-tile/parcels",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "apn": "{{input.apn}}",
+        "lat": "{{input.lat}}",
+        "lon": "{{input.lon}}",
+        "bbox": "{{input.bbox}}",
+        "city": "{{input.city}}",
+        "fips": "{{input.fips}}",
+        "unit": "{{input.unit}}",
+        "within": "{{input.within}}",
+        "address": "{{input.address}}",
+        "geometry": "{{input.geometry}}",
+        "pageSize": "{{input.page_size}}",
+        "pageNumber": "{{input.page_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Parcel Point.",
+      "description": "Understanding actual parcel boundaries significantly improves the accuracy of any property location data. ParcelPoint® captures boundary and centroid data for more than 3,094 counties and townships, accounting for 162 million parcels out of an estimated 164 million nationwide, 152 million of which are actual parcel boundaries.<br/>Whether you are delivering the next generation of location-based solutions, or you need highly precise parcel data to improve business processes, ParcelPoint is an unparalleled solution that is accurate, current and comprehensive.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.parcel_point_post",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/spatial-tile/parcels",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Parcel Point.",
+      "description": "Understanding actual parcel boundaries significantly improves the accuracy of any property location data. ParcelPoint® captures boundary and centroid data for more than 3,094 counties and townships, accounting for 162 million parcels out of an estimated 164 million nationwide, 152 million of which are actual parcel boundaries.<br/>Whether you are delivering the next generation of location-based solutions, or you need highly precise parcel data to improve business processes, ParcelPoint is an unparalleled solution that is accurate, current and comprehensive.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.spatial_record_oil_and_gas_basic",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/spatial-tile/parcels/SpatialRecordOGBasic",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "apn": "{{input.apn}}",
+        "lat": "{{input.lat}}",
+        "lon": "{{input.lon}}",
+        "bbox": "{{input.bbox}}",
+        "city": "{{input.city}}",
+        "fips": "{{input.fips}}",
+        "unit": "{{input.unit}}",
+        "within": "{{input.within}}",
+        "address": "{{input.address}}",
+        "geometry": "{{input.geometry}}",
+        "pageSize": "{{input.page_size}}",
+        "pageNumber": "{{input.page_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Spatial Record Oil and Gas Basic",
+      "description": "SpatialRecord is your single-source, parcel-level information solution that simplifies land record management providing you the right information to make critical decisions quickly and accurately. Moving at the speed of your business, you now have the ability to access location and property characteristic information exactly when you need it. It's time for you to manage your business, not your data. Implement SpatialRecord to get more done.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.spatial_record_oil_and_gas_basic_post",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/spatial-tile/parcels/SpatialRecordOGBasic",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Spatial Record Oil and Gas Basic",
+      "description": "SpatialRecord is your single-source, parcel-level information solution that simplifies land record management providing you the right information to make critical decisions quickly and accurately. Moving at the speed of your business, you now have the ability to access location and property characteristic information exactly when you need it. It's time for you to manage your business, not your data. Implement SpatialRecord to get more done.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.spatial_record_oil_and_gas_premium",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/spatial-tile/parcels/SpatialRecordOGPremium",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "apn": "{{input.apn}}",
+        "lat": "{{input.lat}}",
+        "lon": "{{input.lon}}",
+        "bbox": "{{input.bbox}}",
+        "city": "{{input.city}}",
+        "fips": "{{input.fips}}",
+        "unit": "{{input.unit}}",
+        "within": "{{input.within}}",
+        "address": "{{input.address}}",
+        "geometry": "{{input.geometry}}",
+        "pageSize": "{{input.page_size}}",
+        "pageNumber": "{{input.page_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Spatial Record Oil and Gas Premium",
+      "description": "SpatialRecord is your single-source, parcel-level information solution that simplifies land record management providing you the right information to make critical decisions quickly and accurately. Moving at the speed of your business, you now have the ability to access location and property characteristic information exactly when you need it. It's time for you to manage your business, not your data. Implement SpatialRecord to get more done.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.spatial_record_oil_and_gas_premium_post",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/spatial-tile/parcels/SpatialRecordOGPremium",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Spatial Record Oil and Gas Premium",
+      "description": "SpatialRecord is your single-source, parcel-level information solution that simplifies land record management providing you the right information to make critical decisions quickly and accurately. Moving at the speed of your business, you now have the ability to access location and property characteristic information exactly when you need it. It's time for you to manage your business, not your data. Implement SpatialRecord to get more done.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.spatial_record_oil_and_gas_pro",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/spatial-tile/parcels/SpatialRecordOGPro",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "apn": "{{input.apn}}",
+        "lat": "{{input.lat}}",
+        "lon": "{{input.lon}}",
+        "bbox": "{{input.bbox}}",
+        "city": "{{input.city}}",
+        "fips": "{{input.fips}}",
+        "unit": "{{input.unit}}",
+        "within": "{{input.within}}",
+        "address": "{{input.address}}",
+        "geometry": "{{input.geometry}}",
+        "pageSize": "{{input.page_size}}",
+        "pageNumber": "{{input.page_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Spatial Record Oil and Gas Pro",
+      "description": "SpatialRecord is your single-source, parcel-level information solution that simplifies land record management providing you the right information to make critical decisions quickly and accurately. Moving at the speed of your business, you now have the ability to access location and property characteristic information exactly when you need it. It's time for you to manage your business, not your data. Implement SpatialRecord to get more done.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.spatial_record_oil_and_gas_pro_post",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/spatial-tile/parcels/SpatialRecordOGPro",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Spatial Record Oil and Gas Pro",
+      "description": "SpatialRecord is your single-source, parcel-level information solution that simplifies land record management providing you the right information to make critical decisions quickly and accurately. Moving at the speed of your business, you now have the ability to access location and property characteristic information exactly when you need it. It's time for you to manage your business, not your data. Implement SpatialRecord to get more done.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.spatial_record_utility_basic",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/spatial-tile/parcels/SpatialRecordUTBasic",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "apn": "{{input.apn}}",
+        "lat": "{{input.lat}}",
+        "lon": "{{input.lon}}",
+        "bbox": "{{input.bbox}}",
+        "city": "{{input.city}}",
+        "fips": "{{input.fips}}",
+        "unit": "{{input.unit}}",
+        "within": "{{input.within}}",
+        "address": "{{input.address}}",
+        "geometry": "{{input.geometry}}",
+        "pageSize": "{{input.page_size}}",
+        "pageNumber": "{{input.page_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Spatial Record Utility Basic",
+      "description": "SpatialRecord is your single-source, parcel-level information solution that simplifies land record management providing you the right information to make critical decisions quickly and accurately. Moving at the speed of your business, you now have the ability to access location and property characteristic information exactly when you need it. It's time for you to manage your business, not your data. Implement SpatialRecord to get more done.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.spatial_record_utility_basic_post",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/spatial-tile/parcels/SpatialRecordUTBasic",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Spatial Record Utility Basic",
+      "description": "SpatialRecord is your single-source, parcel-level information solution that simplifies land record management providing you the right information to make critical decisions quickly and accurately. Moving at the speed of your business, you now have the ability to access location and property characteristic information exactly when you need it. It's time for you to manage your business, not your data. Implement SpatialRecord to get more done.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.spatial_record_utility_premium",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/spatial-tile/parcels/SpatialRecordUTPremium",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "apn": "{{input.apn}}",
+        "lat": "{{input.lat}}",
+        "lon": "{{input.lon}}",
+        "bbox": "{{input.bbox}}",
+        "city": "{{input.city}}",
+        "fips": "{{input.fips}}",
+        "unit": "{{input.unit}}",
+        "within": "{{input.within}}",
+        "address": "{{input.address}}",
+        "geometry": "{{input.geometry}}",
+        "pageSize": "{{input.page_size}}",
+        "pageNumber": "{{input.page_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Spatial Record Utility Premium",
+      "description": "SpatialRecord is your single-source, parcel-level information solution that simplifies land record management providing you the right information to make critical decisions quickly and accurately. Moving at the speed of your business, you now have the ability to access location and property characteristic information exactly when you need it. It's time for you to manage your business, not your data. Implement SpatialRecord to get more done.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.spatial_record_utility_premium_post",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/spatial-tile/parcels/SpatialRecordUTPremium",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Spatial Record Utility Premium",
+      "description": "SpatialRecord is your single-source, parcel-level information solution that simplifies land record management providing you the right information to make critical decisions quickly and accurately. Moving at the speed of your business, you now have the ability to access location and property characteristic information exactly when you need it. It's time for you to manage your business, not your data. Implement SpatialRecord to get more done.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.spatial_record_utility_pro",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/spatial-tile/parcels/SpatialRecordUTPro",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "apn": "{{input.apn}}",
+        "lat": "{{input.lat}}",
+        "lon": "{{input.lon}}",
+        "bbox": "{{input.bbox}}",
+        "city": "{{input.city}}",
+        "fips": "{{input.fips}}",
+        "unit": "{{input.unit}}",
+        "within": "{{input.within}}",
+        "address": "{{input.address}}",
+        "geometry": "{{input.geometry}}",
+        "pageSize": "{{input.page_size}}",
+        "pageNumber": "{{input.page_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Spatial Record Utility Pro",
+      "description": "SpatialRecord is your single-source, parcel-level information solution that simplifies land record management providing you the right information to make critical decisions quickly and accurately. Moving at the speed of your business, you now have the ability to access location and property characteristic information exactly when you need it. It's time for you to manage your business, not your data. Implement SpatialRecord to get more done.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.spatial_record_utility_pro_post",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/spatial-tile/parcels/SpatialRecordUTPro",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Spatial Record Utility Pro",
+      "description": "SpatialRecord is your single-source, parcel-level information solution that simplifies land record management providing you the right information to make critical decisions quickly and accurately. Moving at the speed of your business, you now have the ability to access location and property characteristic information exactly when you need it. It's time for you to manage your business, not your data. Implement SpatialRecord to get more done.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.visual_map",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/spatial-tile/map",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "lat": "{{input.lat}}",
+        "lon": "{{input.lon}}",
+        "bbox": "{{input.bbox}}",
+        "zoom": "{{input.zoom}}",
+        "width": "{{input.width}}",
+        "height": "{{input.height}}",
+        "layers": "{{input.layers}}",
+        "styles": "{{input.styles}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Visual Map.",
+      "description": "PNG map tiles with a transparent background are created according to image size in pixels, a latitude and longitude or lat/lon bounding box in decimal degrees, selected layer(s) and default styling.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.visual_map_bing",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/spatial-tile/tile/bing",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "layers": "{{input.layers}}",
+        "quadKey": "{{input.quad_key}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Visual Map Bing.",
+      "description": "PNG map tiles with a transparent background are created according to the Bing Maps API Quadkey, selected layer(s) and default styling.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.spatial_tile.visual_map_google",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/spatial-tile/tile/gmap",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "x": "{{input.x}}",
+        "y": "{{input.y}}",
+        "zoom": "{{input.zoom}}",
+        "layers": "{{input.layers}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Visual Map Google.",
+      "description": "PNG map tiles with a transparent background are created according to the Google Maps API X, Y, and Zoom values, selected layer(s) and default styling.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.hail_history",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/wvs-api/api/hail/history",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "end-date": "{{input.end_date}}",
+        "order-id": "{{input.order_id}}",
+        "client-id": "{{input.client_id}}",
+        "date-loss": "{{input.date_loss}}",
+        "geo-point": "{{input.geo_point}}",
+        "invoice-id": "{{input.invoice_id}}",
+        "loss-cause": "{{input.loss_cause}}",
+        "start-date": "{{input.start_date}}",
+        "return-type": "{{input.return_type}}",
+        "claim-number": "{{input.claim_number}}",
+        "insured-date": "{{input.insured_date}}",
+        "date-of-order": "{{input.date_of_order}}",
+        "dollar-amount": "{{input.dollar_amount}}",
+        "history-length": "{{input.history_length}}",
+        "property-owner": "{{input.property_owner}}",
+        "zip-of-insured": "{{input.zip_of_insured}}",
+        "city-of-insured": "{{input.city_of_insured}}",
+        "product-ordered": "{{input.product_ordered}}",
+        "size-resolution": "{{input.size_resolution}}",
+        "state-of-insured": "{{input.state_of_insured}}",
+        "adjuster-last-name": "{{input.adjuster_last_name}}",
+        "adjuster-first-name": "{{input.adjuster_first_name}}",
+        "placer-account-email": "{{input.placer_account_email}}",
+        "id-point-data-request": "{{input.id_point_data_request}}",
+        "street-address-of-insured": "{{input.street_address_of_insured}}",
+        "verification-report-number": "{{input.verification_report_number}}",
+        "min-hail-threshold-at-1-mile": "{{input.min_hail_threshold_at_1_mile}}",
+        "min-hail-threshold-at-3-mile": "{{input.min_hail_threshold_at_3_mile}}",
+        "min-hail-threshold-at-5-mile": "{{input.min_hail_threshold_at_5_mile}}",
+        "min-hail-threshold-at-location": "{{input.min_hail_threshold_at_location}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get hail history for a specific location.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.hail_history_at_location",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/wvs-api/api/hail/history",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Hail history at location",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.hail_map",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/wvs-api/api/hail/map",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "client-id": "{{input.client_id}}",
+        "region-id": "{{input.region_id}}",
+        "return-type": "{{input.return_type}}",
+        "convective-date": "{{input.convective_date}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get a single hail map",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.hail_maps",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/wvs-api/api/hail/maps",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "end-date": "{{input.end_date}}",
+        "client-id": "{{input.client_id}}",
+        "geo-point": "{{input.geo_point}}",
+        "start-date": "{{input.start_date}}",
+        "region-list": "{{input.region_list}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get available hail maps.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.hail_maps_per_user",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/wvs-api/api/hail/maps/user",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "username": "{{input.username}}",
+        "client-id": "{{input.client_id}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get hail maps for a specific user.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.hail_verify_history",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/wvs-api/api/hail/verify/history",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "claim-id": "{{input.claim_id}}",
+        "client-id": "{{input.client_id}}",
+        "date-loss": "{{input.date_loss}}",
+        "geo-point": "{{input.geo_point}}",
+        "return-type": "{{input.return_type}}",
+        "date-tolerance": "{{input.date_tolerance}}",
+        "min-hail-threshold-at-1-mile": "{{input.min_hail_threshold_at_1_mile}}",
+        "min-hail-threshold-at-3-mile": "{{input.min_hail_threshold_at_3_mile}}",
+        "min-hail-threshold-at-5-mile": "{{input.min_hail_threshold_at_5_mile}}",
+        "min-hail-threshold-at-location": "{{input.min_hail_threshold_at_location}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Verify hail history for a specific location.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.health_check",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/wvs-api/health-check",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get a health check.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.lightning_history",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/wvs-api/api/lightning/history",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "end-date": "{{input.end_date}}",
+        "order-id": "{{input.order_id}}",
+        "client-id": "{{input.client_id}}",
+        "date-loss": "{{input.date_loss}}",
+        "geo-point": "{{input.geo_point}}",
+        "invoice-id": "{{input.invoice_id}}",
+        "loss-cause": "{{input.loss_cause}}",
+        "loss-value": "{{input.loss_value}}",
+        "start-date": "{{input.start_date}}",
+        "return-type": "{{input.return_type}}",
+        "claim-number": "{{input.claim_number}}",
+        "insured-date": "{{input.insured_date}}",
+        "date-of-order": "{{input.date_of_order}}",
+        "dollar-amount": "{{input.dollar_amount}}",
+        "search-radius": "{{input.search_radius}}",
+        "cloud to cloud": "{{input.cloud_to_cloud}}",
+        "property-owner": "{{input.property_owner}}",
+        "tall-structure": "{{input.tall_structure}}",
+        "zip-of-insured": "{{input.zip_of_insured}}",
+        "city-of-insured": "{{input.city_of_insured}}",
+        "product-ordered": "{{input.product_ordered}}",
+        "state-of-insured": "{{input.state_of_insured}}",
+        "adjuster-last-name": "{{input.adjuster_last_name}}",
+        "confidence-ellipse": "{{input.confidence_ellipse}}",
+        "adjuster-first-name": "{{input.adjuster_first_name}}",
+        "placer-account-email": "{{input.placer_account_email}}",
+        "street-address-of-insured": "{{input.street_address_of_insured}}",
+        "verification-report-number": "{{input.verification_report_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get lightning history for a specific location",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.lightning_history_at_location",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/wvs-api/api/lightning/history",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Lightning history at location",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.tornado_map",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/wvs-api/api/tornado/map",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "client-id": "{{input.client_id}}",
+        "region-id": "{{input.region_id}}",
+        "return-type": "{{input.return_type}}",
+        "convective-date": "{{input.convective_date}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get a tornado map.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.tornado_maps",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/wvs-api/api/tornado/maps",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "end-date": "{{input.end_date}}",
+        "client-id": "{{input.client_id}}",
+        "geo-point": "{{input.geo_point}}",
+        "start-date": "{{input.start_date}}",
+        "region-list": "{{input.region_list}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get available tornado maps.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.wind_history",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/wvs-api/api/wind/history",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "end-date": "{{input.end_date}}",
+        "order-id": "{{input.order_id}}",
+        "client-id": "{{input.client_id}}",
+        "date-loss": "{{input.date_loss}}",
+        "geo-point": "{{input.geo_point}}",
+        "invoice-id": "{{input.invoice_id}}",
+        "loss-cause": "{{input.loss_cause}}",
+        "start-date": "{{input.start_date}}",
+        "return-type": "{{input.return_type}}",
+        "claim-number": "{{input.claim_number}}",
+        "insured-date": "{{input.insured_date}}",
+        "date-of-order": "{{input.date_of_order}}",
+        "dollar-amount": "{{input.dollar_amount}}",
+        "history-length": "{{input.history_length}}",
+        "property-owner": "{{input.property_owner}}",
+        "zip-of-insured": "{{input.zip_of_insured}}",
+        "city-of-insured": "{{input.city_of_insured}}",
+        "product-ordered": "{{input.product_ordered}}",
+        "state-of-insured": "{{input.state_of_insured}}",
+        "adjuster-last-name": "{{input.adjuster_last_name}}",
+        "adjuster-first-name": "{{input.adjuster_first_name}}",
+        "placer-account-email": "{{input.placer_account_email}}",
+        "id-point-data-request": "{{input.id_point_data_request}}",
+        "street-address-of-insured": "{{input.street_address_of_insured}}",
+        "verification-report-number": "{{input.verification_report_number}}",
+        "min-wind-threshold-at-1-mile": "{{input.min_wind_threshold_at_1_mile}}",
+        "min-wind-threshold-at-3-mile": "{{input.min_wind_threshold_at_3_mile}}",
+        "min-wind-threshold-at-5-mile": "{{input.min_wind_threshold_at_5_mile}}",
+        "min-wind-threshold-at-location": "{{input.min_wind_threshold_at_location}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get wind history at location.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.wind_history_at_location",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/wvs-api/api/wind/history",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Wind history at location",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.wind_map",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/wvs-api/api/wind/map",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "client-id": "{{input.client_id}}",
+        "region-id": "{{input.region_id}}",
+        "return-type": "{{input.return_type}}",
+        "convective-date": "{{input.convective_date}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get a single wind map.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.wind_maps",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/wvs-api/api/wind/maps",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "end-date": "{{input.end_date}}",
+        "client-id": "{{input.client_id}}",
+        "geo-point": "{{input.geo_point}}",
+        "start-date": "{{input.start_date}}",
+        "region-list": "{{input.region_list}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get available wind maps.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.wvs.wind_maps_per_user",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/wvs-api/api/wind/maps/user",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "username": "{{input.username}}",
+        "client-id": "{{input.client_id}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get wind maps for a specific user.",
+      "description": null,
+      "status": "draft"
+    }
+  ]
+}

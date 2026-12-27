@@ -1,0 +1,184 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "experian-hazardhub",
+    "display_name": "Experian HazardHub",
+    "description": "HazardHub property hazard scores (flood, wildfire, wind, crime, fire-station distance) by address. Sandbox host; needs an Experian contract.",
+    "base_url": "https://sandbox-us-api.experian.com/businessinformation/hazardhub",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [
+      "us-api.experian.com"
+    ],
+    "enabled": false,
+    "icon": "experian",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "auto"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "experian.hazardhub.enhancedproperty",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/enhancedproperty",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "HazardHub Enhanced Property",
+      "description": "<p>With the <strong>HazardHub Enhanced Property API</strong>, you can retrieve information on the property by specifying either the address or a latitude/longitude. If both the address and lat/lng are provided, the system will use lat/lng by default.</p> <p>Address request:</p> <ul> <li>\"street\", \"city\", \"state\", \"zip\", \"subcode\" - Required</li> <li>\"comments\" - Optional</li> <li>\"lat\", \"lng\" - Not required</li> </ul> <p>Latitude/longitude request:</p> <ul> <li>\"lat\", \"lng\", \"subcode\" - Required</li> <li>\"comments\" - Optional</li> <li>\"street\", \"city\", \"state\", \"zip\" - Not required</li> </ul>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.hazardhub.permits",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/permits",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Permits",
+      "description": "The task of gathering permit data is complex, as there are zero existing standards for the publishing of permit data. The Permits API creates a consistent data framework that is easily and instantly available.",
+      "status": "draft"
+    },
+    {
+      "name": "experian.hazardhub.replacementcost",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/replacementcost",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Replacement Cost",
+      "description": "The HazardHub Replacement Cost API provides an estimate of the amount needed to replace an existing property structure, recognizing and applying the difference between residential and commercial properties.",
+      "status": "draft"
+    },
+    {
+      "name": "experian.hazardhub.riskenhancedproperty",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/riskenhancedproperty",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "HazardHub Risk & Enhanced Property",
+      "description": "<p>With the <strong>HazardHub Risks and Enhanced Property API</strong>, you can retrieve both data sets by specifying either the address or a latitude/longitude. If both the address and lat/lng are provided, the system will use lat/lng by default.</p> <p>Address request:</p> <ul> <li>\"street\", \"city\", \"state\", \"zip\", \"subcode\" - Required</li> <li>\"comments\" - Optional</li> <li>\"lat\", \"lng\" - Not required</li> </ul> <p>Latitude/longitude request:</p> <ul> <li>\"lat\", \"lng\", \"subcode\" - Required</li> <li>\"comments\" - Optional</li> <li>\"street\", \"city\", \"state\", \"zip\" - Not required</li> </ul>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.hazardhub.riskenhancedpropertyreplacementcost",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/riskenhancedpropertyreplacementcost",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Risk Enhanced Property Replacement Cost",
+      "description": "Returns HazardHub Risks, Enhanced Property Data, and Replacement Cost data in a single API call",
+      "status": "draft"
+    },
+    {
+      "name": "experian.hazardhub.risks",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/risks",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "HazardHub Risks",
+      "description": "<p>With the <strong>HazardHub Risks API</strong>, you can retrieve location risk data attributes and score cards by specifying either the address or a latitude/longitude. If both the address and lat/lng are provided, the system will use lat/lng by default.</p> <p>Address request:</p> <ul> <li>\"street\", \"city\", \"state\", \"zip\", \"subcode\" - Required</li> <li>\"comments\" - Optional</li> <li>\"lat\", \"lng\" - Not required</li> </ul> <p>Latitude/longitude request:</p> <ul> <li>\"lat\", \"lng\", \"subcode\" - Required</li> <li>\"comments\" - Optional</li> <li>\"street\", \"city\", \"state\", \"zip\" - Not required</li> </ul>",
+      "status": "draft"
+    }
+  ]
+}

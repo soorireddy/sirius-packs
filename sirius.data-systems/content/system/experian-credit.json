@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "experian-credit",
+    "display_name": "Experian Credit Profile",
+    "description": "Experian consumer credit reports and scores (used for credit-based insurance scores). Sandbox host; needs an Experian contract and FCRA permissible purpose.",
+    "base_url": "https://sandbox-us-api.experian.com/consumerservices/credit-profile",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [
+      "us-api.experian.com"
+    ],
+    "enabled": false,
+    "icon": "experian",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "auto"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "experian.credit.automotive_credit_profile_data",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/automotive-credit",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "{{input.accept}}",
+        "Content-Type": "{{input.content_type}}",
+        "clientReferenceId": "{{input.client_reference_id}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Automotive Credit Profile",
+      "description": "The Automotive Profile Summary is geared toward helping automotive lenders' and dealers' credit decisions. This feature is available on Experian's Credit Profile and provides a fast at-a-glance analysis of a consumers automotive finance history. <br><br> We are providing 10 test cases for client testing under \"Examples\" button below which include first 5 positive test cases and rest 5 negative test cases. Eg: Success_1, Failure_Invalid surname etc.",
+      "status": "draft"
+    },
+    {
+      "name": "experian.credit.connct_check_credit_profile_data",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/connect-check",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "{{input.accept}}",
+        "Content-Type": "{{input.content_type}}",
+        "clientReferenceId": "{{input.client_reference_id}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Connect Check Credit Profile",
+      "description": "Connect Check is a custom verification process designed specifically to assist the utility, telecommunication and cable industries detect fraud and minimize risk exposure at the time of a service request. Connect Check is focused on the top 100 regulated utility and telecommunications companies that are obligated to \"serve all who apply.\" However, Connect Check can also be a valuable tool for smaller market segments. With Connect Check, service representatives, regardless of their level of credit training, can make immediate and informed service decisions while the applicant is still on the line. <br><br> We are providing 10 test cases for client testing under \"Examples\" button below which include first 5 positive test cases and rest 5 negative test cases. Eg: Success_1, Failure_Invalid surname etc.",
+      "status": "draft"
+    },
+    {
+      "name": "experian.credit.credit_reports",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v2/credit-report",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "{{input.accept}}",
+        "Content-Type": "{{input.content_type}}",
+        "clientReferenceId": "{{input.client_reference_id}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Credit Report",
+      "description": "Retrieves a credit profile with scores and addons requested. This is CR API Version 2.<br><br> We are providing 18 test cases for client testing under \"Examples\" button below which include first 13 positive test cases and rest 5 negative test cases. Eg: Success_1, Failure_Invalid surname etc.",
+      "status": "draft"
+    },
+    {
+      "name": "experian.credit.employment_insight_data",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/employment-insight",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "{{input.accept}}",
+        "Content-Type": "{{input.content_type}}",
+        "clientReferenceId": "{{input.client_reference_id}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Employment Insight",
+      "description": "Employment Insight, a slightly modified version of the Experian Credit Profile report, contains consumer identification, employment history, and credit information used to substantiate information during the hiring or promotion process. As a verification tool, it is used to spot inconsistencies in address and employment information, confirm Social Security numbers, and reveal other names used. Credit information provided may provide insight on an applicant's responsibility toward his/her obligations. <br><br> We are providing 10 test cases for client testing under \"Examples\" button below which include first 5 positive test cases and rest 5 negative test cases. Eg: Success_1, Failure_Invalid surname etc.",
+      "status": "draft"
+    },
+    {
+      "name": "experian.credit.healthcare_credit_profile_data",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/healthcare-credit-profile",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "{{input.accept}}",
+        "Content-Type": "{{input.content_type}}",
+        "clientReferenceId": "{{input.client_reference_id}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Healthcare Credit Profile",
+      "description": "The Healthcare Profile is a credit profile report designed specifically for the healthcare industry. It consists of a standard credit report in which unused fields are suppressed plus an optional Healthcare Summary segment. <br><br> We are providing 10 test cases for client testing under \"Examples\" button below which include first 5 positive test cases and rest 5 negative test cases. Eg: Success_1, Failure_Invalid surname etc.",
+      "status": "draft"
+    },
+    {
+      "name": "experian.credit.tecconnct_credit_profile_data",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/tec-connect-credit",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "{{input.accept}}",
+        "Content-Type": "{{input.content_type}}",
+        "clientReferenceId": "{{input.client_reference_id}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "TEC Connect Credit Profile",
+      "description": "TEC Connect is designed to evaluate consumer risk within the telecommunications, energy and cable (TEC) space. An empirically-driven, statistically sound risk prediction model, TEC Connect leverages a consumer's actual service payment history, predicting the likelihood of serious delinquent/derogatory behavior over the next 12 months. Utilizing the latest data assets and Experian's best-in-class analytics, TEC Connect empowers lenders to set security deposits, grant firm credit offers and even pre-screen profitable consumers before the competition. TEC Connect even enables lenders to rank-order consumers by their potential risk for seriously derogatory behavior. <br><br> We are providing 10 test cases for client testing under \"Examples\" button below which include first 5 positive test cases and rest 5 negative test cases. Eg: Success_1, Failure_Invalid surname etc.",
+      "status": "draft"
+    }
+  ]
+}

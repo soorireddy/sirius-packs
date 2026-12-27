@@ -1,0 +1,282 @@
+{
+  "format": 1,
+  "connector": {
+    "name": "ofac",
+    "display_name": "OFAC Sanctions List Service",
+    "description": "US Treasury OFAC sanctions lists (public, no key): the SDN and Consolidated lists as file downloads, refreshed daily by the Sanctions list daily sync flow.",
+    "base_url": "https://sanctionslistservice.ofac.treas.gov/api",
+    "default_headers": {
+      "Accept": "text/csv"
+    },
+    "timeout_ms": 120000,
+    "allowed_hosts": [
+      "wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com"
+    ],
+    "enabled": true,
+    "icon": "ofac",
+    "access": "free",
+    "lines_of_business": [
+      "personal",
+      "commercial",
+      "life"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "ofac.consolidated_csv",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/PublicationPreview/exports/CONSOLIDATED.CSV",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "*/*"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 120000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "response_mode": "file",
+      "display_name": "Consolidated sanctions list (CSV)",
+      "description": "All non-SDN OFAC sanctions lists as CSV, stored as a file.",
+      "status": "published"
+    },
+    {
+      "name": "ofac.consolidated_pip",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/PublicationPreview/exports/CONSOLIDATED.PIP",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Consolidated sanctions list (pipe-delimited)",
+      "description": "All non-SDN OFAC sanctions lists as a pipe-delimited text file.",
+      "status": "draft"
+    },
+    {
+      "name": "ofac.consolidated_xml",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/PublicationPreview/exports/CONSOLIDATED.XML",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "*/*"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 120000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "response_mode": "file",
+      "display_name": "Consolidated sanctions list (XML)",
+      "description": "All non-SDN OFAC sanctions lists (SSI, FSE, NS-MBS, CAPTA and others) in XML, stored as a file.",
+      "status": "published"
+    },
+    {
+      "name": "ofac.sdn_advanced_xml",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/PublicationPreview/exports/SDN_ADVANCED.XML",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "SDN sanctions list (advanced XML)",
+      "description": "SDN list in the UN-standard advanced XML format, with full identity, document and relationship detail.",
+      "status": "draft"
+    },
+    {
+      "name": "ofac.sdn_comments_csv",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/PublicationPreview/exports/SDN_COMMENTS.CSV",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "SDN remarks overflow (CSV)",
+      "description": "Overflow remarks for SDN entries whose remarks exceed the main CSV field length.",
+      "status": "draft"
+    },
+    {
+      "name": "ofac.sdn_csv",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/PublicationPreview/exports/SDN.CSV",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "*/*"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 120000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "response_mode": "file",
+      "display_name": "SDN sanctions list (CSV)",
+      "description": "Specially Designated Nationals list as CSV, stored as a file.",
+      "status": "published"
+    },
+    {
+      "name": "ofac.sdn_enhanced_xml",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/PublicationPreview/exports/SDN_ENHANCED.XML",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "SDN sanctions list (enhanced XML)",
+      "description": "SDN list in OFAC's enhanced XML format with structured features and relationships.",
+      "status": "draft"
+    },
+    {
+      "name": "ofac.sdn_pip",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/PublicationPreview/exports/SDN.PIP",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "SDN sanctions list (pipe-delimited)",
+      "description": "SDN list as a pipe-delimited text file.",
+      "status": "draft"
+    },
+    {
+      "name": "ofac.sdn_xml",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/PublicationPreview/exports/SDN.XML",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "*/*"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 120000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "response_mode": "file",
+      "display_name": "SDN sanctions list (XML)",
+      "description": "Specially Designated Nationals list in OFAC's XML format, stored as a file (about 30 MB); the download redirects to a signed link.",
+      "status": "published"
+    },
+    {
+      "name": "ofac.sdn_xml_zip",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/PublicationPreview/exports/SDN_XML.ZIP",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "SDN sanctions list (zipped XML)",
+      "description": "Compressed SDN XML file for faster downloads.",
+      "status": "draft"
+    }
+  ]
+}

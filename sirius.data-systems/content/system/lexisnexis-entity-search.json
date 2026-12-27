@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "lexisnexis-entity-search",
+    "display_name": "Nexis Entity Search",
+    "description": "Nexis Entity Search API: due-diligence search on people and companies across news, sanctions, PEP and watchlists, with downloads. OAuth 2.0 client credentials from LexisNexis (contract required).",
+    "base_url": "https://api.metabase.lexisnexis.com/api/v1/diligence",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "lexisnexis",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "commercial",
+      "auto",
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "lexisnexis.entity.search.get_download",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/download",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "downloadId": "{{input.download_id}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Download Report",
+      "description": "Download a report based on a previous search query",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.entity.search.get_search",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/search",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "sort": "{{input.sort}}",
+        "category": "{{input.category}}",
+        "pageSize": "{{input.page_size}}",
+        "dateRange": "{{input.date_range}}",
+        "proximity": "{{input.proximity}}",
+        "pageNumber": "{{input.page_number}}",
+        "searchQuery": "{{input.search_query}}",
+        "downloadFormat": "{{input.download_format}}",
+        "personMentions": "{{input.person_mentions}}",
+        "companyMentions": "{{input.company_mentions}}",
+        "contentLanguage": "{{input.content_language}}",
+        "searchQueryType": "{{input.search_query_type}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Search Diligence content",
+      "description": "Search over all content within Diligence",
+      "status": "draft"
+    }
+  ]
+}

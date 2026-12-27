@@ -1,0 +1,378 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "lexisnexis-protege",
+    "display_name": "LexisNexis Protégé Commercial",
+    "description": "LexisNexis Protégé Commercial API: generative AI legal assistant over LexisNexis content (questions, conversations, documents). OAuth 2.0 client credentials from LexisNexis (contract required).",
+    "base_url": "https://services-api.lexisnexis.com/v1",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "lexisnexis",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "commercial",
+      "auto",
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "lexisnexis.protege.create_chat_session",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ProtegeAsk",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "To create a new chat session in Protege® Commercial API.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.protege.delete_chat_by_message_id",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/ProtegeAsk/{{input.session_id}}/Message/{{input.message_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Delete a specific message within a session.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.protege.delete_chat_by_session_id",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/ProtegeGenAi/{{input.session_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Delete a specific chat session by SessionId.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.protege.get_all_chat_sessions",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/ProtegeGenAi",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "To retrieve all the chat sessions in Protege® Commercial Generative AI API.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.protege.get_chat_by_message_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/ProtegeGenAi/{{input.session_id}}/Message/{{input.message_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retrieve a specific message from a chat session.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.protege.get_chat_by_session_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/ProtegeGenAi/{{input.session_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retrieve a specific chat session by sessionId.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.protege.get_related_materials_list_by_message_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/ProtegeAsk/Message/{{input.message_id}}/ContentTypeCount",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "To retrieve the Related Materials Content Type list along with count for the given chat messageId.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.protege.get_selected_content_type_response_by_message_id_and_content",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/ProtegeAsk/Message/{{input.message_id}}/ContentType/{{input.content_type}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "To retrieve the Content Type search results for the given chat messageId and selected content type.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.protege.initiate_fifty_state_survey",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ProtegeLargeResponse",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "To initiate a new 50-State survey in Protege® Commercial API.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.protege.initiate_protege_gen_ai",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ProtegeGenAi",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Protege Generative AI is a streaming api designed to help legal professionals automate and accelerate tasks like researc",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.protege.multi_turn_chat_session",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ProtegeAsk/{{input.session_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "To create multi-turn conversations using existing session context in Protege® Commercial API.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.protege.multi_turn_fifty_state_survey",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ProtegeLargeResponse/{{input.session_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "To initiate multi-turn conversation in new 50-State survey in Protege® Commercial API.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.protege.multi_turn_protege_gen_ai",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ProtegeGenAi/{{input.session_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "To create multi-turn conversations using existing session context in Protege® Commercial Generative AI API.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.protege.retry_fifty_state_survey_message",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/ProtegeLargeResponse/{{input.session_id}}/Message/{{input.message_id}}/retry",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retry a failed specific 50 state survey message for a chat session.",
+      "description": null,
+      "status": "draft"
+    }
+  ]
+}

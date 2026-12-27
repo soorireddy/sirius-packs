@@ -1,0 +1,136 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "experian-validation",
+    "display_name": "Experian Validation (Aperture)",
+    "description": "Experian Aperture contact validation: address, email and phone checks. Needs an Experian Aperture token.",
+    "base_url": "https://api.experianaperture.io",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "experian",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "auto"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "experian.address.get_address_format_v1_global_address_key",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/address/format/v1/{{input.global_address_key}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json",
+        "Add-Metadata": "{{input.add_metadata}}",
+        "Reference-Id": "{{input.reference_id}}",
+        "Add-Components": "{{input.add_components}}",
+        "Timeout-Seconds": "{{input.timeout_seconds}}"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Gets a final address.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "experian.address.post_address_search_v1",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/address/search/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "Reference-Id": "{{input.reference_id}}",
+        "Timeout-Seconds": "{{input.timeout_seconds}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Posts a partial address to the service to be completed.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "experian.email.post_email_validation_v1",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/email/validation/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "Reference-Id": "{{input.reference_id}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Submits an email address to the service to be validated and returns the result of the validation.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "experian.phone.post_phone_validation_v2",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/phone/validation/v2",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "Add-Metadata": "{{input.add_metadata}}",
+        "Reference-Id": "{{input.reference_id}}",
+        "Timeout-Seconds": "{{input.timeout_seconds}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Submits a phone number to the service to be validated and returns the result of the validation.",
+      "description": null,
+      "status": "draft"
+    }
+  ]
+}

@@ -1,0 +1,2978 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "verisk",
+    "display_name": "Verisk UnderWriting",
+    "description": "Verisk (ISO) UnderWriting API: A-PLUS auto and property claims, Coverage Verifier, LightSpeed prefill, LOCATION property reports (PPC, FireLine, distance to coast, hail, crime, territories), geocoding, MVR, RISK:check, mileage, TrueVIN, VINMASTER, Risk Analyzer, Electronic Rating Content and stat plan validation. OAuth 2.0 bearer from the Verisk Security Token Service (contract required).",
+    "base_url": "https://gateway.verisk.com",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "verisk",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "commercial",
+      "property",
+      "auto"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "verisk.actual_distance_to_coast_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/actualdistancetocoast/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Actual Distance To Coast (Commercial Lines)",
+      "description": "This product returns the Actual Distance to Coast report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.actual_distance_to_coast_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/actualdistancetocoast/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Actual Distance To Coast (Personal Lines)",
+      "description": "This product returns the Actual Distance to Coast report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.air_catastrophe_hazard_hurricane_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/hurricane/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "AIR Catastrophe Hazard Hurricane (Personal Lines)",
+      "description": "This product returns the AIR Catastrophe Hazard Hurricane report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.aplus_auto_report_cap",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/aplusauto/cap/v4",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "A-PLUS Auto Report Cap",
+      "description": "A-PLUS™ Auto Loss History Reports provide objective and comprehensive data insurance carriers need to assess risk and set pricing accurately.This data helps make the quote process faster, easier, and more profitable. Each report provides up to five years of rich loss history information on all auto loss and coverage types.The report also provides information about previous claims filed by the pote",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.aplus_auto_report_cap_with_claims",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/aplusauto/capwithclaims/v4",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "A-PLUS Auto Report Cap With Claims",
+      "description": "A-PLUS™ Auto Loss History Reports provide objective and comprehensive data insurance carriers need to assess risk and set pricing accurately.This data helps make the quote process faster, easier, and more profitable. Each report provides up to five years of rich loss history information on all auto loss and coverage types.The report also provides information about previous claims filed by the pote",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.aplus_auto_report_claims",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/aplusauto/claims/v4",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "A-PLUS Auto Report Claims",
+      "description": "A-PLUS™ Auto Loss History Reports provide objective and comprehensive data insurance carriers need to assess risk and set pricing accurately.This data helps make the quote process faster, easier, and more profitable. Each report provides up to five years of rich loss history information on all auto loss and coverage types.The report also provides information about previous claims filed by the pote",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.aplus_property_report_cap",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/aplusproperty/cap/v4",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "A-PLUS Property Report Cap",
+      "description": "A-PLUS serves the needs of both personal and commercial underwriters. Search requests initiate thorough searches of the database. Matching claims are returned based on the information entered by the company in their search requests. By providing as much search data as possible, companies are assured of maximizing the match potential of A-PLUS. A-PLUS will automatically perform all searches possibl",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.aplus_property_report_cap_with_claims",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/aplusproperty/capwithclaims/v4",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "A-PLUS Property Report Cap With Claims",
+      "description": "A-PLUS serves the needs of both personal and commercial underwriters. Search requests initiate thorough searches of the database. Matching claims are returned based on the information entered by the company in their search requests. By providing as much search data as possible, companies are assured of maximizing the match potential of A-PLUS. A-PLUS will automatically perform all searches possibl",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.aplus_property_report_claims",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/aplusproperty/claims/v4",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "A-PLUS Property Report Claims",
+      "description": "A-PLUS serves the needs of both personal and commercial underwriters. Search requests initiate thorough searches of the database. Matching claims are returned based on the information entered by the company in their search requests. By providing as much search data as possible, companies are assured of maximizing the match potential of A-PLUS. A-PLUS will automatically perform all searches possibl",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.bcegs_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/buildingcodeeffectivenessgradingschedule/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Building Code Effectiveness Grading Schedule (Commercial Lines)",
+      "description": "LOCATION Building Code Information service determines the correct Building Code Effectiveness Grading Schedule (BCEGS™) code for a location and the year in which the corresponding BCEGS classification became effective. BCEGS assesses the building codes in effect in a particular community and how well the community enforces its building code.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.bcegs_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/buildingcodeeffectivenessgradingschedule/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Building Code Effectiveness Grading Schedule (Personal Lines)",
+      "description": "LOCATION Building Code Information service determines the correct Building Code Effectiveness Grading Schedule (BCEGS™) code for a location and the year in which the corresponding BCEGS classification became effective. BCEGS assesses the building codes in effect in a particular community and how well the community enforces its building code.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.bins_api",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/buildingstructure/geocode/bins/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "BINS API",
+      "description": "Building Identification Numbering System The BINS Address Search receives an address as input and returns the campus, site, building and unit information for that address. Data elements returned include BINS ID, address, land use and occupancy information. The BINS ID Lookup receives a BINS ID and returns the address and campus, site, building and unit information associated with the BINS ID.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.california_brush_fire_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/californiabrushfire/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "California Brush Fire (Commercial Lines)",
+      "description": "This product returns the California Brush Fire report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.california_brush_fire_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/californiabrushfire/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "California Brush Fire (Personal Lines)",
+      "description": "This product returns the California Brush Fire report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.california_doi_earthquake_zone_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/californiaearthquakezone/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "California DOI Earthquake Zone (Commercial Lines)",
+      "description": "This product returns the California DOI Earthquake Zone report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.california_doi_earthquake_zone_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/californiaearthquakezone/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "California DOI Earthquake Zone (Personal Lines)",
+      "description": "This product returns the California DOI Earthquake Zone report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.citizens_territory_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/citizensterritory/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Citizens Territory (Personal Lines)",
+      "description": "This service returns PLA territory code for Citizens Property Insurance Corporation. Citizens is an insurer created by the Florida legislature to serve the needs of Florida homeowners who cannot find coverage in the open, private insurance market.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.coverage_verifier_report",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/coverageverifier/auto/policies/v7",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Coverage Verifier Report",
+      "description": "Coverage Verifier Underwriting Reports include many of the key criteria that underwriters use when making decisions. The reports provide a detailed transactional history of the applicants’ current and previous policies for the past five years — information the carrier needs to verify coverage statements. The report helps the carrier understand when a potential insured added drivers or vehicles, ha",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.crime_abbr_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/crime/abbreviated/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Crime Abbreviated (Commercial Lines)",
+      "description": "Crime service enables you to identify the potential risk of personal and commercial crimes for specific addresses anywhere in the United States. The abbreviated format provides the past, current, and projected CAP Index score.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.crime_abbr_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/crime/abbreviated/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Crime Abbreviated (Personal Lines)",
+      "description": "Crime service enables you to identify the potential risk of personal and commercial crimes for specific addresses anywhere in the United States. The abbreviated format provides the past, current, and projected CAP Index score.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.crime_detail_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/crime/detail/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Crime Detailed (Commercial Lines)",
+      "description": "Crime service enables you to identify the potential risk of personal and commercial crimes for specific addresses anywhere in the United States. The reports reflect past, current, and projected crime indices. The detailed format includes specific ratings for each crime category.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.crime_detail_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/crime/detail/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Crime Detailed (Personal Lines)",
+      "description": "Crime service enables you to identify the potential risk of personal and commercial crimes for specific addresses anywhere in the United States. The reports reflect past, current, and projected crime indices. The detailed format includes specific ratings for each crime category.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.cv_popi",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/coverageverifier/auto/proofofpriorinsurance/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "CV POPI",
+      "description": "CV POPI returns the report with inforce and lapse indicator flags only.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.distance_to_coast",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/distancetocoast/personal/v2",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Distance To Coast",
+      "description": "This product returns distance to coast information for property addresses in 30 coastal states. See the LOCATION Distance to Coast - Product Description document (available from PLUWClientServices@verisk.com or your Account Manager) for more details.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.distance_to_coast_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/distancetocoast/commercial/v2",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Distance To Coast (Commercial Lines)",
+      "description": "This product returns distance to coast information for property addresses in 30 coastal states. See the LOCATION Distance to Coast - Product Description document (available from PLUWClientServices@verisk.com or your Account Manager) for more details.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.electronic_rating_content_ratebook_content",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/rating/electronicratingcontent/ratebook/content/v1",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Electronic Rating Content Ratebook Content",
+      "description": "With the Electronic Rating Content™ Ratebook Content API, you can easily keep up with the numerous, but necessary changes Insurance Services Office, Inc. (ISO) makes to its advisory loss costs, rules, and forms. It will significantly reduce the time and effort needed to analyze ISO Circular changes, so you can focus more on the business impact of the changes than on the manual interpretation of th",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.electronic_rating_content_ratebook_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/electronicratingcontent/ratebook/search/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Electronic Rating Content Ratebook Search",
+      "description": "With the Electronic Rating Content™ Ratebook Search API, you can easily keep up with the numerous, but necessary changes Insurance Services Office, Inc. (ISO) makes to its advisory loss costs, rules, and forms. It will significantly reduce the time and effort needed to analyze ISO Circular changes, so you can focus more on the business impact of the changes than on the manual interpretation of the",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.feppc_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/publicprotectionclass/commercial/futureeffective/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Future Effective PPC (Commercial Lines)",
+      "description": "The Future Effective PPC (FEPPC) service provides the future Public Protection Classification code for addresses located in fire protection areas that may experience a change within the next three months.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.feppc_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/publicprotectionclass/personal/futureeffective/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Future Effective PPC (Personal Lines)",
+      "description": "The Future Effective PPC (FEPPC) service provides the future Public Protection Classification code for addresses located in fire protection areas that may experience a change within the next three months.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.fireline_expanded_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/fireline/expanded/commercial/v2",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "FireLine Expanded (Commercial Lines)",
+      "description": "This product returns the FireLine Expanded report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.fireline_expanded_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/fireline/expanded/personal/v2",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "FireLine Expanded (Personal Lines)",
+      "description": "This product returns the FireLine Expanded report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.fireline_shz_with_map_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/fireline/specialhazards/detail/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "FireLine with Special Hazard Zones (with Map) (Commercial Lines)",
+      "description": "FireLine with Special Hazard Zones service provides information on the three critical wildfire risk factors (fuel, slope, and road access), the corresponding Wildfire Hazard Score and a Wildfire Hazard Assessment, as well as the Special Hazard Zone. The information will help you accurately determine a location’s wildfire exposure.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.fireline_shz_with_map_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/fireline/specialhazards/detail/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "FireLine with Special Hazard Zones (with Map) (Personal Lines)",
+      "description": "FireLine with Special Hazard Zones service provides information on the three critical wildfire risk factors (fuel, slope, and road access), the corresponding Wildfire Hazard Score and a Wildfire Hazard Assessment, as well as the Special Hazard Zone. The information will help you accurately determine a location’s wildfire exposure.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.fireline_shz_without_map_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/fireline/specialhazards/abbreviated/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "FireLine with Special Hazard Zones (no Map) (Commercial Lines)",
+      "description": "FireLine with Special Hazard Zones service provides information on the three critical wildfire risk factors (fuel, slope, and road access), the corresponding Wildfire Hazard Score and a Wildfire Hazard Assessment, as well as the Special Hazard Zone. The information will help you accurately determine a location’s wildfire exposure.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.fireline_shz_without_map_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/fireline/specialhazards/abbreviated/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "FireLine with Special Hazard Zones (no Map) (Personal Lines)",
+      "description": "FireLine with Special Hazard Zones service provides information on the three critical wildfire risk factors (fuel, slope, and road access), the corresponding Wildfire Hazard Score and a Wildfire Hazard Assessment, as well as the Special Hazard Zone. The information will help you accurately determine a location’s wildfire exposure.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.fireline_with_map_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/fireline/detail/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "FireLine with Map (Commercial Lines)",
+      "description": "FireLine service provides information on the three critical wildfire risk factors (fuel, slope, and road access), as well as the corresponding Wildfire Hazard Score and a Wildfire Hazard Assessment. The information will help you accurately determine a location’s wildfire exposure.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.fireline_with_map_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/fireline/detail/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "FireLine with Map (Personal Lines)",
+      "description": "FireLine service provides information on the three critical wildfire risk factors (fuel, slope, and road access), as well as the corresponding Wildfire Hazard Score and a Wildfire Hazard Assessment. The information will help you accurately determine a location’s wildfire exposure.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.fireline_without_map_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/fireline/abbreviated/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "FireLine without Map (Commercial Lines)",
+      "description": "FireLine service provides information on the three critical wildfire risk factors (fuel, slope, and road access), as well as the corresponding Wildfire Hazard Score and a Wildfire Hazard Assessment. The information will help you accurately determine a location’s wildfire exposure.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.fireline_without_map_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/fireline/abbreviated/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "FireLine without Map (Personal Lines)",
+      "description": "FireLine service provides information on the three critical wildfire risk factors (fuel, slope, and road access), as well as the corresponding Wildfire Hazard Score and a Wildfire Hazard Assessment. The information will help you accurately determine a location’s wildfire exposure.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.firewise_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/firewise/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Firewise (Commercial Lines)",
+      "description": "This product returns the Firewise report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.firewise_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/firewise/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Firewise (Personal Lines)",
+      "description": "This product returns the Firewise report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.floodassist_guaranteed_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/floodassist/commercial/guaranteed/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "FloodAssist Guaranteed (Commercial Lines)",
+      "description": "This product returns the FloodAssist Guaranteed report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.floodassist_guaranteed_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/floodassist/personal/guaranteed/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "FloodAssist Guaranteed (Personal Lines)",
+      "description": "This product returns the FloodAssist Guaranteed report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.floodassist_nonguaranteed_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/floodassist/personal/nonguaranteed/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "FloodAssist NonGuaranteed (Personal Lines)",
+      "description": "This product returns the FloodAssist NonGuaranteed report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.geocode_accuracy_check",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/buildingstructure/geocode/accuracycheck/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Geocode Accuracy Check",
+      "description": "Returns distance between user-provided geocode for a property with that from Verisk. Distance could fall in three categories: 0-35 meters 35.1-100 meters Over 100 meters",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.geopin",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/buildingstructure/geocode/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "GeoPin",
+      "description": "GeoPin returns latitude and longitude of the property.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.groupii_territory_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/groupiiterritory/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ISO Group II Territory (Commercial Lines)",
+      "description": "This service returns the ISO Basic Group II Territory for the address.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.hail_damage_score_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/haildamagescore/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Hail Damage Score (Commercial Lines)",
+      "description": "This product returns the Hail Damage Score report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.hail_damage_score_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/haildamagescore/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Hail Damage Score (Personal Lines)",
+      "description": "This product returns the Hail Damage Score report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.hail_risk_score_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/hailrisk/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Hail Risk Score (Commercial Lines)",
+      "description": "This product returns the Hail Risk Score report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.hail_risk_score_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/hailrisk/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Hail Risk Score (Personal Lines)",
+      "description": "This product returns the Hail Risk Score report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.homeowner_data",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/lightspeed/prefill/property/v2",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Homeowner Data",
+      "description": "Homeowner Data helps insurers improve Personal Property underwriting and marketing by exposing the homeowner data for residences in the United States.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.hong_kong_property",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/hongkong/property/report/ua/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property Report",
+      "description": "An API to return underwriters advantage data for an input address",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.household_driver_solution",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/undiscloseddriverinformation/householddriversolution/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Household Driver Solution",
+      "description": "Our NEW UDI – Household Driver Solution aids carriers in prefilling driver data with just a name and address by leveraging multiple data sources to provide a picture of the household. Discovered drivers may be returned as a household match, address only indicated, or as known associations with the input PNI. Each individual discovered driver record includes a Driver Assurance score that acts as a",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.incident_alert",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/incidentalert/report/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Incident Alert",
+      "description": "Incident Alerts provide objective and comprehensive data insurance carriers need to assess risk and set pricing accurately. This data helps make the quote process faster, easier, and more profitable. Insurance customers are able to use this data to rate and underwrite quotes for any data their customer confirms is correct. Each report provides up to five years of rich driver history information in",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.inflection_cbis_for_quotes",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/inflection/creditbasedinsurancescore/quote/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Inflection CBIS for Quotes",
+      "description": "Inflection CBIS for Quotes returns the Inflection insurance score (no reason codes), limited identifiable information, and cannot be used to bind a policy.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.inflection_cbis_with_full_report",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/inflection/creditbasedinsurancescore/report/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Inflection CBIS with Full Report",
+      "description": "Inflection CBIS with Full Report returns the Inflection insurance score, the reason codes, and the full credit file.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.inflection_cbis_with_reason_codes",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/inflection/creditbasedinsurancescore/reasoncodes/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Inflection CBIS with Reason Codes",
+      "description": "Inflection CBIS with Reason Codes returns the Inflection insurance score, the reason codes, and the credit header.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.iso_auto_territory_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/autoterritory/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ISO Auto Territory (Commercial Lines)",
+      "description": "This product returns the ISO Auto Territory report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.iso_auto_territory_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/autoterritory/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ISO Auto Territory (Personal Lines)",
+      "description": "This product returns the ISO Auto Territory report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.iso_businessowners_territory_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/businessownersterritory/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ISO Businessowners Territory (Commercial Lines)",
+      "description": "This product returns the ISO Businessowners Territory report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.iso_commercial_earthquake_territory_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/earthquaketerritory/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ISO Commercial Earthquake Territory (Commercial Lines)",
+      "description": "This product returns the ISO Commercial Earthquake Territory report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.iso_general_liability_territory_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/generalliabilityterritory/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ISO General Liability Territory (Commercial Lines)",
+      "description": "The LOCATION General Liability (GL) territory service provides the ISO General Liability Territory Code for a specified location.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.iso_property_territory_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/propertyterritory/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ISO Property Territory (Commercial Lines)",
+      "description": "This service returns the ISO property territory code for the address: ISO Commercial Statistical Reporting (CSP) Territory Code.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.iso_property_territory_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/propertyterritory/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ISO Property Territory (Personal Lines)",
+      "description": "This service returns the ISO property territory code for the address: ISO Homeowners (HO) Territory Code.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.iso_risk_analyzer_businessowner_environmental_api_getscore",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/riskanalyzerenvironmental/score/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ISO Risk Analyzer® Businessowners Environmental API GetScore",
+      "description": "The ISO Risk Analyzer Environmental API provides an effective way to access Risk Analyzer Businessowners Environmental module components and loss costs. The GetScore method returns Businessowners data at the Census Block Group or ZIP Code levels.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.iso_risk_analyzer_commercial_auto_vehicle_symbols_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/riskanalyzercommercialauto/search/v2",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ISO Risk Analyzer® Commercial Auto Vehicle Symbols Search",
+      "description": "By using this API, it will return vehicle make, model year, and associated rating relativities, which is filtered by VIN number and/or effective date.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.iso_risk_analyzer_environmental_api_getversion",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/riskanalyzerenvironmental/revision/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ISO Risk Analyzer® Environmental API GetVersion",
+      "description": "The ISO Risk Analyzer Environmental API provides an effective way to access Risk Analyzer Environmental module components and loss costs. GetVersion method provides a listing of Environmental table versions available by state for Businessowners, Commercial Auto, Homeowners, and Personal Auto.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.iso_risk_analyzer_personal_auto_distribution_date_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/riskanalyzerpersonalauto/distributiondate/search/v3",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ISO Risk Analyzer® Personal Auto Distribution Date Search",
+      "description": "By using this API, users can find the latest distribution date for a particular VIN at a specific historical effective date. To find the latest distribution date, modify the VIN and EffectiveDate parameters appropriately.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.iso_risk_analyzer_personal_auto_symbols_vin_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/riskanalyzerpersonalauto/vin/search/v3",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ISO Risk Analyzer® Personal Auto Symbols VIN Search",
+      "description": "By using this API, relativities by coverage for Physical Damage and/or Liability will be returned depending on the user subscription. Multiple vehicles may be returned in an array for some VIN inputs. See the special handling section in the ISO Risk Analyzer® Personal Auto Vehicle Symbols Software Information Kit (SIK) for further information on these cases. The most common cause of multiple recor",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.iso_risk_analyzer_personal_auto_vehicle_lookup_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/riskanalyzerpersonalauto/vehicle/search/v3",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "ISO Risk Analyzer® Personal Auto Vehicle Lookup Search",
+      "description": "By using this API, all possible values in the vehicle table of seven fields (ModelYear, Make, FullModelName, EngineCylinders, FourWheelDriveIndicator, BodyStyle, BasicModelName) can be found by filtering on any combination of the other seven fields (ModelYear, Make, FullModelName, EngineCylinders, FourWheelDriveIndicator, BodyStyle, BasicModelName). Once values for seven fields have been determine",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.lat_long_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/latitudeandlongitude/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Latitude/Longitude (Commercial Lines)",
+      "description": "Latitude/Longitude service provides the latitude and longitude for the risk address entered.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.lat_long_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/latitudeandlongitude/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Latitude/Longitude (Personal Lines)",
+      "description": "Latitude/Longitude service provides the latitude and longitude for the risk address entered.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.lava_tsunami_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/lavaandtsunami/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Lava/Tsunami (Commercial Lines)",
+      "description": "LOCATION Lava Service provides lava-flow hazard zone information for the five volcanoes on the island of Hawaii. LOCATION Tsunami Service indicates whether the property is within the Tsunami Evacuation Zone defined by the state of Hawaii.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.lava_tsunami_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/lavaandtsunami/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Lava/Tsunami (Personal Lines)",
+      "description": "LOCATION Lava Service provides lava-flow hazard zone information for the five volcanoes on the island of Hawaii. LOCATION Tsunami Service indicates whether the property is within the Tsunami Evacuation Zone defined by the state of Hawaii.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.lenders_api_name_and_address_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/lender/auto/NameAndAddress/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Lenders API Auto Name and Address Search",
+      "description": "The Lenders Auto Name and Address API provides auto insurance data to Lenders. The search criteria being the Name and Address of the applicant driver.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.lenders_api_name_and_vin_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/lender/auto/NameAndVin/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Lenders API Auto Name and VIN Search",
+      "description": "The Lenders Auto Name and VIN API provides auto insurance data to Lenders. The search criteria being the Name and VIN of the applicant driver and vehicle.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.lenders_api_policy_and_vin_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/lender/auto/PolicyAndVin/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Lenders API Auto Policy and VIN Search",
+      "description": "The Lenders Auto Policy and VIN API provides auto insurance data to Lenders. The search criteria being the Policy Number and VIN of the vehicle.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.lenders_property_api_name_and_address_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/lender/property/NameAndAddress/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Lenders API Property Name and Address Search",
+      "description": "The Lenders Property Name and Address API provides property insurance data to Lenders. The search criteria being the Name and Address of the applicant.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.lenders_property_api_name_and_policy_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/lender/property/NameAndPolicy/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Lenders API Property Name and Policy Search",
+      "description": "The Lenders Property Name and Policy API provides property insurance data to Lenders. The search criteria being the Name and Policy Number of the applicant.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.lightspeed_auto",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/lightspeed/prefill/auto/v4",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "LightSpeed Auto",
+      "description": "LightSpeed™ Auto is an online consumer-friendly plug-&-play analytics and acquisition platform providing the ability to rigorously underwrite each risk at quote start and provide the customer a best-in-class user experience. The product delivers a complete auto pre-fill solution, along with the full product responses from many of the products providing the core information. The data is also scored",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.lightspeed_for_personal_lines",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/lightspeed/prefill/household/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "LightSpeed for Personal Lines",
+      "description": "LightSpeed for Personal Lines: Verisk’s full suite of products for home and auto underwriting and prefill.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.motor_vehicle_report_retrieve_report",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/motorvehicle/report/v4",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Motor Vehicle Report - Retrieve Report",
+      "description": "In order to retrieve a Motor Vehicle Report, you must first submit a request and retrieve an Order Number. You must submit a second request using the Order Number to retrieve the report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.motor_vehicle_report_submit_request",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/motorvehicle/order/v4",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Motor Vehicle Report - Submit Request",
+      "description": "In order to retrieve a Motor Vehicle Report, you must first submit a request and retrieve an Order Number. You must submit a second request using the Order Number to retrieve the report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.ppc_abbreviated_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/publicprotectionclass/commercial/abbreviated/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "PPC Abbreviated (Commercial Lines)",
+      "description": "Public Protection Classification (PPC™) program measures and evaluates the effectiveness of fire-mitigation services in communities throughout the country. For each fire protection area, Public Protection Classification code is assigned — a number from 1 to 10. Class 1 represents exemplary fire protection, and Class 10 indicates that the area's fire suppression program does not meet the minimum cr",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.ppc_abbreviated_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/publicprotectionclass/personal/abbreviated/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "PPC Abbreviated (Personal Lines)",
+      "description": "Public Protection Classification (PPC™) program measures and evaluates the effectiveness of fire-mitigation services in communities throughout the country. For each fire protection area, Public Protection Classification code is assigned — a number from 1 to 10. Class 1 represents exemplary fire protection, and Class 10 indicates that the area's fire suppression program does not meet the minimum cr",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.ppc_detailed_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/publicprotectionclass/commercial/detail/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "PPC Detailed (Commercial Lines)",
+      "description": "Public Protection Classification (PPC™) program measures and evaluates the effectiveness of fire-mitigation services in communities throughout the country. For each fire protection area, Public Protection Classification code is assigned — a number from 1 to 10. Class 1 represents exemplary fire protection, and Class 10 indicates that the area's fire suppression program does not meet the minimum cr",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.ppc_detailed_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/publicprotectionclass/personal/detail/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "PPC Detailed (Personal Lines)",
+      "description": "Public Protection Classification (PPC™) program measures and evaluates the effectiveness of fire-mitigation services in communities throughout the country. For each fire protection area, Public Protection Classification code is assigned — a number from 1 to 10. Class 1 represents exemplary fire protection, and Class 10 indicates that the area's fire suppression program does not meet the minimum cr",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.premium_tax_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/premiumtax/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Premium Tax (Commercial Lines)",
+      "description": "LOCATION Premium Tax Service helps you quickly and accurately determine each policyholder's correct local premium tax information in Delaware, Florida, Illinois, Kentucky, Minnesota, Mississippi, New York, and South Carolina.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.premium_tax_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/premiumtax/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Premium Tax (Personal Lines)",
+      "description": "LOCATION Premium Tax Service helps you quickly and accurately determine each policyholder's correct local premium tax information in Delaware, Florida, Illinois, Kentucky, Minnesota, Mississippi, New York, and South Carolina.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.riskcheck_point_of_sale_report_identity_verification",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/riskcheckpointofsale/identityverification/v5",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "RiskCheck Point of Sale Report Identity Verification",
+      "description": "Returns RISK:check Point-of-Sale model including identity and garaging exception codes (excludes household and vehicle exception codes).",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.riskcheck_point_of_sale_report_with_vehicle",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/riskcheckpointofsale/withvehicle/v5",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "RiskCheck Point of Sale Report with Vehicle",
+      "description": "Returns full RISK:check Point-of-Sale model including identity, garaging, household and vehicle exception codes.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.riskcheck_point_of_sale_report_without_driver",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/riskcheckpointofsale/withoutdriver/v5",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "RiskCheck Point of Sale Report without Driver",
+      "description": "Returns RISK:check Point-of-Sale model including identity, garaging, and vehicle exception codes (excludes household vehicle exception codes).",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.riskcheck_point_of_sale_report_without_vehicle",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/riskcheckpointofsale/withoutvehicle/v5",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "RiskCheck Point of Sale Report without Vehicle",
+      "description": "RISK:check Point-of-Sale model including identity, garaging, and household exception codes (excludes vehicle exception codes).",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.sinkhole_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/sinkhole/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Sinkhole (Commercial Lines)",
+      "description": "LOCATION Sinkhole Service gives you accurate, reliable data on sinkholes in Florida.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.sinkhole_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/sinkhole/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Sinkhole (Personal Lines)",
+      "description": "LOCATION Sinkhole Service gives you accurate, reliable data on sinkholes in Florida.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.statistical_web_services_commercial_stat_plan",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/statisticalwebservices/commercialstatisticalplan/validate/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Commercial Stat Plan",
+      "description": "Customers can validate their commercial statistical plan data, one record at a time.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.truevin",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/truevin/decoder/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "TrueVIN",
+      "description": "TrueVIN is a service that returns detailed vehicle attributes for a specific VIN number.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.uk_property_report",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/underwriting/uk/address/{{input.udprn}}/report/ua/v1",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "UK Property Report",
+      "description": "An API to return underwriters advantage data for an input address",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.uk_replacement_valuation",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/uk/replacement/valuation/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "UK Replacement Valuation",
+      "description": "By using this API, it will return the rebuild estimates for a property with its wall type, roof type, year built, and classification information entered by the user instead of what is on file for it.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.verisk_mileage_estimates",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/mileage/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Verisk Mileage Model",
+      "description": "Verisk Mileage Model is a solution that uses Verisk’s analytics to provide an annual mileage estimate. Our mileage tools help insurers underwrite a policy or prepare for renewal.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.verisk_mileage_estimates_plus_odometer",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/mileageconfirm/estimate/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Verisk Mileage Model Plus Odometer",
+      "description": "Verisk Mileage Model Plus Odometer is a solution that uses available odometer data or Verisk’s analytics to generate an annual mileage figure. Our mileage tools help insurers underwrite a policy or prepare for renewal.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.verisk_mileage_odometer_only",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/mileageconfirm/vin/estimate/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Verisk Mileage Odometer only",
+      "description": "Verisk Mileage Odometer only is a solution that uses available odometer data to generate an annual mileage figure. Our mileage tools help insurers underwrite a policy or prepare for renewal.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.vinmaster_body_style_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/vinmaster/bodystylesearch/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "VINMASTER Body Style Search",
+      "description": "The Body Style Search facilitates the Model Search by allowing for the retrieval of a list of all body styles for a specific make, model and model year found in the VINMASTER database. This information can be used as input to the Model Search.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.vinmaster_make_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/vinmaster/makesearch/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "VINMASTER Make Search",
+      "description": "The Make Search facilitates the Model Search by allowing for the retrieval of a list of all makes for a specific model year found in the VINMASTER database. This information can be used as input to the Model Search.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.vinmaster_make_search_motorcycle",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/vinmaster/motorcycle/makesearch/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "VINMASTER Make Search (Motorcycle)",
+      "description": "The Make Search facilitates the Model Search by allowing for the retrieval of a list of all makes for a specific model year found in the VINMASTER Motorcycle database. This information can be used as input to the Model Search.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.vinmaster_model_name_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/vinmaster/modelnamesearch/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "VINMASTER Model Name Search",
+      "description": "The Model Name Search facilitates the Model Search by allowing for the retrieval of a list of all model names for a specific make and model year found in the VINMASTER database. This information can be used as input to the Model Search.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.vinmaster_model_name_search_motorcycle",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/vinmaster/motorcycle/modelsearch/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "VINMASTER Model Name Search (Motorcycle)",
+      "description": "The Model Name Search facilitates the Model Search by allowing for the retrieval of a list of all model and trim names for a specific make and model year found in the VINMASTER Motorcycle database. This information can be used as input to the Model Search.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.vinmaster_model_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/vinmaster/modelsearch/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "VINMASTER Model Search",
+      "description": "The Model Search allows for the retrieval of information from the VINMASTER database by Make, Model Name, Model Year, Body Style, Engine Size, Cylinders, Engine Type, Effective Date and LPMP Program Year. Information for all VINs with the applicable effective date Physical Damage Symbol(s) and LPMP Program Year Symbol(s) matching the selection criteria is returned along with corresponding descript",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.vinmaster_model_search_motorcycle",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/vinmaster/motorcycle/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "VINMASTER Model Search (Motorcycle)",
+      "description": "The Model Search allows for the retrieval of information from the VINMASTER Motorcycle database by Make, Model Name, Trim Name and Model Year. Information for all VINs matching the selection criteria is returned along with corresponding rating codes and factors.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.vinmaster_price_new_symbol_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/vinmaster/pricenewsymbolsearch/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "VINMASTER Price New Symbol Search",
+      "description": "The Price New Symbol Search provides the applicable Price New Symbol for an MSRP based on model year. Where applicable, it may be used to assign a Physical Damage Symbol based on the MSRP of a newly released vehicle not found in the standard VINMASTER or Interim Supplement data.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.vinmaster_vin_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/vinmaster/vinsearch/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "VINMASTER VIN Search",
+      "description": "The VIN Search allows for the retrieval of information from the VINMASTER database by VIN (17-digits or partial VIN with a minimum of 10 digits), Model Year, Effective Date and LPMP Program Year. All information for the VIN with the applicable effective date Physical Damage Symbol(s) and LPMP Program Year Symbol(s) matching the selection criteria is returned along with corresponding descriptions f",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.vinmaster_vin_search_motorcycle",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/rating/vinmaster/motorcycle/vinsearch/{{input.vin}}/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "VINMASTER VIN Search (Motorcycle)",
+      "description": "The VIN Search allows for the retrieval of information from the VINMASTER Motorcycle database by VIN (17-digits or partial VIN with a minimum of 10 digits), and Model Year. Information for the VIN matching the selection criteria is returned along with corresponding rating codes and factors.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.vrr_license_plate_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/vehicleregistrationreport/platesearch/v2",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "VRR License Plate Search",
+      "description": "Vehicle Registration Reports give carriers complete and accurate information about the vehicles your policyholders drive. Data elements for License Plate search include vehicle information and is sourced from state vehicle and registration sources. DPPA restricted states: CA, HI, IA, NH, NV, NY, OK, PA, and VA Search type unavailable in these states.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.vrr_name_address_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/vehicleregistrationreport/driversearch/v2",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "VRR Name Address Search",
+      "description": "Vehicle Registration Reports give carriers complete and accurate information about the vehicles your policyholders drive. Data elements include owner, vehicle, and ownership information and is sourced from state vehicle and registration sources. The basic response includes indication of branded title on the vehicle, but a detailed response can provide brand specifics like date, state, and type. DP",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.vrr_vin_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/vehicleregistrationreport/vinsearch/v2",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "VRR VIN Search",
+      "description": "Vehicle Registration Reports give carriers complete and accurate information about the vehicles your policyholders drive. Data elements include owner, vehicle, and ownership information and is sourced from state vehicle and registration sources. The basic response includes indication of branded title on the vehicle, but a detailed response can provide brand specifics like date, state, and type. DP",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.windpool_cl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/windpool/commercial/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Windpool (Commercial Lines)",
+      "description": "This product returns the Windpool report.",
+      "status": "draft"
+    },
+    {
+      "name": "verisk.windpool_pl",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/underwriting/location/windpool/personal/v1",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Windpool (Personal Lines)",
+      "description": "This product returns the Windpool report.",
+      "status": "draft"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "category": "location",
+  "connector": {
+    "name": "esri-places",
+    "display_name": "Esri ArcGIS places",
+    "description": "Esri ArcGIS places: businesses and points of interest near a point or in an area. Needs the ArcGIS API key (Bearer).",
+    "base_url": "https://places-api.arcgis.com/arcgis/rest/services/places-service/v1",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "esri",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "commercial",
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "esri.places.place_details",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/places/{{input.place_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "f": "{{input.f}}",
+        "requestedFields": "{{input.requested_fields}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Place details",
+      "description": "Name, address, category, contact and hours of one place.",
+      "status": "draft"
+    },
+    {
+      "name": "esri.places.places_near_point",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/places/near-point",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "f": "{{input.f}}",
+        "x": "{{input.x}}",
+        "y": "{{input.y}}",
+        "radius": "{{input.radius}}",
+        "searchText": "{{input.search_text}}",
+        "categoryIds": "{{input.category_ids}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Places near a point",
+      "description": "Businesses and points of interest within a radius of a longitude,latitude point.",
+      "status": "tested"
+    },
+    {
+      "name": "esri.places.places_within_extent",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/places/within-extent",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "f": "{{input.f}}",
+        "xmax": "{{input.xmax}}",
+        "xmin": "{{input.xmin}}",
+        "ymax": "{{input.ymax}}",
+        "ymin": "{{input.ymin}}",
+        "searchText": "{{input.search_text}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Places in an area",
+      "description": "Businesses and points of interest inside a bounding box.",
+      "status": "draft"
+    }
+  ]
+}

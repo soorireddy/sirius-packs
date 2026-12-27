@@ -1,0 +1,1827 @@
+{
+  "format": 1,
+  "category": "public",
+  "connector": {
+    "name": "noaa",
+    "display_name": "NOAA Weather",
+    "description": "US National Weather Service: forecasts, alerts and observations by point, zone or station. Free; no key.",
+    "base_url": "https://api.weather.gov",
+    "default_headers": {
+      "Accept": "application/geo+json",
+      "User-Agent": "Sirius platform"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "noaa",
+    "access": "free",
+    "lines_of_business": [
+      "property",
+      "auto"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "noaa.alerts_active",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/alerts/active",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Alerts active",
+      "description": "Returns all currently active alerts",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.alerts_active_area",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/alerts/active/area/{{input.area}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Alerts active area",
+      "description": "Returns active alerts for the given area (state or marine area)",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.alerts_active_count",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/alerts/active/count",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Alerts active count",
+      "description": "Returns info on the number of active alerts",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.alerts_active_region",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/alerts/active/region/{{input.region}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Alerts active region",
+      "description": "Returns active alerts for the given marine region",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.alerts_active_zone",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/alerts/active/zone/{{input.zone_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Alerts active zone",
+      "description": "Returns active alerts for the given NWS public zone or county",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.alerts_query",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/alerts",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "active": "{{input.active}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Alerts query",
+      "description": "Returns all alerts",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.alerts_single",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/alerts/{{input.id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Alerts single",
+      "description": "Returns a specific alert",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.alerts_types",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/alerts/types",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Alerts types",
+      "description": "Returns a list of alert types",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.area_radio",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/radio/{{input.call_sign}}/broadcast",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Area radio",
+      "description": "Returns NOAA Weather Radio broadcast script for a transmitter",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.cwa",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/aviation/cwsus/{{input.cwsu_id}}/cwas/{{input.date}}/{{input.sequence}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Cwa",
+      "description": "Returns a list of Center Weather Advisories from a CWSU",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.cwas",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/aviation/cwsus/{{input.cwsu_id}}/cwas",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Cwas",
+      "description": "Returns a list of Center Weather Advisories from a CWSU",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.cwsu",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/aviation/cwsus/{{input.cwsu_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Cwsu",
+      "description": "Returns metadata about a Center Weather Service Unit",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.glossary",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/glossary",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Glossary",
+      "description": "Returns glossary terms",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.gridpoint",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/gridpoints/{{input.wfo}}/{{input.x}},{{input.y}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Gridpoint",
+      "description": "Returns raw numerical forecast data for a 2.5km grid area",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.gridpoint_forecast",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/gridpoints/{{input.wfo}}/{{input.x}},{{input.y}}/forecast",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Gridpoint forecast",
+      "description": "Returns a textual forecast for a 2.5km grid area",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.gridpoint_forecast_hourly",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/gridpoints/{{input.wfo}}/{{input.x}},{{input.y}}/forecast/hourly",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Gridpoint forecast hourly",
+      "description": "Returns a textual hourly forecast for a 2.5km grid area",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.gridpoint_stations",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/gridpoints/{{input.wfo}}/{{input.x}},{{input.y}}/stations",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Gridpoint stations",
+      "description": "Returns a list of observation stations usable for a given 2.5km grid area",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.icons",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/icons/{{input.set}}/{{input.time_of_day}}/{{input.first}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "size": "{{input.size}}",
+        "fontsize": "{{input.fontsize}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Icons",
+      "description": "Returns a forecast icon. Icon services in API are deprecated.",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.icons_dual_condition",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/icons/{{input.set}}/{{input.time_of_day}}/{{input.first}}/{{input.second}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "size": "{{input.size}}",
+        "fontsize": "{{input.fontsize}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Icons dual condition",
+      "description": "Returns a forecast icon. Icon services in API are deprecated.",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.icons_summary",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/icons",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Icons summary",
+      "description": "Returns a list of icon codes and textual descriptions. Icon services in API are deprecated.",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.latest_product_type_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/products/types/{{input.type_id}}/locations/{{input.location_id}}/latest",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Latest product type location",
+      "description": "Returns latest text products of a given type for a given issuance location with product text",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.location_products",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/products/locations/{{input.location_id}}/types",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Location products",
+      "description": "Returns a list of valid text product types for a given issuance location",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.obs_station",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/stations/{{input.station_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Obs station",
+      "description": "Returns metadata about a given observation station",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.obs_stations",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/stations",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "id": "{{input.id}}",
+        "state": "{{input.state}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Obs stations",
+      "description": "Returns a list of observation stations.",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.office",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/offices/{{input.office_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Office",
+      "description": "Returns metadata about a NWS forecast office",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.office_briefing",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/offices/{{input.office_id}}/briefing",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Office briefing",
+      "description": "Returns active briefing for an NWS office",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.office_briefing_download",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/offices/{{input.office_id}}/briefing/download/{{input.briefing_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Office briefing download",
+      "description": "Returns a briefing for an office",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.office_briefing_download_latest",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/offices/{{input.office_id}}/briefing/download/latest",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Office briefing download latest",
+      "description": "Returns the latest briefing for an office",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.office_headline",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/offices/{{input.office_id}}/headlines/{{input.headline_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Office headline",
+      "description": "Returns a specific news headline for a given NWS office",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.office_headlines",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/offices/{{input.office_id}}/headlines",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Office headlines",
+      "description": "Returns a list of news headlines for a given NWS office",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.office_weatherstory",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/offices/{{input.office_id}}/weatherstories",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Office weatherstory",
+      "description": "Returns active weather stories for an NWS office",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.office_weatherstory_image",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/offices/{{input.office_id}}/weatherstories/download/{{input.image_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Office weatherstory image",
+      "description": "Returns the image for a weather story",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.point",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/points/{{input.latitude}},{{input.longitude}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Point",
+      "description": "Returns metadata about a given latitude/longitude point",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.point_radio",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/points/{{input.latitude}},{{input.longitude}}/radio",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Point radio",
+      "description": "Returns NOAA Weather Radio broadcast script for a latitude/longitude point",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.point_stations",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/points/{{input.latitude}},{{input.longitude}}/stations",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Point stations",
+      "description": "Returns a list of observation stations for a given point",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.product",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/products/{{input.product_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Product",
+      "description": "Returns a specific text product",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.product_locations",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/products/locations",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Product locations",
+      "description": "Returns a list of valid text product issuance locations",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.product_types",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/products/types",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Product types",
+      "description": "Returns a list of valid text product types and codes",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.products_query",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/products",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "end": "{{input.end}}",
+        "type": "{{input.type}}",
+        "limit": "{{input.limit}}",
+        "start": "{{input.start}}",
+        "wmoid": "{{input.wmoid}}",
+        "office": "{{input.office}}",
+        "location": "{{input.location}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Products query",
+      "description": "Returns a list of text products",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.products_type",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/products/types/{{input.type_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Products type",
+      "description": "Returns a list of text products of a given type",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.products_type_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/products/types/{{input.type_id}}/locations/{{input.location_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Products type location",
+      "description": "Returns a list of text products of a given type for a given issuance location",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.products_type_locations",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/products/types/{{input.type_id}}/locations",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Products type locations",
+      "description": "Returns a list of valid text product issuance locations for a given product type",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.radar_profiler",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/radar/profilers/{{input.station_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "time": "{{input.time}}",
+        "interval": "{{input.interval}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Radar profiler",
+      "description": "Returns metadata about a given radar wind profiler",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.radar_queue",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/radar/queues/{{input.host}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "feed": "{{input.feed}}",
+        "type": "{{input.type}}",
+        "limit": "{{input.limit}}",
+        "arrived": "{{input.arrived}}",
+        "created": "{{input.created}}",
+        "station": "{{input.station}}",
+        "published": "{{input.published}}",
+        "resolution": "{{input.resolution}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Radar queue",
+      "description": "Returns metadata about a given radar queue",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.radar_server",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/radar/servers/{{input.id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "reportingHost": "{{input.reporting_host}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Radar server",
+      "description": "Returns metadata about a given radar server",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.radar_servers",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/radar/servers",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "reportingHost": "{{input.reporting_host}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Radar servers",
+      "description": "Returns a list of radar servers",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.radar_spgds",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/radar/spgds",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "published": "{{input.published}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Radar spgds",
+      "description": "Returns a list of radar spgds",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.radar_station",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/radar/stations/{{input.station_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "host": "{{input.host}}",
+        "reportingHost": "{{input.reporting_host}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Radar station",
+      "description": "Returns metadata about a given radar station",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.radar_station_alarms",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/radar/stations/{{input.station_id}}/alarms",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Radar station alarms",
+      "description": "Returns metadata about a given radar station alarms",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.radar_stations",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/radar/stations",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "host": "{{input.host}}",
+        "stationType": "{{input.station_type}}",
+        "reportingHost": "{{input.reporting_host}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Radar stations",
+      "description": "Returns a list of radar stations",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.satellite_thumbnails",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/thumbnails/satellite/{{input.area}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Satellite thumbnails",
+      "description": "Returns a thumbnail image for a satellite region. Image services in API are deprecated.",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.sigmet",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/aviation/sigmets/{{input.atsu}}/{{input.date}}/{{input.time}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Sigmet",
+      "description": "Returns a specific SIGMET/AIRMET",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.sigmet_query",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/aviation/sigmets",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "atsu": "{{input.atsu}}",
+        "sequence": "{{input.sequence}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Sigmet query",
+      "description": "Returns a list of SIGMET/AIRMETs",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.sigmets_by_atsu",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/aviation/sigmets/{{input.atsu}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Sigmets by atsu",
+      "description": "Returns a list of SIGMET/AIRMETs for the specified ATSU",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.sigmets_by_atsuby_date",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/aviation/sigmets/{{input.atsu}}/{{input.date}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Sigmets by atsuby date",
+      "description": "Returns a list of SIGMET/AIRMETs for the specified ATSU for the specified date",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.station_observation_latest",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/stations/{{input.station_id}}/observations/latest",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "require_qc": "{{input.require_qc}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Station observation latest",
+      "description": "Returns the latest observation for a station",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.station_observation_list",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/stations/{{input.station_id}}/observations",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "limit": "{{input.limit}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Station observation list",
+      "description": "Returns a list of observations for a given station",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.station_observation_time",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/stations/{{input.station_id}}/observations/{{input.time}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Station observation time",
+      "description": "Returns a single observation.",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.taf",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/stations/{{input.station_id}}/tafs/{{input.date}}/{{input.time}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Taf",
+      "description": "Returns a single Terminal Aerodrome Forecast.",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.tafs",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/stations/{{input.station_id}}/tafs",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Tafs",
+      "description": "Returns Terminal Aerodrome Forecasts for the specified airport station.",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.transmitter",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/radio/{{input.call_sign}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Transmitter",
+      "description": "Returns a single transmitter",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.transmitter_zone",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/zones/{{input.type}}/{{input.zone_id}}/radio",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Transmitter zone",
+      "description": "Returns transmitter object for a given zone",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.transmitters",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/radio",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Transmitters",
+      "description": "Returns a collection of transmitters",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.zone",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/zones/{{input.type}}/{{input.zone_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "effective": "{{input.effective}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Zone",
+      "description": "Returns metadata about a given zone",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.zone_forecast",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/zones/{{input.type}}/{{input.zone_id}}/forecast",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Zone forecast",
+      "description": "Returns the current zone forecast for a given zone",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.zone_list",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/zones",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "id": "{{input.id}}",
+        "area": "{{input.area}}",
+        "type": "{{input.type}}",
+        "limit": "{{input.limit}}",
+        "point": "{{input.point}}",
+        "region": "{{input.region}}",
+        "effective": "{{input.effective}}",
+        "include_geometry": "{{input.include_geometry}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Zone list",
+      "description": "Returns a list of zones",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.zone_list_type",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/zones/{{input.type}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "id": "{{input.id}}",
+        "area": "{{input.area}}",
+        "type": "{{input.type}}",
+        "limit": "{{input.limit}}",
+        "point": "{{input.point}}",
+        "region": "{{input.region}}",
+        "effective": "{{input.effective}}",
+        "include_geometry": "{{input.include_geometry}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Zone list type",
+      "description": "Returns a list of zones of a given type",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.zone_obs",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/zones/forecast/{{input.zone_id}}/observations",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "end": "{{input.end}}",
+        "limit": "{{input.limit}}",
+        "start": "{{input.start}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Zone obs",
+      "description": "Returns a list of observations for a given zone",
+      "status": "draft"
+    },
+    {
+      "name": "noaa.zone_stations",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/zones/forecast/{{input.zone_id}}/stations",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Zone stations",
+      "description": "Returns a list of observation stations for a given zone",
+      "status": "draft"
+    }
+  ]
+}

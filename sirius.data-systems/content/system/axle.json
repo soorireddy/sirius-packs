@@ -1,0 +1,504 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "axle",
+    "display_name": "Axle",
+    "description": "Axle: real-time insurance verification and policy monitoring with the consumer's permission (sandbox).",
+    "base_url": "https://sandbox.axle.insure",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [
+      "api.axle.insure"
+    ],
+    "enabled": false,
+    "icon": "axle",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "auto",
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "axle.create_destination_client",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/platform/clients",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Create Client",
+      "description": "Create a destination client associated with your platform client. This request will return a destination client `id` that you can use to make requests to the Axle API on behalf of your destination clients. See the [Axle for Platforms](/guides/platform-integration) guide for more information on how to use this endpoint and the destination client `id`.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.create_template",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/validation/templates",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Create Template",
+      "description": "Create a new template for your client. Refer to the [Policy Validation with Templates](/guides/validate/policy-validation#validation-templates) guide for more details. ⚠️ This endpoint will generate template only for provided `clientId`, and if provided, for `destinationId`. If you are a platform client and want to create a template for all of your clients, refer to [create platform templates API](/api-reference/platform/create-templates) endpoint",
+      "status": "draft"
+    },
+    {
+      "name": "axle.descope_token",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/token/descope",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Descope Token",
+      "description": "Reduce scope for a specified access token. For example, de-scoping `monitoring` will disable Axle monitoring and you will no longer receive notifiations on Account or Policy events.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.exchange_token",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/token/exchange",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Exchange Token",
+      "description": "Exchange an authorization code returned by an `ignition.completed` event for an access token. Follow the [Quickstart](/guides/quickstart) or see [Ignition Events](/guides/ignition-events) for more details. Auth codes are single-use and expire after 10 minutes, while access tokens do not expire.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.get_account",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/accounts/{{input.id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Account",
+      "description": "The Get Account endpoint will return an Account object including high-level account information (e.g., connection status) and any children objects (e.g., Policies) associated with the Account. Please note that this endpoint will NOT refresh the Account object with new data from the insurance carrier.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.get_carrier",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/carriers/{{input.id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Carrier",
+      "description": "The Get Carrier endpoint returns a Carrier object that include additional details (such as image) about an Axle-supported insurance carrier. The `id` path parameter accepts either the Axle carrier ID or the carrier's NAIC code. For example, `/carriers/state-farm` and `/carriers/10739` are both valid requests. **Note**: this is only available for carriers that are listed on Account or Policy objects that are generated via Ignition result=`link`.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.get_carriers",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/carriers",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Carriers",
+      "description": "The Get Carriers endpoint returns an array of Carrier objects which include additional details about Axle-supported insurance carriers.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.get_destination_clients",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/platform/clients",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Clients",
+      "description": "Get a list of destination clients associated with your platform client. This request will return a list of destination client `id`s that you can use to make requests to the Axle API on behalf of your destination clients. See the [Axle for Platforms](/guides/platform-integration) guide for more information on how to use this endpoint and the destination client `id`.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.get_policy",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/policies/{{input.policy_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Policy",
+      "description": "The Get Policy endpoint returns a Policy object. Please refer to the [Policy](/api-reference/policies/policy) object for a detailed description of each field. Please note that this endpoint will NOT refresh the Policy object with new data from the insurance carrier.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.get_policy_report",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/policies/{{input.policy_id}}/report",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Policy Report",
+      "description": "The Get Policy Report endpoint returns a PDF or image report of the requested Policy object. Please refer to the [Policy](/api-reference/policies/policy) object for a detailed description of each field.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.get_template",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/validation/templates/{{input.template_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Template",
+      "description": "The Get Template endpoint returns template object for provided template ID.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.get_templates",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/validation/templates",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Templates",
+      "description": "Get a list of all templates for the provided `clientId` or `destinationId`. Refer to the [Policy Validation with Templates](/guides/validate/policy-validation#validation-templates) guide for more details.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.monitoring_notifications",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/sandbox/policies/{{input.policy_id}}/event",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Trigger Policy event",
+      "description": "The Policy event will be sent to the `webhookUri` specified when generating an Ignition token. Refer to the [Sandbox](/guides/sandbox/monitoring-notifications) guide for more details.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.proxy_ignition",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ignition/{{input.ignition_token}}/proxy",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Proxy Ignition",
+      "description": "Proxy insurance information on behalf of your user to Axle for processing and/or verification. This endpoint should ONLY be used when insurance information is gathered when the user is not present (such as a document received from an insurance carrier via mail). For more details on permitted usage and supported operations, see the [Proxy Ignition](/guides/proxy-ignition) guide.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.request_policy_update",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/policies/{{input.policy_id}}/updates",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Request Policy Update",
+      "description": "Request a change to a policy on behalf of your user. Once submitted, Axle will process the request. For more details on supported operations and error codes, see the [Policy Updates](/guides/policy-updates) guide.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.start_ignition",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/ignition",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Start Ignition",
+      "description": "Generate an Ignition session. Returns an ignitionToken and ignitionUri to direct the user to share their insurance information. The ignition session will never expire.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.start_widget",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/widgets",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Start Widget",
+      "description": "Generate a widget session. Returns a widgetToken and widgetUri to display Axle's embeddable widget experience to the user. Currently, `validation` is the only supported widget type.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.update_template",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/validation/templates/{{input.template_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Update Template",
+      "description": "The Update Template endpoint updates a Template object. This endpoint will upsert template for provided `clientId` or `destinationId`.",
+      "status": "draft"
+    },
+    {
+      "name": "axle.validate_policy",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/policies/{{input.policy_id}}/validate/{{input.template_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Validate Policy with Template",
+      "description": "The Validate Policy with Template endpoint returns the result of a evaluating a template of Rules against the requested policy object. **Note**: Providing inputs to the Validate Policy with Template endpoint will overwrite any metadata provided via Start Ignition. For more information, see the [Policy Validation with Templates](/guides/validate/policy-validation-with-template) guide.",
+      "status": "draft"
+    }
+  ]
+}

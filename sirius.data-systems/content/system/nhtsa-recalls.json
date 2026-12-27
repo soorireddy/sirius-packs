@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "category": "public",
+  "connector": {
+    "name": "nhtsa-recalls",
+    "display_name": "NHTSA recalls & complaints",
+    "description": "NHTSA safety recalls and owner complaints for a vehicle make, model and year. Free; no key.",
+    "base_url": "https://api.nhtsa.gov",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "nhtsa",
+    "access": "free",
+    "lines_of_business": [
+      "auto"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "nhtsa.recalls.complaints_by_vehicle",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/complaints/complaintsByVehicle",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "make": "{{input.make}}",
+        "model": "{{input.model}}",
+        "modelYear": "{{input.model_year}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Complaints for a vehicle",
+      "description": "Owner complaints for a make, model and model year.",
+      "status": "draft"
+    },
+    {
+      "name": "nhtsa.recalls.recalls_by_vehicle",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/recalls/recallsByVehicle",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "make": "{{input.make}}",
+        "model": "{{input.model}}",
+        "modelYear": "{{input.model_year}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Recalls for a vehicle",
+      "description": "Safety recalls for a make, model and model year.",
+      "status": "draft"
+    }
+  ]
+}

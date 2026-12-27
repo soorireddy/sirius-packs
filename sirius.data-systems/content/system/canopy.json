@@ -1,0 +1,1600 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "canopy",
+    "display_name": "Canopy Connect",
+    "description": "Canopy Connect: consumer-permissioned insurance data (current policies, coverages, claims) pulled from carrier accounts.",
+    "base_url": "https://app.usecanopy.com/api/v1.0.0",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "canopy",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "auto",
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "canopy.create_team",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/teams",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Create team",
+      "description": "Used to provision a team",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.delete_monitoring",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/teams/{{input.team_id}}/monitorings/{{input.monitoring_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Delete monitoring",
+      "description": "Used to stop/pause a Monitoring. A Monitoring represents an ongoing connection to an insurance account, used for refreshing information on a connected insurance account.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.delete_policy_stream",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/teams/{{input.team_id}}/policystream/streams/{{input.policy_stream_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Delete policy stream",
+      "description": "Disconnects a Policy Stream. Deletes the stream and its agent portal login. This cannot be undone; connect the portal again in the dashboard to start a new stream. Requires Policy Stream to be enabled for your team. API keys restricted to specific widgets are rejected, since agent portal logins belong to the whole team. A sandbox API key only sees sandbox streams, and a production key only production streams.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.delete_team",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/teams/{{input.team_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Delete team",
+      "description": "Used to deprovision a team",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.delete_webhook",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/teams/{{input.team_id}}/webhooks/{{input.webhook_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Delete webhook",
+      "description": "Used to delete a webhook",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.delete_widget_id",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/teams/{{input.team_id}}/widgets/{{input.widget_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Delete widget id",
+      "description": "Used to delete a widget",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.download_document_by_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/pulls/{{input.pull_id}}/documents/{{input.document_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Download document by id",
+      "description": "Download a document from a Pull. This is the `download_url` returned on each [Document](https://docs.usecanopy.com/reference/schemas-document). The endpoint responds with a `302` redirect to a short-lived, signed URL where the file bytes are hosted. The same URL is also returned in a JSON response body, so you can read it directly instead of following the redirect. See the [Downloading Files](https://docs.usecanopy.com/reference/pulls-api-downloading-files) guide for details.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.download_file_by_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/pulls/{{input.pull_id}}/answers/{{input.answer_id}}/files/{{input.file_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Download file by id",
+      "description": "Download a consumer-uploaded file from a Pull. This is the `download_url` returned on each [FileUpload](https://docs.usecanopy.com/reference/schemas-fileupload) in a `FILE_UPLOAD` answer field. The endpoint responds with a `302` redirect to a short-lived, signed URL where the file bytes are hosted. The same URL is also returned in a JSON response body, so you can read it directly instead of following the redirect. See the [Downloading Files](https://docs.usecanopy.com/reference/pulls-api-downloading-files) guide for details.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.download_policy_form_by_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/policyForms/{{input.policy_form_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Download policy form by id",
+      "description": "Download a policy form PDF. Your plan must include policy forms in order to access this API in production. For more information, contact your Canopy Connect representative. The endpoint responds with a `302` redirect to a short-lived, signed URL where the file bytes are hosted. The same URL is also returned in a JSON response body, so you can read it directly instead of following the redirect. See the [Downloading Files](https://docs.usecanopy.com/reference/pulls-api-downloading-files) guide for details.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_carrier",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/carriers/{{input.carrier_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "products": "{{input.products}}",
+        "public_alias": "{{input.public_alias}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get carrier",
+      "description": "Used to retrieve a single supported carrier.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_carriers",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/carriers",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "products": "{{input.products}}",
+        "public_alias": "{{input.public_alias}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get carriers",
+      "description": "Used to retrieve a list of supported carriers. It also includes various attributes to aid in UI",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_document_by_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/pulls/{{input.pull_id}}/documents/{{input.document_id}}/pdf",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get document by id",
+      "description": "**Deprecated.** Use [`GET /teams/{teamId}/pulls/{pullId}/documents/{documentId}`](https://docs.usecanopy.com/reference/download-document-by-id) instead, which is the `download_url` returned on each Document. Download a pdf document from a pull.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_enrichment_driverlicense",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/enrich/driverLicense",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "purpose": "{{input.purpose}}",
+        "last_name": "{{input.last_name}}",
+        "first_name": "{{input.first_name}}",
+        "middle_name": "{{input.middle_name}}",
+        "employee_name": "{{input.employee_name}}",
+        "date_of_birth_str": "{{input.date_of_birth_str}}",
+        "employee_job_function": "{{input.employee_job_function}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get enrichment driverlicense",
+      "description": "Driver's licence details for the people in a pull (enrichment).",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_enrichment_drivingrecordiq",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/enrich/drivingRecordIq",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "purpose": "{{input.purpose}}",
+        "last_name": "{{input.last_name}}",
+        "first_name": "{{input.first_name}}",
+        "middle_name": "{{input.middle_name}}",
+        "employee_name": "{{input.employee_name}}",
+        "drivers_license": "{{input.drivers_license}}",
+        "date_of_birth_str": "{{input.date_of_birth_str}}",
+        "drivers_license_state": "{{input.drivers_license_state}}",
+        "employee_job_function": "{{input.employee_job_function}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get enrichment drivingrecordiq",
+      "description": "Driving record (violations and accidents) for the drivers in a pull (enrichment).",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_enrichment_household",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/enrich/household",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "purpose": "{{input.purpose}}",
+        "last_name": "{{input.last_name}}",
+        "first_name": "{{input.first_name}}",
+        "middle_name": "{{input.middle_name}}",
+        "employee_name": "{{input.employee_name}}",
+        "drivers_license": "{{input.drivers_license}}",
+        "lookup_vehicles": "{{input.lookup_vehicles}}",
+        "date_of_birth_str": "{{input.date_of_birth_str}}",
+        "drivers_license_state": "{{input.drivers_license_state}}",
+        "employee_job_function": "{{input.employee_job_function}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get enrichment household",
+      "description": "Household members and vehicles found for the consumer in a pull (enrichment).",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_health",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/health",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get health",
+      "description": "Get the current health of the Canopy Connect service.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_monitoring",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/monitorings/{{input.monitoring_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "limit": "{{input.limit}}",
+        "before": "{{input.before}}",
+        "with_pulls": "{{input.with_pulls}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get monitoring",
+      "description": "Fetch a monitoring. A Monitoring represents an ongoing connection to an insurance account, used for refreshing information on a connected insurance account.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_monitoring_events",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/monitorings/{{input.monitoring_id}}/events",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get monitoring events",
+      "description": "Used to get the events between the two most recent Pulls of a monitored insurance account. Your plan must include monitoring events in order to access this API. For more information, contact your Canopy Connect representative.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_monitoring_reconnect_token",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/monitorings/{{input.monitoring_id}}/reconnectToken",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get monitoring reconnect token",
+      "description": "Used to generate a reconnect token for a monitoring",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_monitorings",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/monitorings",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "limit": "{{input.limit}}",
+        "before": "{{input.before}}",
+        "status": "{{input.status}}",
+        "pull_id": "{{input.pull_id}}",
+        "account_identifier": "{{input.account_identifier}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get monitorings",
+      "description": "List all Monitorings, optionally filtered by Pull ID or status. A Monitoring represents an ongoing connection to an insurance account, used for refreshing information on a connected insurance account.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_policy_check_team_settings",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/policyChecks/settings",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get policy check team settings",
+      "description": "Fetch the Policy Check settings on your Canopy Connect account. This shows which Policy Checks are configured. All configured Policy Checks are run on every submission.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_policy_form_by_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/policyforms/{{input.policy_form_id}}/pdf",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get policy form by id",
+      "description": "**Deprecated.** Use [`GET /teams/{teamId}/policyForms/{policyFormId}`](https://docs.usecanopy.com/reference/download-policy-form-by-id) instead, which redirects to a short-lived, signed URL rather than streaming the file through the API. Used to download a policy form PDF. Your plan must include policy forms in order to access this API in production. For more information, contact your Canopy Connect representative.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_policy_stream_object",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/policystream/objects/{{input.object_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get policy stream object",
+      "description": "Returns one Policy Stream object along with the whole pull that last changed it, in the same shape as `GET /teams/{teamId}/pulls/{pullId}`. The object's `policy_id` identifies its policy among `pull.policies`. `pull` is `null` when no pull is behind the object. Requires Policy Stream to be enabled for your team. API keys restricted to specific widgets are rejected, since agent portal logins belong to the whole team. A sandbox API key only sees sandbox streams, and a production key only production streams.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_policy_stream_sync",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/policystream/streams/{{input.policy_stream_id}}/sync",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "limit": "{{input.limit}}",
+        "cursor": "{{input.cursor}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get policy stream sync",
+      "description": "Syncs changes from one Policy Stream. Returns the objects that changed since your cursor, in the order the changes were written. Each object appears once, with its current state and the kind of its latest change. `changed_at` is when the object changed, not the sort order: an object written later can have an earlier `changed_at`, so rely on the cursor rather than on timestamps. Save `next_cursor` after every call and send it back as `cursor` next time. While `has_more` is true, call again right away. A good loop is: when a `POLICY_STREAM_UPDATES` webhook arrives (or on your own schedule), sync from your saved cursor until `has_more` is false, then store the last `next_cursor`. A saved cursor never skips a change: an object only appears once every write that started before it has finished. Within one portal read, notices go out in the order they took effect, and when a new notice arrives for a policy, its latest policy term is sent again right after it, so the term's state, not an older",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_policy_streams",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/policystream/streams",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get policy streams",
+      "description": "Lists your team's Policy Streams, oldest first. Requires Policy Stream to be enabled for your team. API keys restricted to specific widgets are rejected, since agent portal logins belong to the whole team. A sandbox API key only sees sandbox streams, and a production key only production streams.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_policy_streams_sync",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/policystream/sync",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "limit": "{{input.limit}}",
+        "cursor": "{{input.cursor}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get policy streams sync",
+      "description": "Syncs changes from every Policy Stream on your team in one feed. Returns the objects that changed since your cursor, in the order the changes were written. Each object appears once, with its current state and the kind of its latest change. `changed_at` is when the object changed, not the sort order: an object written later can have an earlier `changed_at`, so rely on the cursor rather than on timestamps. Save `next_cursor` after every call and send it back as `cursor` next time. While `has_more` is true, call again right away. A good loop is: when a `POLICY_STREAM_UPDATES` webhook arrives (or on your own schedule), sync from your saved cursor until `has_more` is false, then store the last `next_cursor`. A saved cursor never skips a change: an object only appears once every write that started before it has finished. Within one portal read, notices go out in the order they took effect, and when a new notice arrives for a policy, its latest policy term is sent again right after it, so the",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_property_data",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/enrich/propertyData",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get property data",
+      "description": "Look up property data for a given address. Your plan must include ad-hoc property data lookups in order to access this API. For more information, contact your Canopy Connect representative.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_pull_by_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/pulls/{{input.pull_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "withPropertyData": "{{input.with_property_data}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get pull by id",
+      "description": "Used to get all of the available data for a pull",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_pull_policy_check_pdf",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/pulls/{{input.pull_id}}/policyCheck/pdf",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get pull policy check pdf",
+      "description": "Download a Policy Check PDF from a pull",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_pulls",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/pulls",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "limit": "{{input.limit}}",
+        "since": "{{input.since}}",
+        "before": "{{input.before}}",
+        "offset": "{{input.offset}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get pulls",
+      "description": "Used to get a list of pulls",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_servicing",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/servicings/{{input.servicing_action_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get servicing",
+      "description": "Used to get a `ServicingAction`.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_servicings",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/servicings",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "limit": "{{input.limit}}",
+        "offset": "{{input.offset}}",
+        "pull_id": "{{input.pull_id}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get servicings",
+      "description": "Used to get all `ServicingActions`.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_team",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get team",
+      "description": "Used to get information about the current team",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_tos",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/tos",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get tos",
+      "description": "Used to retrieve the current terms of service version number and the html content of the terms of service. When presenting consent to the customer you may either link to https://usecanopy.com/privacy or show them the terms html.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_webhooks",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/webhooks",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get webhooks",
+      "description": "Used to get all available webhooks",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_widget_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/widgets/{{input.widget_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get widget id",
+      "description": "Used to get a widget",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.get_widgets",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/teams/{{input.team_id}}/widgets",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "limit": "{{input.limit}}",
+        "before": "{{input.before}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get widgets",
+      "description": "Used to get all available widgets",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.patch_monitoring",
+      "role": "custom",
+      "method": "PATCH",
+      "url_template": "{{base}}/teams/{{input.team_id}}/monitorings/{{input.monitoring_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Patch monitoring",
+      "description": "Update a Monitoring to change the refresh interval, next refresh date, stop date or status. A Monitoring represents an ongoing connection to an insurance account, used for refreshing information on a connected insurance account.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.patch_policy_stream",
+      "role": "custom",
+      "method": "PATCH",
+      "url_template": "{{base}}/teams/{{input.team_id}}/policystream/streams/{{input.policy_stream_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Patch policy stream",
+      "description": "Pauses or resumes a Policy Stream. Pausing stops the stream's runs and drops its queued work. Resuming checks the login again before the next run, unless the portal already rejected it, which you fix in the dashboard. Setting the status the stream already has succeeds and changes nothing. Requires Policy Stream to be enabled for your team. API keys restricted to specific widgets are rejected, since agent portal logins belong to the whole team. A sandbox API key only sees sandbox streams, and a production key only production streams.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.patch_pull_by_id",
+      "role": "custom",
+      "method": "PATCH",
+      "url_template": "{{base}}/teams/{{input.team_id}}/pulls/{{input.pull_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Patch pull by id",
+      "description": "Used to edit a pull",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.patch_webhook",
+      "role": "custom",
+      "method": "PATCH",
+      "url_template": "{{base}}/teams/{{input.team_id}}/webhooks/{{input.webhook_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Patch webhook",
+      "description": "Used to update a webhook",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.patch_widget_id",
+      "role": "custom",
+      "method": "PATCH",
+      "url_template": "{{base}}/teams/{{input.team_id}}/widgets/{{input.widget_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Patch widget id",
+      "description": "Used to edit a widget",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_connect",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/widget/pull/{{input.pull_id}}/connect",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "pull-jwt": "{{input.pull_jwt}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post connect",
+      "description": "Used to reauthenticate a pull when its status is `NOT_AUTHENTICATED`",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_consent",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/consent",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post consent",
+      "description": "This page will help you get started with Consent API.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_consent_and_connect",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/widget/pull/consentAndConnect",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post consent and connect",
+      "description": "Used to verify consent, create a pull, and start the authentication. Use [/connect](https://docs-ent.usecanopy.com/reference/post-connect) for reauthentication",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_consent_and_documents",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/widget/pull/consentAndDocuments",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post consent and documents",
+      "description": "Used to verify consent, create a pull, and upload documents.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_idv",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/widget/pull/{{input.pull_id}}/idv",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "pull-jwt": "{{input.pull_jwt}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post idv",
+      "description": "Used to submit a mfa code when a pull has a status of `IDENTITY_VERIFICATION`",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_idvoptions",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/widget/pull/{{input.pull_id}}/idvoptions",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "pull-jwt": "{{input.pull_jwt}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post idvoptions",
+      "description": "Used to select a mfa option when a pull has a status of `IDENTITY_VERIFICATION_OPTIONS`",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_monitoring",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/teams/{{input.team_id}}/monitorings",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post monitoring",
+      "description": "Refresh the data on an insurance account. Create a Monitoring to refresh insurance account data on a fixed interval, or refresh on-demand.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_monitoring_refresh",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/teams/{{input.team_id}}/monitorings/{{input.monitoring_id}}/refresh",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post monitoring refresh",
+      "description": "Initiate a refresh of the data on a connected insurance account on-demand. A Monitoring represents an ongoing connection to an insurance account, used for refreshing information on a connected insurance account.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_policy_check_team_settings",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/teams/{{input.team_id}}/policyChecks/settings",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post policy check team settings",
+      "description": "Configure the Policy Checks on your Canopy Connect account. All configured Policy Checks are run on every submission.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_policy_search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/teams/{{input.team_id}}/policySearch",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post policy search",
+      "description": "Initiates a new credential-less insurance policy search. Supports Auto insurance policy search, Home insurance policy search, and Auto ID Card search.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_policy_stream_seed",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/teams/{{input.team_id}}/policystream/streams/{{input.policy_stream_id}}/seed",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        202
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post policy stream seed",
+      "description": "Adds policy numbers for the stream to watch, such as an agency's book of business, in addition to the policies the stream finds on its own. Seeded numbers are read over the next runs; a large book can take more than one run. A paused stream accepts seeds and reads them once resumed. A seeded number the carrier can't find is tried again on later runs. Check for typos if a number never shows up in sync. Requires Policy Stream to be enabled for your team. API keys restricted to specific widgets are rejected, since agent portal logins belong to the whole team. A sandbox API key only sees sandbox streams, and a production key only production streams.",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_pull_policy_check",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/teams/{{input.team_id}}/pulls/{{input.pull_id}}/policyCheck",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post pull policy check",
+      "description": "Evaluate Policy Check on pull",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_reconnect_token",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/widget/pull/reconnectToken",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post reconnect token",
+      "description": "Used to reconnect to a monitored pull that requires input from the user",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_servicings",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/teams/{{input.team_id}}/servicings",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post servicings",
+      "description": "Used to run `ServicingActions` on a completed `Pull` without involving the consumer again. Servicing starts as soon as the `Pull` holds a servicing consent: one the consumer gave in the hosted widget, or one you attest here with `consent_language`. A request with neither fails with `SERVICING_CONSENT_REQUIRED`. While a batch of the same category is still being worked on the `Pull`, a new request returns `409 SERVICING_IN_PROGRESS` instead of starting a second one, so a retried request never submits the change twice. Subscribe a webhook to `SERVICING_STATUS_UPDATED` to hear about each action as its status changes, including verification. Each batch also ends with one `COMPLETE` (every change reached the carrier) or `ERROR` (`data.servicing_action_ids` names the actions that did not). These webhooks carry the servicing `Pull`'s `pull_id` and `pull_type: SERVICING`, so match them to your request by `servicing_action_id`, or poll [GET /servicings](https://docs.usecanopy.com/reference/get-s",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_webhooks",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/teams/{{input.team_id}}/webhooks",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post webhooks",
+      "description": "Used to create a webhook",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.post_widgets",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/teams/{{input.team_id}}/widgets",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Post widgets",
+      "description": "Used to create a widget",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.put_widget_id_icon",
+      "role": "custom",
+      "method": "PUT",
+      "url_template": "{{base}}/teams/{{input.team_id}}/widgets/{{input.widget_id}}/icon",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Put widget id icon",
+      "description": "Used to stream icon upload for a widget",
+      "status": "draft"
+    },
+    {
+      "name": "canopy.put_widget_id_logo",
+      "role": "custom",
+      "method": "PUT",
+      "url_template": "{{base}}/teams/{{input.team_id}}/widgets/{{input.widget_id}}/logo",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Put widget id logo",
+      "description": "Used to stream logo upload for a widget",
+      "status": "draft"
+    }
+  ]
+}

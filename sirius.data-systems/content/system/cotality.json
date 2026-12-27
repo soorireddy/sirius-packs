@@ -1,0 +1,2548 @@
+{
+  "format": 1,
+  "category": "location",
+  "connector": {
+    "name": "cotality",
+    "display_name": "Cotality (CoreLogic)",
+    "description": "Cotality (formerly CoreLogic): property attributes and history, location intelligence, insights, InterChange, digital tax, mortgage fraud, Underwriting Center and MLS listings. OAuth 2.0 client credentials (key and secret from the developer portal's API Key page).",
+    "base_url": "https://api1.cotality.com",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "cotality",
+    "access": "contract",
+    "lines_of_business": [
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "cotality.fraudprequal.prequal_fraud_current_properties_owned",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/fraudprequal-api/currentpropertiesowned",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Prequal Fraud Current Properties Owned",
+      "description": "Based on borrower and property info, is the property being purchased or refinanced likely to be owner-occupied? Flag plus details on currently owned properties found.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.fraudprequal.prequal_fraud_full_analysis",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/fraudprequal-api/fullanalysis",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Prequal Fraud Full Analysis",
+      "description": "Based on borrower and property info, is the property being purchased or refinanced likely to be owner-occupied? Flag plus full analysis and ownership history with alerts.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.fraudprequal.prequal_fraud_occupancy_analysis",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/fraudprequal-api/occupancyanalysis",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Prequal Fraud Occupancy Analysis",
+      "description": "Based on borrower and property info, is the property being purchased or refinanced likely to be owner-occupied? Y/N flag.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.fraudprequal.prequal_fraud_occupancy_flag",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/fraudprequal-api/occupancy",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Prequal Fraud Occupancy Flag",
+      "description": "Does the property being refinanced appear to be owner-occupied? Y/N flag.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.insight.assets",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/insight/assets",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "limit": "{{input.limit}}",
+        "offset": "{{input.offset}}",
+        "portfolioId": "{{input.portfolio_id}}",
+        "Clgx-Access-Key": "{{input.clgx_access_key}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retrieve all the assets for the given portfolio.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.insight.impact_summaries",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/insight/weather/impacts",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "peril": "{{input.peril}}",
+        "toDate": "{{input.to_date}}",
+        "fromDate": "{{input.from_date}}",
+        "portfolioId": "{{input.portfolio_id}}",
+        "Clgx-Access-Key": "{{input.clgx_access_key}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retrieve all impacted summaries for a portfolio.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.insight.impacted_assets",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/insight/weather/impacts/{{input.impact_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "Clgx-Access-Key": "{{input.clgx_access_key}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retrieve all impacted assets' ID for each portfolio's ID for the weather event",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.insight.impacted_assets_details",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/insight/weather/impacts/assets",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "impactId": "{{input.impact_id}}",
+        "Clgx-Access-Key": "{{input.clgx_access_key}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retrieve all impacted assets details",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.insight.portfolios",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/insight/portfolios",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "Clgx-Access-Key": "{{input.clgx_access_key}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retrieve all the portfolios for the given organization.",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.interchange.inter_change",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/interchange/{{input.clip}}/interchange-enriched",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "InterChange",
+      "description": "InterChange&reg; API provides clean residential building data ready for use in building reconstruction calculations. This is the same clean data that is used by CoreLogic&apos;s industry leading RCT (Residential Component Technology&reg;) Express solution. The address (street, city, state, zip) is converted to a CoreLogic Integrated Property (CLIP) ID which is then used to gather pertinent building characteristic and component information. Building characteristic data includes: living area, number of families, number of stories, year built and building style. In addition, confidence ranks for each field along with an overall confidence rank is provided. Building components include: air conditioning, bathroom (full/half/quarter), basement finish, construction material, exterior wall material, fireplace type, foundation material, foundation type, garage type, heating type, interior wall material, pool type, roof material and roof shape.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.interchange.inter_change_property_search",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/interchange/properties/search",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "zipCode": "{{input.zip_code}}",
+        "streetAddress": "{{input.street_address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "InterChange Property search by address, city, state, and zip code",
+      "description": "This API returns a list of properties that match the given search criteria.<br> <br> To search for Properties by address, one of the following minimum search criteria must be specified: <ul> <li>{streetAddress, city, state}</li> <li>{streetAddress, zipCode}</li> </ul> It is recommended that you provide as many attributes as possible to improve the accuracy of the results.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.location.address_recognition",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/location-api/address-recognition",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "address": "{{input.address}}",
+        "zipCode": "{{input.zip_code}}",
+        "fullAddress": "{{input.full_address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Address recognition by full address or address components",
+      "description": "This API takes an input address and returns the cleansed address in a standardized format along with its unique and persistent Address ID created by Cotality. It also returns additional relevant information about the address along with CLIP, Cotality's Integrated Property ID.<br> <br> One of the following minimum criteria must be met for the input to Address Recognition API: <ul> <li>{fullAddress}</li> <li>{address, city, state, zipCode}</li> </ul> It is recommended that you provide as many attributes as possible to improve the accuracy of the results.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.location.land_parcel_boundary",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/location-api/{{input.clip}}/landparcel/{{input.landparcelid}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Land Parcel Boundary",
+      "description": "Use this API to get the geometry associated with the land parcel.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.location.location_detail",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/location-api/{{input.clip}}/detail",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Location Detail",
+      "description": "Provides a detailed view of the location associated to the CLIP, including the addresses and their relationship to land parcels and/or structures.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.location.location_detail_marketing",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/location-api/{{input.clip}}/detail/marketing",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Location Detail Marketing",
+      "description": "Provides a detailed view of the location associated to the CLIP, including the addresses and their relationship to land parcels and/or structures. Includes marketing use restriction business rules.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.location.location_property_search",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/location-api/search",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "apn": "{{input.apn}}",
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "county": "{{input.county}}",
+        "zipCode": "{{input.zip_code}}",
+        "bestMatch": "{{input.best_match}}",
+        "countyCode": "{{input.county_code}}",
+        "streetAddress": "{{input.street_address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Location search by address, city, state, zip code and apn",
+      "description": "This API returns a list of properties that match the given search criteria.<br> <br> To search for Properties by address, one of the following minimum search criteria must be specified: <ul> <li>{streetAddress, city, state}</li> <li>{streetAddress, zipCode}</li> </ul> To search for Properties by Assessor Parcel Number (APN), one of the following minimum search criteria must be specified: <ul> <li>{apn, state, county}</li> <li>{apn, zipCode}</li> <li>{apn, countyCode}</li> </ul> Best Match: Addresses may match to more than one property. When true is provided for bestMatch, a single, best matched property is returned. When false is provided for bestMatch, all matched properties are returned. This is an optional field and if left blank, defaults to 'false'. <br><br> It is recommended that you provide as many attributes as possible to improve the accuracy of the results.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.location.location_property_search_advanced",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/location-api/search/advanced",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "apn": "{{input.apn}}",
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "county": "{{input.county}}",
+        "zipCode": "{{input.zip_code}}",
+        "bestMatch": "{{input.best_match}}",
+        "countyCode": "{{input.county_code}}",
+        "streetAddress": "{{input.street_address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Location search by address, city, state, zip code and apn",
+      "description": "This API returns a list of properties that match the given search criteria.<br> To search for Properties by address, one of the following minimum search criteria must be specified: <ul> <li>{streetAddress, city, state}</li> <li>{streetAddress, zipCode}</li> </ul> To search for Properties by Assessor Parcel Number (APN), one of the following minimum search criteria must be specified: <ul> <li>{apn, state, county}</li> <li>{apn, zipCode}</li> <li>{apn, countyCode}</li> </ul> Best Match: Addresses may match to more than one property. When true is provided for bestMatch, a single, best matched property is returned. When false is provided for bestMatch, all matched properties are returned. This is an optional field and if left blank, defaults to 'false'. <br><br> It is recommended that you provide as many attributes as possible to improve the accuracy of the results.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.location.location_subaddress_type_ahead",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/location-api/typeahead",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "input": "{{input.input}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "LocationAddressTypeAhead",
+      "description": "This API allows the client to type in a string address (any partial address). The data will return matching address results backed by the Address Universe service.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.location.location_summary",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/location-api/{{input.clip}}/summary",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Location Summary",
+      "description": "Returns a quick and simple aggregated view of the total count of addresses, land parcels and structures associated to the CLIP.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.location.structure_boundary",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/location-api/{{input.clip}}/structure/{{input.structureid}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Structure Boundary",
+      "description": "Use this API to get the structure boundary geometry.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.mls.mls_listing_agent_info",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/mls-api/listing/agent/info",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "zipCode": "{{input.zip_code}}",
+        "streetAddress": "{{input.street_address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get MLS listing agent and brokerage info by address",
+      "description": "Provides MLS agent and brokerage contact information associated with a property listing, including agent names, MLS identifiers, email addresses, phone numbers, office details, and agent roles.<br> <br> To search by address, one of the following minimum search criteria must be specified: <ul> <li>{streetAddress, city, state}</li> <li>{streetAddress, zipCode}</li> </ul>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.mls.mls_listing_property_characteristics",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/mls-api/listing/property/characteristics",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "zipCode": "{{input.zip_code}}",
+        "streetAddress": "{{input.street_address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get MLS property listing characteristics by address",
+      "description": "Returns MLS property characteristic and marketing details for a property, including architectural style, bedrooms, stories, HOA information, amenities, and public listing remarks based on a property address.<br> <br> To search by address, one of the following minimum search criteria must be specified: <ul> <li>{streetAddress, city, state}</li> <li>{streetAddress, zipCode}</li> </ul>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.mls.mls_listing_status",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/mls-api/listing/status",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "zipCode": "{{input.zip_code}}",
+        "streetAddress": "{{input.street_address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get MLS listing status by address",
+      "description": "Returns current MLS listing information for a property, including listing status, transaction type (sale, rent, or lease), pricing, days on market, and key listing lifecycle dates, using a property address as input.<br> <br> To search by address, one of the following minimum search criteria must be specified: <ul> <li>{streetAddress, city, state}</li> <li>{streetAddress, zipCode}</li> </ul>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.active_foreclosure_stage",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/foreclosure/active/is-currently-active",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Active foreclosure stage",
+      "description": "<p>Find out if a property is actively in foreclosure</p>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.address_type_ahead",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/typeahead",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "input": "{{input.input}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Address type ahead",
+      "description": "Auto complete address based on address fragment",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.current_first_mortgage",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/current-first-mortgage",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Current first mortgage",
+      "description": "Get current first mortgage data by CoreLogic PropertyID",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.current_transfer",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/current-transfer",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Current transfer",
+      "description": "Get current transfer data by CoreLogic PropertyID",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.document_image",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/document-image",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "documentName": "{{input.document_name}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Document image",
+      "description": "<p>The Document Image API provides direct access to retrieve document images, that includes real property records (also known as Official Records) recorded at the county level. There are hundreds of types of recorded documents, including deed, mortgages, liens, releases, assignments, transfers, maps, etc.</p><h3>API Solutions current supports</h3><ul><li><b>Most Current 1st Mortgage</b>: Returns the mortgage document for the first lien position.</li><li><b>Most Current Transfer</b>: Returns the document for the most recent deed transfer.</li></ul>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.flood_zone",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/flood-zone",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Flood zone",
+      "description": "Get Flood Zone data by CoreLogic PropertyID",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.generate_pdf",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/generate-pdf",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "trackingId": "{{input.tracking_id}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Generate pdf",
+      "description": "This feature generates data in PDF format using the trackingId value. TrackingId value is obtained from responses where the PDF request parameter is set to true. This trackingId is then passed in to generate the PDF format.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.get_cascade_avm_signed_using_get",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/avm/cascade/{{input.model}}/{{input.fields}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "THVx": "{{input.thvx}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get cascade avm signed using get",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.get_cascade_avm_signed_using_get_1",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/avm/cascade/{{input.model}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "THVx": "{{input.thvx}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get cascade avm signed using get 1",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.last_market_sale",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/last-market-sale",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Last market sale",
+      "description": "Get last market sale data by corelogic property ID",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.legal_and_vesting",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/legal-and-vesting",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Legal and vesting",
+      "description": "Get legal and vesting data by CoreLogic PropertyID",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.owner_transfer",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/owner-transfer",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Owner transfer",
+      "description": "Get owner transfer data by corelogic property ID",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.prior_sale",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/prior-sale",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Prior sale",
+      "description": "Get prior sale data by corelogic property ID",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_avm_v2_0",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/avm/thv/{{input.model}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "THVx": "{{input.thvx}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property avm v2 0",
+      "description": "<p>Get property valuation using the desired AVM(s) based on an input CoreLogic PropertyID.</p><h3>Accepted AVM models:</h3><ul><li>thvConsumers (summary)</li><li>thvOriginations (full report, summary)</li><li>thvMarketing (summary)</li><li>thvRiskManagement (full report, summary)</li></ul><h3>AVM Full Report URL:</h3><ul><li>https://api1.cotality.com/property/{<b>coreLogicPropertyID</b>}/avm/thv/{<b>AVM-ModelName</b>}</li></ul><h3>AVM Summary Values only URL:</h3><ul><li>https://api1.cotality.com/property/{<b>coreLogicPropertyID</b>}/avm/thv/{<b>AVM-ModelName</b>}/summary</li></ul>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_building",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/building",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "fields": "{{input.fields}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property building",
+      "description": "Get detailed property building data based on an input CoreLogic PropertyID.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_comparables",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/comparables",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "landUse": "{{input.land_use}}",
+        "maxBeds": "{{input.max_beds}}",
+        "minBeds": "{{input.min_beds}}",
+        "maxBaths": "{{input.max_baths}}",
+        "maxComps": "{{input.max_comps}}",
+        "minBaths": "{{input.min_baths}}",
+        "maxLotSqFt": "{{input.max_lot_sq_ft}}",
+        "minLotSqFt": "{{input.min_lot_sq_ft}}",
+        "monthsBack": "{{input.months_back}}",
+        "maxBldgSqFt": "{{input.max_bldg_sq_ft}}",
+        "minBldgSqFt": "{{input.min_bldg_sq_ft}}",
+        "searchDistance": "{{input.search_distance}}",
+        "lotSqFtVariance": "{{input.lot_sq_ft_variance}}",
+        "bldgSqFtVariance": "{{input.bldg_sq_ft_variance}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property comparables",
+      "description": "Get comparable properties near a subject property",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_detail",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/property-detail",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property detail",
+      "description": "Get Property Detail by CoreLogic PropertyID",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_finance_history",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/finance-history",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "pdf": "{{input.pdf}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property finance history",
+      "description": "Get finance history data by CoreLogic PropertyID",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_foreclosure",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/foreclosure",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property foreclosure",
+      "description": "Get detailed property foreclosure data based on an input CoreLogic PropertyID.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/location",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property location",
+      "description": "Get property location data by CoreLogic PropertyID",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_ownership",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/ownership",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "fields": "{{input.fields}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property ownership",
+      "description": "Get detailed property ownership data based on an input CoreLogic PropertyID.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_sales_history",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/sales-history",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property sales history",
+      "description": "Get sales history data by CoreLogic PropertyID",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_search_by_address",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "city": "{{input.city}}",
+        "zip5": "{{input.zip5}}",
+        "state": "{{input.state}}",
+        "address": "{{input.address}}",
+        "pageSize": "{{input.page_size}}",
+        "pageNumber": "{{input.page_number}}",
+        "responseLimit": "{{input.response_limit}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property search by address",
+      "description": "Search the CoreLogic database for a property based on the input address and returns a unique CoreLogic Property ID for use in subsequent API calls for other CoreLogic Property Data. Requires address and either zip5 or city and state.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_search_by_apn",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/apn",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "apn": "{{input.apn}}",
+        "zip5": "{{input.zip5}}",
+        "state": "{{input.state}}",
+        "county": "{{input.county}}",
+        "pageSize": "{{input.page_size}}",
+        "pageNumber": "{{input.page_number}}",
+        "responseLimit": "{{input.response_limit}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property search by apn",
+      "description": "Search the CoreLogic database for a property based on the APN",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_search_by_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property search by id",
+      "description": "Get Standard Property Identification Attributes based on an input CoreLogic PropertyID.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_search_by_owner_name",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/owners",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "zip5": "{{input.zip5}}",
+        "state": "{{input.state}}",
+        "county": "{{input.county}}",
+        "lastName": "{{input.last_name}}",
+        "pageSize": "{{input.page_size}}",
+        "firstName": "{{input.first_name}}",
+        "pageNumber": "{{input.page_number}}",
+        "responseLimit": "{{input.response_limit}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property search by owner name",
+      "description": "Search the CoreLogic database for a property based on the owner last name and optional first name. The API returns a property or a list of properties owned by the input owner name and includes a unique CoreLogic Property ID for use in subsequent API calls for additional CoreLogic Property Data. Search area defaults to \"Nation Wide\", but zip5 or state and county are optional boundary specifiers",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_site_info",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/site",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "fields": "{{input.fields}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property site info",
+      "description": "Get property site data by CoreLogic PropertyID",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.property_tax_assessment",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/tax-assessment",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property tax assessment",
+      "description": "Get detailed property tax assessment data based on an input CoreLogic PropertyID.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.transaction_history",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/transaction-history",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Transaction history",
+      "description": "Get Transaction History by CoreLogic PropertyID",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property.voluntary_lien_history",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/property/{{input.id}}/voluntary-lien",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Voluntary lien history",
+      "description": "Get property voluntary lien history by corelogic property ID",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.address_type_ahead",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/typeahead",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "input": "{{input.input}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "AddressTypeAhead",
+      "description": "This API allows the client to type in a string address (any partial address).The data will return up to 10 address matches in which client may select appropriate match. In addition this will include both the CLIP and V1 Identifier for each address.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.assessor_maps",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/assessor-maps",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "APN": "{{input.apn}}",
+        "fipsCode": "{{input.fips_code}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Assessor maps",
+      "description": "Assessor Maps API V2 provides direct access to retrieve Assessor Parcel Map images for a variety of property-related document types. The Assessor Parcel Map images are recorded at the county-level and include real property records, also known as 'official records'. To search for Assessor Parcel Maps, the following minimum search criteria must be specified: {Fips Code} {APN}",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.building_permits",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip}}/building-permits",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "BuildingPermits",
+      "description": "Includes up to 4 owners, owner addresses and other owner details on over 152 million residential and non-residential properties.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.buildings",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip}}/buildings",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Buildings",
+      "description": "Includes building features and attributes for each building on a parcel to provide expansive building details. Ideal for both residential and commercial properties.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.comparables",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip_id}}/comparables",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "sortBy": "{{input.sort_by}}",
+        "landUse": "{{input.land_use}}",
+        "maxBeds": "{{input.max_beds}}",
+        "minBeds": "{{input.min_beds}}",
+        "maxBaths": "{{input.max_baths}}",
+        "maxComps": "{{input.max_comps}}",
+        "minBaths": "{{input.min_baths}}",
+        "maxLotSqFt": "{{input.max_lot_sq_ft}}",
+        "minLotSqFt": "{{input.min_lot_sq_ft}}",
+        "monthsBack": "{{input.months_back}}",
+        "maxBldgSqFt": "{{input.max_bldg_sq_ft}}",
+        "minBldgSqFt": "{{input.min_bldg_sq_ft}}",
+        "searchDistance": "{{input.search_distance}}",
+        "lotSqFtVariance": "{{input.lot_sq_ft_variance}}",
+        "bldgSqFtVariance": "{{input.bldg_sq_ft_variance}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Comparables",
+      "description": "Comparables API provides comparable data on recently sold properties that are in proximity to the subject property (CLIP). Additional filters that can be applied include Number of Bedrooms/Bathrooms; Property Square Footage; Number of Properties returned and other filters.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.cra_ar6_comprehensive",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip}}/climate-risk-analytics/ar6/comprehensive",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "CRA-AR6-Comprehensive",
+      "description": "Climate Risk Analytics AR6 API delivers comprehensive parcel-level climate risk metrics across multiple Shared Socioeconomic Pathways (SSPs) to provide both current and future projections for climate risk impact. This includes individual hazard impacts along with Composite Risk Scores with financial impacts.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.current_mortgage",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip}}/mortgage/current",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "CurrentMortgage",
+      "description": "Current Mortgage API provides a view of current open mortgages for a given subject property. Transactions include Primary/Junior mortgages & Purchase/Refi/Helocs. Details include borrower names, lender details with NMLS IDs, type of loan secured (e.g., conventional, FHA, VA), mortgage rate type, mortgage purpose (cash out first, consolidation, standalone subordinate, etc.), mortgage ARM features and mortgage indicators such as fixed rate, conforming loan, construction loan, private party and other indicators.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.geocode",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/search/geocode",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "apn": "{{input.apn}}",
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "county": "{{input.county}}",
+        "zipCode": "{{input.zip_code}}",
+        "bestMatch": "{{input.best_match}}",
+        "countyCode": "{{input.county_code}}",
+        "streetAddress": "{{input.street_address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property search by address, city, state, zip code and apn with Geocode results",
+      "description": "This API returns a list of properties that match the given search criteria.<br> <br> To search for Properties by address, one of the following minimum search criteria must be specified: <ul> <li>{streetAddress, city, state}</li> <li>{streetAddress, zipCode}</li> </ul> To search for Properties by Assessor Parcel Number (APN), one of the following minimum search criteria must be specified: <ul> <li>{apn, state, county}</li> <li>{apn, zipCode}</li> <li>{apn, countyCode}</li> </ul> Best Match: Addresses may match to more than one property. When true is provided for bestMatch, a single, best matched property is returned. When false is provided for bestMatch, all matched properties are returned. This is an optional field and if left blank, defaults to 'false'.<br><br> It is recommended that you provide as many attributes as possible to improve the accuracy of the results.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.hoa_v2",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip}}/home-owners-association",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Hoa v2",
+      "description": "HOA V2 API delivers HOA contact information that are associated with a property. The information includes HOA Name, Contact Name and HOA address. The API also shows the First and Last date when HOA was active in a community.<br> <br>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.involuntary_liens",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/liens/involuntary-liens/{{input.clip_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Involuntary liens",
+      "description": "Involuntary Liens API provides a broad look into the status of non-Voluntary Liens related to a subject property (CLIP). Below are the liens included in this product.<br><br><b>Property HOA Liens:</b> HOA Liens are placed against a property by the Homeowners Association for unpaid HOA dues.<br><b>Property Mechanics Liens:</b> Mechanic's Liens are placed against a property by Service Companies for unpaid service fees.<br><b>Property Tax Liens:</b> Tax liens are placed against property by Taxing Authority for unpaid property taxes.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.mortgage_history",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip}}/mortgage",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "MortgageHistory",
+      "description": "Mortgage History API provides nationwide property mortgage data for up to 50 years. Transactions include Primary/Junior mortgages & Purchase/Refi/Helocs. Details include borrower names, lender details with NMLS IDs, type of loan secured (e.g., conventional, FHA, VA), mortgage rate type, mortgage purpose (cash out first, consolidation, standalone subordinate, etc.), mortgage ARM features and mortgage indicators such as fixed rate, conforming loan, construction loan, private party and other indicators.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.open_lien_equity_and_ltv_summary",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip}}/liens",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Open Lien Equity and LTV Summary",
+      "description": "Provides a summary view of a Property with number of Open Liens, Purchase Amount, Original Loan to Value (LTV), Estimated Equity and Estimated Loan to Value (LTV).",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.open_voluntary_liens_enriched",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/liens/enriched/{{input.clip}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Open Voluntary Liens Enriched Risk Management",
+      "description": "Open Voluntary Liens Enriched delivers data for properties which have 'open' mortgage liens and includes, estimated Unpaid Principal Balance (UPB) and estimated Present Loan to Value (PLTV), open voluntary (mortgage) liens and lender intelligence.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.owner_search_v2",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/search/owner-search",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "county": "{{input.county}}",
+        "zipCode": "{{input.zip_code}}",
+        "countyCode": "{{input.county_code}}",
+        "ownerLastName": "{{input.owner_last_name}}",
+        "ownerFirstName": "{{input.owner_first_name}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Owner Search V2",
+      "description": "This API returns a list of properties that match the given Owner Name and geographic filters (if included).<br> <br> To search for the list of properties owned by the specified owner name, the following minimum search criteria must be specified: <ul> <li>{ownerLastName}</li> </ul> For common last names, if no other criteria is provide the resulting list of properties can be very large (up to 1000 are returned). To refine the search, additional search criteria should be provided.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.ownership",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip}}/ownership",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Ownership",
+      "description": "Includes up to 4 owners, owner addresses and other owner details on over 152 million residential and non-residential properties.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.ownership_transfers",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip}}/ownership-transfers/{{input.sale_type}}/{{input.latest}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Ownership Transfers",
+      "description": "<p>Owner Transfer delivers buyer, seller, and transfer details on property transactions for sales and ownership transfers covering up to 50 years of sales history. Transactions include the individual change of ownership from both arms-length and non-arms-length transactions and includes all sales transactions including cash, quitclaims, trust transfers, etc. with or without a mortgage(s).</p> <table> <tr> <td> <table style=\"border-color: black; border-collapse: collapse;\" border=\"1\" cellpadding=\"5\"> <tbody> <tr style=\"height: 35px;\"> <td style=\"height: 35px;\" width=\"102\"> <p><strong>Sale Type</strong></p> </td> <td style=\"height: 35px;\" width=\"96\"> <p><strong>Values</strong></p> </td> </tr> <tr style=\"height: 35px;\"> <td style=\"height: 35px;\" width=\"102\"> <p>Market Sale</p> </td> <td style=\"height: 35px;\" width=\"96\"> <p>market</p> </td> </tr> <tr style=\"height: 35px;\"> <td style=\"height: 35px;\" width=\"102\"> <p>All Transfers</p> </td> <td style=\"height: 35px;\" width=\"96\"> <p>all</p> </t",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.propensity_to_heloc",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/propensity-scores/{{input.clip}}/heloc-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Heloc Propensity Score by clip",
+      "description": "This Propensity Score delivers insight on the likelihood of an event occurring in the next six months, giving a competitive edge to your business. Gain insight by knowing the Propensity that an equity line of credit will opened for the property (in the next six months)",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.propensity_to_list_for_rent",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/propensity-scores/{{input.clip}}/rent-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Rent Propensity Score by clip",
+      "description": "This Propensity Score delivers insight on the likelihood of an event occurring in the next six months, giving a competitive edge to your business. Gain insight by knowing the Propensity of the property to be listed for rent (in the next 6 months)",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.propensity_to_list_for_sale",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/propensity-scores/{{input.clip}}/sale-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Sales Propensity Score by clip",
+      "description": "This Propensity Score delivers insight on the likelihood of an event occurring in the next six months, giving a competitive edge to your business. Gain insight by knowing the Propensity of the property to be listed for sale (in the next 6 months)",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.propensity_to_purchase_mortgage",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/propensity-scores/{{input.clip}}/purchase-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Purchase Propensity Score by clip",
+      "description": "This Propensity Score delivers insight on the likelihood of an event occurring in the next six months, giving a competitive edge to your business. Gain insight by knowing the Propensity for the household to apply for a new purchase loan (in the next 6 months)",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.propensity_to_refinance",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/propensity-scores/{{input.clip}}/refinance-score",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Refinance Propensity Score by clip",
+      "description": "This Propensity Score delivers insight on the likelihood of an event occurring in the next six months, giving a competitive edge to your business. Gain insight by knowing the Propensity that the property will be the subject of a refinance loan (closed, in the next six months)",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.property_detail",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip}}/property-detail",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property Detail query for multiple blocks and products.",
+      "description": "Nationwide, comprehensive property data for over 152 million parcels is available with Property from Cotality. This product delivers a robust set of property records which includes parcel and subdivision information, geospatial data, property owner and owner mailing details, property value and tax information including tax assessment, tax amount and tax exemption indicators and an extensive set of property characteristics that describe the property's structure attributes. The data also includes the most recent purchase transaction information including sale recording date, sale amount, seller name and more. Please note, Property Detail report is a composite report that comprises of 6 other individual reports Buildings, Last Market Sale, Most Recent Owner Transfer, Ownership,Site-Location and Tax Assessments.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.property_search",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/search",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "apn": "{{input.apn}}",
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "county": "{{input.county}}",
+        "zipCode": "{{input.zip_code}}",
+        "bestMatch": "{{input.best_match}}",
+        "countyCode": "{{input.county_code}}",
+        "streetAddress": "{{input.street_address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property search by address, city, state, zip code and apn",
+      "description": "This API returns a list of properties that match the given search criteria.<br> <br> To search for Properties by address, one of the following minimum search criteria must be specified: <ul> <li>{streetAddress, city, state}</li> <li>{streetAddress, zipCode}</li> </ul> To search for Properties by Assessor Parcel Number (APN), one of the following minimum search criteria must be specified: <ul> <li>{apn, state, county}</li> <li>{apn, zipCode}</li> <li>{apn, countyCode}</li> </ul> Best Match: Addresses may match to more than one property. When true is provided for bestMatch, a single, best matched property is returned. When false is provided for bestMatch, all matched properties are returned. This is an optional field and if left blank, defaults to 'false'. <br><br> It is recommended that you provide as many attributes as possible to improve the accuracy of the results.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.property_search_advanced",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/search/advanced",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "apn": "{{input.apn}}",
+        "city": "{{input.city}}",
+        "state": "{{input.state}}",
+        "county": "{{input.county}}",
+        "zipCode": "{{input.zip_code}}",
+        "bestMatch": "{{input.best_match}}",
+        "countyCode": "{{input.county_code}}",
+        "streetAddress": "{{input.street_address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property search by address, city, state, zip code and apn with advanced attributes",
+      "description": "This API returns a list of properties that match the given search criteria.<br> To search for Properties by address, one of the following minimum search criteria must be specified: <ul> <li>{streetAddress, city, state}</li> <li>{streetAddress, zipCode}</li> </ul> To search for Properties by Assessor Parcel Number (APN), one of the following minimum search criteria must be specified: <ul> <li>{apn, state, county}</li> <li>{apn, zipCode}</li> <li>{apn, countyCode}</li> </ul> Best Match: Addresses may match to more than one property. When true is provided for bestMatch, a single, best matched property is returned. When false is provided for bestMatch, all matched properties are returned. This is an optional field and if left blank, defaults to 'false'. <br><br> It is recommended that you provide as many attributes as possible to improve the accuracy of the results.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.property_search_by_owner_s",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/search/owner",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "apn": "{{input.apn}}",
+        "city": "{{input.city}}",
+        "owner": "{{input.owner}}",
+        "state": "{{input.state}}",
+        "county": "{{input.county}}",
+        "zipCode": "{{input.zip_code}}",
+        "countyCode": "{{input.county_code}}",
+        "streetAddress": "{{input.street_address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Property Search By Owner(s)",
+      "description": "This API returns a list of properties that match the given search criteria.<br> <br> To search for Properties by address, one of the following minimum search criteria must be specified: <ul> <li>{streetAddress, city, state}</li> <li>{streetAddress, zipCode}</li> </ul> To search for Properties by Assessor Parcel Number (APN), one of the following minimum search criteria must be specified: <ul> <li>{apn, state, county}</li> <li>{apn, zipCode}</li> <li>{apn, countyCode}</li> </ul> To search for Properties by address and Owner, the following minimum search criteria must be specified: <ul> <li>{streetAddress, city, state, Name (format below)}</li> <li>{streetAddress, zipCode, Name (format below)}</li> <li>Full name: LastName FirstName MiddleInitial (no punctuations) recommended Partial name: LastName or FirstName <br></li> </ul>It is recommended that you provide as many attributes as possible to improve the accuracy of the results.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.property_thvx_avm_2_0",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip}}/avm/thv/{{input.model}}/{{input.summary}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get AVM Summary Data",
+      "description": "<p>Get property valuation using the desired AVM(s) based on an input CLIP.</p> <h3>Accepted AVM models:</h3><ul><li>thvConsumers (summary)</li><li>thvOriginations (full report, summary)</li><li>thvMarketing (summary)</li><li>thvRiskManagement (full report, summary)</li></ul><h3>AVM Full Report URL:</h3><ul><li>https://api1.cotality.com/v2/properties/{CLIP}/avm/thv/{AVM-ModelName}</b>}</li></ul><h3>AVM Summary Values only URL:</h3><ul><li>https://api1.cotality.com/v2/properties/{CLIP}/avm/thv/{AVM-ModelName}/summary</li></ul>",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.recorded_document_images",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/document-images/{{input.product}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "fipsCode": "{{input.fips_code}}",
+        "outputType": "{{input.output_type}}",
+        "recordingDate": "{{input.recording_date}}",
+        "documentNumber": "{{input.document_number}}",
+        "secondaryDocumentNumber": "{{input.secondary_document_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Recorded document images",
+      "description": "Document Images API V2 provides direct access to retrieve document images for a variety of property-related document types. These images are recorded at the county-level and include real property records, also known as 'official records.' Images include hundreds of recorded document types including deeds, mortgages, liens, releases, assignments, transfers, etc.<br> <br> To search for Documents, the following minimum search criteria must be specified:<br> <br> <ul> <li>{Recorded Document Images Product}</li> <li>{Fips Code}</li> <li>{Recording Date}</li> <li>{Document Number}</li> </ul> Additionally, one or more of the following optional search criteria to filter the result set can be specified:<br> <br> <ul> <li>{Secondary Document Number}</li> <li>{Output Type}</li> </ul> It is recommended that you provide as many attributes as possible to improve the accuracy of the results.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.rent_amount_model",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/avms/ram",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "clip": "{{input.clip}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Rent Amount Model",
+      "description": "Rent Amount Model_v2 provides property level detail on modeled Estimated Rental Value of a property, which includes both Rental High Value and Rental Low Value, a Forecasted Standard Deviation Score and CAP Rate based on the model value. Rent Amount Model is used by Investors to evaluate potential properties for Rental Income.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.site_location",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip}}/site-location",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Site Location",
+      "description": "Property location endpoints including legal, location and neighborhood, property use codes, property lot size and utilities on over 152 million residential and non-residential.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.solar_and_pace_liens",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/liens/SolarPACE-lien/{{input.clip}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Solar and pace liens",
+      "description": "Solar and PACE Liens API provides a broad look into the status of Solar contracts and PACE Liens related to a subject property (CLIP). Property-related Solar and PACE Liens against a property from services provided to the property.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.tax_assessments",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip}}/tax-assessments/latest",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Tax Assessments",
+      "description": "Delivers a robust set of data elements that provides property value information including tax assessment and tax amount. Collected from the county Tax Assessor by Cotality, full Tax Roll county refreshes can be updated as frequently as twice a year by county. Cotality maintains Tax Roll data for 99.9% of counties nationwide.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.property_v2.transaction_history",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v2/properties/{{input.clip}}/transaction-history",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Transaction History Unrestricted",
+      "description": "Transaction History v2.0 API: Transaction History delivers Owner Transfer History and Mortgage History in a single API along with the mortgage coverage summary for the county. Owner Transfer delivers buyer, seller, and transfer details on property transactions for sales and ownership transfers covering up to 50 years of sales history. Transactions include the individual change of ownership from both arms-length and non-arms-length transactions including cash, quitclaims, trust transfers, etc. with or without a mortgage(s). Mortgage History API provides nationwide property mortgage data for up to 50 years. Transactions include Primary/Junior mortgages & Purchase/Refi/Helocs. Details include borrower names, lender details with NMLS IDs, type of loan secured (e.g., conventional, FHA, VA), mortgage rate type, mortgage purpose (cash out first, consolidation, standalone subordinate, etc.), mortgage ARM features and mortgage indicators such as fixed rate, conforming loan, construction loan, p",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.taxservicingdata.payment_data",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/tax-servicing-data/payment-data",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "clientId": "{{input.client_id}}",
+        "loanNumber": "{{input.loan_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retrieve Client's Tax Amount Data.",
+      "description": "CoreLogic transforms raw tax servicing data into easily consumable information that has multiple use cases within the industry. Some of the most critical servicing data elements such as property tax amount information can be obtained from this API. Data sets include current information as well as historical information.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.taxservicingdata.portfolio_public_data",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/tax-servicing-data/portfolio-public-data",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "clientId": "{{input.client_id}}",
+        "isActive": "{{input.is_active}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Portfolio Public Data",
+      "description": "This batch process allows clients to obtain newly loaded public property data for their active portfolios near real-time! This data can be used for a variety of use cases.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.taxservicingdata.public_payment_data",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/tax-servicing-data/public-payment-data",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "situsAddress": "{{input.situs_address}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retrieve Public Property Tax information",
+      "description": "CoreLogic transforms raw public property tax data into easily consumable information that has multiple use cases within the industry. Some of the most critical data elements such as the property tax amounts, statuses and due dates can be easily obtained from this API for a given address. Data sets include both current and historical information.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.taxservicingdata.research_inquiry",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/tax-servicing-data/research-inquiry",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "clientId": "{{input.client_id}}",
+        "loanNumber": "{{input.loan_number}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retrieve Research Inquiry Details.",
+      "description": "CoreLogic transforms raw tax servicing data into easily consumable information that has multiple use cases within the industry. Some of the most critical servicing data elements such as task inquiry information can be obtained from this API. Data sets include current information as well as historical information.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.underwriting_center.roof_condition_details",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/uwc-digital-hub/roof-condition-insights/details",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "dataSource": "{{input.data_source}}",
+        "generatePdf": "{{input.generate_pdf}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get roof condition insight report.",
+      "description": "Accurately identify roof condition, reconstruction value, and exposure history by utilizing CoreLogic's unique and proprietary data and imagery AI-extracted attributes to assess the current state of a residential property's roof. Returns the full report.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.underwriting_center.roof_condition_no_images",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/uwc-digital-hub/roof-condition-insights/no-images",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "dataSource": "{{input.data_source}}",
+        "generatePdf": "{{input.generate_pdf}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get roof condition with no images.",
+      "description": "Accurately identify roof condition, reconstruction value, and exposure history by utilizing CoreLogic's unique and proprietary data and imagery AI-extracted attributes to assess the current state of a residential property's roof. Returns the report without images.",
+      "status": "draft"
+    },
+    {
+      "name": "cotality.underwriting_center.roof_condition_score_only",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/uwc-digital-hub/roof-condition-insights/score-only",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "address": "{{input.address}}",
+        "dataSource": "{{input.data_source}}",
+        "generatePdf": "{{input.generate_pdf}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get roof condition with score only.",
+      "description": "Accurately identify roof condition, reconstruction value, and exposure history by utilizing CoreLogic's unique and proprietary data and imagery AI-extracted attributes to assess the current state of a residential property's roof. Returns the score and key drivers.",
+      "status": "draft"
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "lexisnexis-url",
+    "display_name": "Lexis URL API",
+    "description": "Lexis URL API: deep links into Lexis+ (search, documents by citation or ID). Uses the Lexis+ user's session.",
+    "base_url": "https://advance.lexis.com/api",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "lexisnexis",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "commercial",
+      "auto",
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "lexisnexis.url.get_document",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/document",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "id": "{{input.id}}",
+        "collection": "{{input.collection}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retrieve a single document by URN",
+      "description": "Retrieve and display a document",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.url.get_document_citation",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/document/citation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "cite": "{{input.cite}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retrieve a single document from the API via citation",
+      "description": "Retrieve and display a document",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.url.get_document_collection_collection_type_id_doc_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/document/collection/{{input.collection_type}}/id/{{input.doc_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Retrieve a single document by ID",
+      "description": "Retrieve and display a document",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.url.get_practice_home",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/practice/home",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "area": "{{input.area}}",
+        "context": "{{input.context}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Open a Specific Area",
+      "description": "Open a specific area within Lexis®.",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.url.get_publicrecords",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/publicrecords",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Open the Public Records Home Page",
+      "description": "Open the Public Records home page.",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.url.get_search",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/search",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "q": "{{input.q}}",
+        "qlang": "{{input.qlang}}",
+        "enddate": "{{input.enddate}}",
+        "prefilter": "{{input.prefilter}}",
+        "startdate": "{{input.startdate}}",
+        "collection": "{{input.collection}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Search across the URL API",
+      "description": "Indicates the user wants to run a search and view the results.",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.url.get_shepards_citation",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/shepards/citation",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "cite": "{{input.cite}}",
+        "context": "{{input.context}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Display a Shepard's® Report for a Specific Citation",
+      "description": "Retrieve and display a Shepard's® Report for a specific citation. Your ID must be authorized for the Shepard's® Citation Service in order to view the report.",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.url.get_toc_source_source_id",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/toc/source/{{input.source_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Display a Table of Contents for a Specific Source",
+      "description": "Display a table of contents (TOC) for a specific source. Contact your your LexisNexis® account representative to find out the value for the source for which you want the TOC. Not every source has a table of contents. If you specify a source that doesn't have a TOC, you'll see an error message.",
+      "status": "draft"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "category": "public",
+  "connector": {
+    "name": "nhtsa",
+    "display_name": "NHTSA vPIC",
+    "description": "NHTSA vPIC: decode a VIN and look up makes and models. Free; no key.",
+    "base_url": "https://vpic.nhtsa.dot.gov/api/vehicles",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "nhtsa",
+    "access": "free",
+    "lines_of_business": [
+      "auto"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "nhtsa.all_makes",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/GetAllMakes",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "format": "{{input.format}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "All vehicle makes",
+      "description": "Lists every vehicle make NHTSA knows.",
+      "status": "draft"
+    },
+    {
+      "name": "nhtsa.decode_vin",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/DecodeVinValues/{{input.vin}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "format": "{{input.format}}",
+        "modelyear": "{{input.modelyear}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Decode a VIN",
+      "description": "Decodes a vehicle identification number into make, model, year and specs (flat values).",
+      "status": "draft"
+    },
+    {
+      "name": "nhtsa.models_for_make_year",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/GetModelsForMakeYear/make/{{input.make}}/modelyear/{{input.year}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "format": "{{input.format}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Models for a make and year",
+      "description": "Lists the models of a vehicle make in one model year.",
+      "status": "draft"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "lexisnexis-mlex",
+    "display_name": "LexisNexis MLex",
+    "description": "LexisNexis MLex API: regulatory and competition news and analysis. OAuth 2.0 client credentials from LexisNexis (contract required).",
+    "base_url": "https://services-api.lexisnexis.com/v1",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "lexisnexis",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "commercial",
+      "auto",
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "lexisnexis.mlex.get_legal_news",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/LegalNews",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "$top": "{{input.top}}",
+        "$skip": "{{input.skip}}",
+        "$expand": "{{input.expand}}",
+        "$filter": "{{input.filter}}",
+        "$search": "{{input.search}}",
+        "$select": "{{input.select}}",
+        "$orderby": "{{input.orderby}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Performs a search of Legal News content.",
+      "description": null,
+      "status": "draft"
+    }
+  ]
+}

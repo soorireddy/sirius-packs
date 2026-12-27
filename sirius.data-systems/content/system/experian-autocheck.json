@@ -1,0 +1,724 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "experian-autocheck",
+    "display_name": "Experian AutoCheck AccuSelect",
+    "description": "Experian AutoCheck vehicle history: title, accidents, odometer and ownership by VIN. Sandbox host; needs an Experian contract.",
+    "base_url": "https://sandbox-us-api.experian.com/automotive/accuselect",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [
+      "us-api.experian.com"
+    ],
+    "enabled": false,
+    "icon": "experian",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "auto"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "experian.autocheck.accident",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/accident",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Accident",
+      "description": "Accident API provides the total number of accident events on a vehicle along with details of the last reported accident such as dates, location and accident details if any such as airbag deployment or severity and location of damage.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.accident_plus",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/accidentplus",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Accident plus",
+      "description": "This pack provides the total number of accident events on a vehicle along all the dates and city and state of every accidents on the vehicle. Accident Plus gives more than the Accident API as that one only gives the last reported accident.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.accident_premium",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/accidentpremium",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Accident premium",
+      "description": "This is our total comprehensive package capturing all police accidents. It provides the total number of accident events on a vehicle along with details of every accidents on the vehicle such as dates, city and state, location and accident details if any such as airbag deployment or severity and location of damage. Accident Premium gives more than the Accident Plus API as pack do not give the details of the accidents location of damage and airbag information if available.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.aftermarket_vin_specifcations",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/aftermarketspecs",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Aftermarket vin specifcations",
+      "description": "The VIN Aftermarket Specifications API query provides basic VIN decode, ACES codes, and several vehicle history attributes for the VIN entered on input.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.analytics_indicators",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/analyticsindicators",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Analytics indicators",
+      "description": "Analytics Indicators API combines the power of both the AutoCheck Score and the Assured Indicators so you can quickly assess the vehicle. AutoCheck Score enables you to understand a vehicle's past quickly and easily, compare it to other similar makes and models vehicles to see how it measures up. The score ranges between 1- 100. Couple with the insight of the Assured Indicator which lets you know whether a vehicle is assured or not. A vehicle is considered assured if it has no major title brands and problems such as odometers, accidents, grey market and many others. Leveraging this knowledge will lower the risk of buying, financing, insuring or taking trade in of a vehicle with undetected problems.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.assured_indicator",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/assuredIndicator",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Assured indicator",
+      "description": "Assured Indicator API lets you know whether a vehicle is assured or not. A vehicle is considered assured if it has no major title brands and problems such as odometers, accidents, grey market and many others. Leveraging this knowledge will lower the risk of buying, financing, insuring or taking trade in of a vehicle with undetected problems.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.auto_score",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/autoscore",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Auto score",
+      "description": "Autoscore API provides the vehicles AutoCheck score, factors and high and low compare scores. AutoCheck Score is an easy to understand number that allows you to compare vehicles of similar makes and models to see how they measure up. AutoCheck score ranges between 1- 100.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.bbp",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/bbp",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Bbp",
+      "description": "BBP API checks our data from 50 state jurisdictions (not US territories or any other) to see if there are any reported title brands such as Junked or Salvaged; Dismantled; Rebuilt or Reconstructed, Flood Damaged; Fire Damaged; Hail Damaged; Manufacturer Buyback (\"Lemon Law\" vehicle); Odometer (EML, NAM or similar odometer wordings). These are the same brands that feeds the Experian AutoCheck Buyback Protection Plan. If there are any titles as described, the flag will return as Y for the respective brands and the corresponding dates of brands and city and location where the brands were issued if available.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.condition_indicators",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/conditionindicators",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Condition indicators",
+      "description": "Condition Indicator API flags the usage of the vehicle as commercial, taxi or fleet. It also includes the total number of owners and average mile details for the vehicle.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.financial_indicators",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/financialindicators",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Financial indicators",
+      "description": "Financial indicator API provides the financial information such as lease and lien flag and corresponding dates. These indicators assess vehicle value to determine loan amount/rate through automated loan origination flows and risk mitigation.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.flood_risk_indicators",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/floodRiskIndicators",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Flood risk indicators",
+      "description": "Flood Risk Indicators API helps to mitigate potential flood risk vehicles due to the impact of hurricanes and other major disaster and provide customers more transparency in business decision. It will let you know whether a flood damage or flood or other related branded titles exist on that specific vehicle if it was reported to our database. Additionally, a FEMA data flag has been created to indicate if a vehicle has been titled/registered 12 months prior in a county that has been identified as requiring Public & Individual assistance (FEMA Category A&B) for a FEMA-declared major disaster. This flag should not be interpreted as confirmation of flood-damage or even possible flood damage. It is merely provided as information regarding the registration/title history. With the use of this API, you can make more informative business decision in mitigating flood risk vehicles from all information that are available to us. This is available for FREE in our effort of helping identifying flood",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.mileage",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/mileage",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Mileage",
+      "description": "Mileage API provides the last odometer date and reading, estimated average miles (current mileage based on estimated average miles) and indicator whether there is an odometer rollback.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.mileage_premium",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/mileagepremium",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Mileage premium",
+      "description": "This pack not only gives everything in our regular Mileage Pack which consists of number of history events, rollback Flag Y/N, estimated average miles which estimate the current odometer reading, but instead of just the last odometer reading and date, it provides every single odometer reading and dates that are reported to Experian. <br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.ownership_history",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/ownershiphistory",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Ownership history",
+      "description": "Ownership API provides the total number of owners on a vehicle, first and last title or registration date, and last title number. <br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.ownership_premium",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/ownershippremium",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Ownership premium",
+      "description": "Ownership Premium API provides the total number of owners on a vehicle, all ownership dates, and other ownership details. This pack gives more than the regular Ownership API as it includes ALL owners and not just first and last.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.plate_after_market_specs",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/plateaftermarketspecs/plate/{{input.plate}}/state/{{input.state}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Plate after market specs",
+      "description": "Plate Aftermarket Specifications API is geared toward aftermarket. It provides a plate entry access to get information on whether a vehicle had an open recall and an array of all the recall information if available. This option also allows ability to translate a plate to a VIN, vehicle specifications, and ACES codes for correct parts ordering.<br> Here are sample plates and corresponding plate/state you can use for testing: HJXXXX/IA , BEAXXXX/IL, JHXXXX/IA, C5XXXX/NJ, 388XXXX/NH",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.quick_check",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/quickcheck",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Quick check",
+      "description": "The Quick Check API provides attributes that show a basic preview of a vehicles full history report with an accident check, title brand check, and one owner check. This API is meant to be a supplement for the full report via FastLink and may require an AutoCheck subscription. <br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.quick_check_plus",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/quickcheckplus",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Quick check plus",
+      "description": "The Quick Check Plus API provides attributes that show a comprehensive preview of a vehicles full history report with accident check and severity, title brand check, one owner check and ownership count, usage type, and last reported mileage. The Quick Check Plus API is meant to be a supplement for the full report via FastLink and may require an AutoCheck subscription. <br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.recall",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/recall",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Recall",
+      "description": "Recall API indicates whether a vehicle had a recall and provides an array of all the recall information if available.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.recall_plus",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/recallplus/plate/{{input.plate}}/state/{{input.state}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Recall plus",
+      "description": "Recall Plus API provides a plate entry access to get information on whether a vehicle had an open recall and an array of all the recall information if available. This option also allows ability to translate a plate to a VIN.<br>Here are sample plates and corresponding plate/state you can use for testing: HJXXXX/IA , BEAXXXX/IL, JHXXXX/IA, C5XXXX/NJ, 388XXXX/NH",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.recall_premium",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/recallpremium/plate/{{input.plate}}/state/{{input.state}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Recall premium",
+      "description": "Recall Premium API is geared toward aftermarket. It provides a plate entry access to get information on whether a vehicle had an open recall and an array of all the recall information if available. This option also allows ability to translate a plate to a VIN, vehicle specifications, and ACES codes for correct parts ordering.<br>Here are sample plates and corresponding plate/state you can use for testing: HJXXXX/IA , BEAXXXX/IL, JHXXXX/IA, C5XXXX/NJ, 388XXXX/NH",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.recall_vin_to_plate",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/recallvintoplate",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Recall vin to plate",
+      "description": "VIN to Plate Recall API provides VIN entry access to get information on whether a vehicle had an open recall and an array of all the recall information if available. This option also allows the ability to translate the input VIN to the matched plate, if available. <br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.salvage",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/salvage",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Salvage",
+      "description": "API checks our data from salvage title brands that are reported by the Division of Motor Vehicles, any vehicles that are at a salvage auctions or if any auctions announced as salvage, the salvage flag would be set to Y.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.title_brand",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/titlebrand",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Title brand",
+      "description": "Title Brand Flag API checks our data if there are any reported title brands from all US jurisdictions such as Junked or Salvaged; Dismantled; Rebuilt or Reconstructed, Flood Damaged; Fire Damaged; Hail Damaged; Manufacturer Buyback (\"Lemon Law\" vehicle); Odometer (EML, NAM or similar odometer wordings. If there are any titles as described, the flag will return as Y to signify a title issue. However, this pack do not give details as to which one.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.title_problem",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/titleproblem",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Title problem",
+      "description": "Title/Problem API helps you determine whether a vehicle has major issues by checking all title/problem issues from state, auction, salvage auction and other sources for problem such as Junked or salvaged; dismantled, rebuilt or reconstructed, flood damaged, fire damaged, hail damaged, insurance loss, manufacturer buyback (\"Lemon Law\" vehicle), odometer issues, accident, etc. and returning a Y/N indicator. Additionally, if there are information whether an airbag is deployed or if there was frame or structural damage reported to AutoCheck, you will also get that information . Whether you are a vehicle seller who wants to increase the confidence in buyers, a financial institution or insurance who wants to have transparency of the vehicle’s value or risk, this API will give you instant identification of vehicle’s past problems.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    },
+    {
+      "name": "experian.autocheck.vin_specifications",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/v1/vinspecifications",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "{{input.accept}}"
+      },
+      "query_template": {
+        "vinlist": "{{input.vinlist}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Vin specifications",
+      "description": "Vin Specification API provides the vehicle descriptions of a vehicle such as year, make, model, class, country, body and other specification details along with the total event count.<br>Here are sample VINS you can use for testing: KL1TD526X5B4XXXXX, 1GNFC130X8R2XXXXX, JA7FJ23E5JJ0XXXXX, 3C3EL55H0TT2XXXXX, 1FACP41E1LF1XXXXX",
+      "status": "draft"
+    }
+  ]
+}

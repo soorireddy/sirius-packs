@@ -1,0 +1,168 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "lexisnexis-metabase-admin",
+    "display_name": "LexisNexis Metabase Filters",
+    "description": "LexisNexis Metabase admin API: create and validate article filters. Metabase API key (contract required).",
+    "base_url": "https://admin-metabase.moreover.com/api/v2",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [],
+    "enabled": false,
+    "icon": "lexisnexis",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "commercial",
+      "auto",
+      "property"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "lexisnexis.metabase.admin.delete_filters",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/filters",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "key": "{{input.key}}"
+      },
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Deleting filters",
+      "description": "This endpoint is used to delete a specified list of existing filters.",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.metabase.admin.get_filters",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/filters",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "key": "{{input.key}}",
+        "page": "{{input.page}}",
+        "search": "{{input.search}}",
+        "ascending": "{{input.ascending}}",
+        "sorting_field": "{{input.sorting_field}}",
+        "items_per_page": "{{input.items_per_page}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get existing filters",
+      "description": "This endpoint is used to retrieve the list of existing filters for a given access key.",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.metabase.admin.post_filters",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/filters",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "key": "{{input.key}}"
+      },
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Create filters",
+      "description": "This endpoint is used to add new filters.",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.metabase.admin.post_filters_validate",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/filters/validate",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "key": "{{input.key}}"
+      },
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Validating Filters",
+      "description": "The query syntax and name can be validated by calling the validate endpoint. Unlike all the other endpoints, the validate endpoint only accepts a single pair of name and query at a time.",
+      "status": "draft"
+    },
+    {
+      "name": "lexisnexis.metabase.admin.put_filters",
+      "role": "custom",
+      "method": "PUT",
+      "url_template": "{{base}}/filters",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "key": "{{input.key}}"
+      },
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Update filters",
+      "description": "This endpoint is used to update existing filters, including activating and deactivating them.",
+      "status": "draft"
+    }
+  ]
+}

@@ -1,0 +1,999 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "experian-business",
+    "display_name": "Experian Business Information",
+    "description": "Experian commercial data: business search, credit, firmographics, liens, judgments and bankruptcies. Sandbox host; needs an Experian contract.",
+    "base_url": "https://sandbox-us-api.experian.com/businessinformation/businesses",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [
+      "us-api.experian.com"
+    ],
+    "enabled": false,
+    "icon": "experian",
+    "access": "contract",
+    "lines_of_business": [
+      "personal",
+      "auto"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "experian.business.aggregates",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/aggregates",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "BizAggs",
+      "description": "<p>Experian commercial aggregates, or BizAggs, represent over 400 unique data attributes that represent the building blocks of commercial credit. The standard BizAggs include aggregates based on tradlines, bankruptcies, liens, judgments, UCC filings, collections firmographics, and inquiries against the business. The BizAggs API allows for real-time access to the BizAggs via RESTful API, allowing you to power custom models and make decisions in an instant.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.bankruptcies",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/bankruptcies",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Business Bankruptcies",
+      "description": "<p>The Bankruptcies API can return both a summary level view of business bankruptcies and also details on each bankruptcy on file for a business, including Chapter 7, 11, and 13 bankruptcies. New bankruptcy filings are added to the Experian database within 24 hours, and bankruptcies remain on Experian's file for 9 years and 9 months.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.bci",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/bci",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Business Compliance Insight JSON",
+      "description": "<p>The Business Compliance Insight API is used for know-your-customer (KYC) investigations to learn more about the business, who runs it, and who they are affiliated with.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.bcihtml",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/bci/html",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Business Compliance Insight HTML",
+      "description": "<p>The Business Compliance Insight API is used for know-your-customer (KYC) investigations to learn more about the business, who runs it, and who they are affiliated with.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.bcipdf",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/bci/pdf",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Business Compliance Insight PDF",
+      "description": "<p>The Business Compliance Insight API is used for know-your-customer (KYC) investigations to learn more about the business, who runs it, and who they are affiliated with.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.businesscontacts",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/businesscontacts",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Business Contacts",
+      "description": "<p>The Business Contacts API provides a high-level view of business to consumer linkage for contacts affiliated with the business. The API will identify any known business owners/principals of the business, including both individual owners and company owners, as well as the known contact titles of those individuals at the business. Lastly, the API also returns a list of other businesses those contacts are affiliated with. The Business Contacts API is useful in identifying potentially undisclosed beneficial owners, as well as providing business affiliations and contact affiliations to support fraud, regulatory, or compliance investigations.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.collections",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/collections",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Commercial Collections",
+      "description": "Experian's commercial collections database is the largest in the industry and contains information contributed by collection agencies to Experian. The Collections API returns both summary and detailed information of collections activity on file for the business. Collections activity remains on Experian's file for up to 6 years.",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.corporate_linkage",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/corporatelinkage",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Corporate Linkage",
+      "description": "<p>Use the Corporate Linkage API to make better decisions through the identification of relationships within a corporate family tree. Corporate Linkage identifies financial and legal relationships between businesses of all sizes, including small and midsize businesses. Corporate Linkage enhances decision making by revealing parent company and ultimate parent relationships, allowing risk managers to assess overall corporate exposure, and to help meet \"Know Your Customer\" requirements.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.corporate_registration",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/corporateregistrations",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Corporate Registrations",
+      "description": "<p>The Corporate Registrations API identifies corporate filing information from the Secretary of State including state of origin, business structure (Corporation, LLC, etc.), date of incorporation, current status, most recent filing date, charter number, and the name and address of the registered agent.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.creditstatus",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/creditstatus",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Commercial Credit Status",
+      "description": "<p>The Credit Status API can be used to check a business against several key credit attributes, including combined tradeline count, combined account balance, current days-beyond-terms (DBT), combined recent high credit amount, the number of years on Experian's commercial database, and the number of recent credit inquiries made on the business.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.cyberscore",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/cyberscore",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Cyber Risk Score and Attributes",
+      "description": "<p>Experian’s Cyber Risk Score predicts the likelihood of a cyber-attack within the next 12 months by calculating each employee’s cyber risk exposure. The model utilizes multiple Experian datasets and proprietary linkage capabilities to create a digital identity for employees, identify cyber risky behaviors, link employees to companies, and determine an aggregate risk score for the business.</p> <ul> <li>Cyber Score Model Code = 268</li> <li>Cyber Score Model Test Subcode = 0563736</li> </ul> <p><br /></p> <ul> <li><strong>\"subcode\"</strong> – required</li> <li><strong>\"bin\"</strong> - required</li> <li><strong>\"comments\"</strong> – optional.</li> <li><strong>\"cyberRiskScore\"</strong> – Boolean. If true, receive the Cyber Risk Score</li> <li><strong>\"scoreAttributes\"</strong> – Boolean. If true, receive the Cyber Risk Attributes. Set both the \"cyberRiskScore\" and \"cyberRiskAttributes\" to true to receive both.</li> </ul>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.facts",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/facts",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Business Facts",
+      "description": "<p>Find key operational and firmographic details about business with the Business Facts API, including industry (SIC and NAICS codes), incorporation and public company status, number of years on file, annual sales and number of employees, and the names of key executive contacts.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.fraud_shields",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/fraudshields",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Commercial Fraud Shields",
+      "description": "<p>Experian's Commercial Fraud Shield provides a series of checks to screen for potential indicators of fraudulent activity. These checks examine potential listings on the OFAC warning list, whether or not the business is currently active, if the business is a previous victim of fraud, and whether or not there are potential inconsistencies between the business name, address, phone and Tax ID Number.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.governmentdetails",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/governmentdetails",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Government Details",
+      "description": "<p>The Government Details API highlights key details about a businesses activity with the US Government, including economic diversity status, government debarred indicator, contract awards, CAGE code, and more. <P> List of BINs: 400237477, 402756632, 706871274, 700000893, 700046917, 700096784, 700231129, 700417270, 709191606, 712512408, 712530141, 700802577, 700802577, 701555469, 712533455, 701555469, 712533455, 713153131, 713394768, 713632536 , 712562034, 712565718, 712583219, 712608044, 712645747, 712718513, 712828682, 712878367, 712884859 </p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.headers",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/headers",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Business Headers",
+      "description": "<p>The Business Headers API is both an individual API, and also a data segment returned with many of Experian's credit and public record APIs. The business header contains critical business identity information such as Experian's best business name on file, the full verified legal name and DBA names of the business, the business address, phone number, business Tax Identification number or Employer Identification Number (EIN), and the businesses website URL.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.intelliscoreplus",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/reports/intelliscoreplus",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Intelliscore Plus JSON",
+      "description": "<p>Our score only report in JSON format.</p> <p><strong>BIN Request</strong></p> <p>{ \"subcode\":\"0586548\", \"bin\":\"\", \"modelCode\":\"\", \"comments\":\"\" } </p> <p><strong>Business Name and Address Request</strong></p> <p>{ \"subcode\": \"0586548\", \"name\": \"\", \"street\": \"\", \"city\": \"\", \"state\": \"\", \"zip\": \"\", \"phone\":\"\", \"taxId\":\"\", \"modelCode\":\"\", comments\": \"\" } </p> <p>Sample subcodes for Intelliscore Plus version 3</p> <ul> <li>IPv3 Logistic Regression - 0586286</li> <li>IPv3 Machine Learning - 0586548</li> <p>&nbsp;</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.intelliscoreplushtml",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/reports/intelliscoreplus/html",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Intelliscore Plus HTML",
+      "description": "<p>Our score only report in HTML format.</p> <p><strong>Note:</strong> To fully render the report you will need to obtain reference files from Experian, including images, css, and javascript. Please contact us at bisapi.support@experian.com for more information.</p> <p><strong>Note:</strong> The HTML response is wrapped inside JSON, so the double quotes are escaped. To test the HTML API, you have to unescape the quotes. Typically, if you read the result attribute of the API response programmatically using a client application, the unescaping will be done automatically.</p> <p><strong>BIN Request</strong></p> <p>{ \"subcode\":\"0586548\", \"bin\":\"\", \"modelCode\":\"\", \"comments\":\"\" } </p> <p><strong>Business Name and Address Request</strong></p> <p>{ \"subcode\": \"0586548\", \"name\": \"\", \"street\": \"\", \"city\": \"\", \"state\": \"\", \"zip\": \"\", \"phone\":\"\", \"taxId\":\"\", \"modelCode\":\"\", comments\": \"\" } </p> <p>Sample subcodes for Intelliscore Plus version 3</p> <ul> <li>IPv3 Logistic Regression - 0586286</li>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.intelliscorepluspdf",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/reports/intelliscoreplus/pdf",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Intelliscore Plus PDF",
+      "description": "<p>Our score only report in PDF format.</p> <p><strong>Note:</strong> The PDF response is Base64 encoded and wrapped inside JSON. You need to Base64 decode the string <code>results</code> and save it as a PDF file to see the PDF Report using a PDF Viewer.</p> <p><strong>BIN Request</strong></p> <p>{ \"subcode\":\"0586548\", \"bin\":\"\", \"modelCode\":\"\", \"comments\":\"\" } </p> <p><strong>Business Name and Address Request</strong></p> <p>{ \"subcode\": \"0586548\", \"name\": \"\", \"street\": \"\", \"city\": \"\", \"state\": \"\", \"zip\": \"\", \"phone\":\"\", \"taxId\":\"\", \"modelCode\":\"\", comments\": \"\" } </p> <p>Sample subcodes for Intelliscore Plus version 3</p> <ul> <li>IPv3 Logistic Regression - 0586286</li> <li>IPv3 Machine Learning - 0586548</li> <p>&nbsp;</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.istwatch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/istwatch",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "IST Watch",
+      "description": "The IST Watch API allows you to meet OFAC regulatory compliance compliance and screen for a number of compliance and global watchlists",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.judgments",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/judgments",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Business Judgments",
+      "description": "<p>The Judgments API returns the total number of judgments and judgment balances and details on each judgment on file for the business. Judgments are court decisions directing a business to make payments to a plaintiff. Judgments are kept on file by Experian for 6 years and 9 months.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.legal_collection_summaries",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/legalcollectionsummaries",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Legal Filings and Collections Summaries",
+      "description": "<p>The Legal Filings and Collections Summaries API provides a quick summary of commercial public record and collections activity on a business. The API provides a count and balance of all legal items, and individual counts and balances for bankruptcies, liens, judgments, UCC filings, and collections that are on file. These powerful attributes can be used as a key piece of your credit scorecard.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.liens",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/liens",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Business Liens",
+      "description": "<p>The Liens API returns the total number of tax liens and lien balances and also details on each tax lien on file for a business. A tax lien is a claim on the property or goods of a business by a governmental tax agency. Tax liens are kept on file by Experian for 6 years and 9 months.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.multisegments",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/multisegments",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "MultiSegments. Request a la carte segments in a single call",
+      "description": "<p>The MultiSegments API allows you to call the data segments available in most of the endpoints in the Businesses API in a single API call, simplifying your development process and potentially improving your API response time experience.</p> <BR><p>The list of segments that can be called from the MultiSegments API are:</p> <p>bankruptcyDetail, bankruptcySummary, collectionsDetail, collectionsSummary, businessContacts, corporateLinkageFull, corporateLinkagePartial, corporateRegistration, creditStatus, businessFacts, fraudShield, istWatch, header, judgmentDetail, judgmentSummary, legalFilingsCollectionsSummary, legalFilingsSummary, lienDetail, lienSummary, reverseAddress, reversePhone, reverseTaxId, riskDashboard, commercialScore, fsrScore, tradePaymentSummary, tradePaymentTotals, tradePaymentTrends, tradePaymentExperiences, uccFilingsDetail, uccFilingsSummary</p> <p>Sample subcodes for Intelliscore Plus version 3</p> <ul> <li>IPv3 Logistic Regression - 0586286</li> <li>IPv3 Machine Lea",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.premierprofiles",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/reports/premierprofiles",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Premier Profiles JSON",
+      "description": "<p>Imagine a report that provides a full picture of each new business customer; highlighting their strengths and vulnerabilities and in-depth details of its financial activities. The Premier Profile API from Experian delivers this superior level of customer information, allowing you to do business with confidence. Providing views of business payment performance, public record history, and company backgrounds, the Premier Profile lets you quickly and precisely determine a business's creditworthiness and consistently make better, more profitable decisions.</p> <p><strong>BIN Request</strong></p> <p>{ \"subcode\":\"0586548\", \"bin\":\"\", \"modelCode\":\"\", \"comments\":\"\" } </p> <p><strong>Business Name and Address Request</strong></p> <p>{ \"subcode\": \"0586548\", \"name\": \"\", \"street\": \"\", \"city\": \"\", \"state\": \"\", \"zip\": \"\", \"phone\":\"\", \"taxId\":\"\", \"modelCode\":\"\", comments\": \"\" } </p> <p>Sample subcodes for Intelliscore Plus version 3</p> <ul> <li>IPv3 Logistic Regression - 0586286</li> <li>IPv3 Machi",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.premierprofileshtml",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/reports/premierprofiles/html",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Premier Profiles HTML",
+      "description": "<p>The Premier Profile HTML API returns our flagship Premier Profile Report in HTML format so that it can be quickly rendered in your own application.</p> <p><strong>Note:</strong> To fully render the report you will need to obtain reference files from Experian, including images, css, and javascript. Please contact us at bisapi.support@experian.com for more information.</p> <p><strong>Note:</strong> The HTML response is wrapped inside JSON, so the double quotes are escaped. To test the HTML API, you have to unescape the quotes. Typically, if you read the result attribute of the API response programmatically using a client application, the unescaping will be done automatically.</p> <p><strong>BIN Request</strong></p> <p>{ \"subcode\":\"0586548\", \"bin\":\"\", \"modelCode\":\"\", \"comments\":\"\" } </p> <p><strong>Business Name and Address Request</strong></p> <p>{ \"subcode\": \"0586548\", \"name\": \"\", \"street\": \"\", \"city\": \"\", \"state\": \"\", \"zip\": \"\", \"phone\":\"\", \"taxId\":\"\", \"modelCode\":\"\", comments\": \"\"",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.premierprofilespdf",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/reports/premierprofiles/pdf",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Premier Profiles PDF",
+      "description": "<p>The Premier Profile PDF API returns our flagship Premier Profile Report in PDF format so that it can be quickly rendered in your own application.</p> <p><strong>Note:</strong> The PDF response is Base64 encoded and wrapped inside JSON. You need to Base64 decode the string <code>results</code> and save it as a PDF file to see the PDF Report using a PDF Viewer.</p> <p><strong>BIN Request</strong></p> <p>{ \"subcode\":\"0586548\", \"bin\":\"\", \"modelCode\":\"\", \"comments\":\"\" } </p> <p><strong>Business Name and Address Request</strong></p> <p>{ \"subcode\": \"0586548\", \"name\": \"\", \"street\": \"\", \"city\": \"\", \"state\": \"\", \"zip\": \"\", \"phone\":\"\", \"taxId\":\"\", \"modelCode\":\"\", comments\": \"\" } </p> <p>Sample subcodes for Intelliscore Plus version 3</p> <ul> <li>IPv3 Logistic Regression - 0586286</li> <li>IPv3 Machine Learning - 0586548</li> <p>&nbsp;</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.quicksearch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/quicksearch",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Quick Search. Our secondary search method",
+      "description": "<p>Experian's proprietary Quick Search API is powered by OneSearch, our advanced search/match technology and offers new ways to search for a business within Experian's commercial database. Quick Search API users can search by:</p> <p><ul> <li>Business Name</li> <li>Address</li> <li>Phone Number</li> <li>Contact Name</li> <li>Business Identification Number (BIN)</li> </ul></p> <p>Quick Search contains millions of active businesses and the most inquiried upon businesses in Experian's database. If you don't find a result using Quick Search, please don't stop there. Use Experian's Advanced Search to perform a more extensive search of Experian's database.</p> <p>Search Automation. For users looking to automate their search/match workflow, it is recommend to use our Advanced Search and our Match Reliability Code. The Quick Search API does not provide a Match Reliability Code; it uses a more flexible search algorithm primarily targeted to human users as a type-ahead search.</p> <p>Billing and",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.reverseaddresses",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/reverseaddresses",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Reverse Addresses",
+      "description": "<p>The Reverse Addresses API returns back businesses that are affiliated with an input address. Street address, city, state, and zip code are all required fields on your request input.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.reversephones",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/reversephones",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Reverse Phones",
+      "description": "<p>The Reverse Phones API returns back businesses that are affiliated with an input phone number. The phone number input should be a US based phone number.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.reversetaxids",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/reversetaxids",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Reverse TaxIDs",
+      "description": "<p>The Reverse Tax IDs API returns back businesses that are affiliated with an input Tax ID (EIN). The input Tax ID should be an Employer Identification Number - not a consumer SSN.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.riskdashboards",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/riskdashboards",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Commercial Risk Dashboards",
+      "description": "<p>Experian's Commercial Risk Dashboards API contains a summary of credit information that can be used to quickly understand the financial health of a business. Included are both of Experian's commercial risk scores, including the Intelliscore Plus and Financial Stability Risk scores, Experian's recommended credit limit amount, current DBT and derogatory legal count, and a count of potential indicators of fraud.</p> <p>Sample subcodes for Intelliscore Plus version 3</p> <ul> <li>IPv3 Logistic Regression - 0586286</li> <li>IPv3 Machine Learning - 0586548</li> <p>&nbsp;</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.scores",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/scores",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Commercial Scores",
+      "description": "<p>The Commercial Scores API allows you to request Experian's Intelliscore Plus Score, Financial Stability Risk Score, or Commercial Recovery Score, or any combination thereof. </p> <p>Sample subcodes for Intelliscore Plus version 3</p> <ul> <li>IPv3 Logistic Regression - 0586286</li> <li>IPv3 Machine Learning - 0586548</li> </ul> <p>Sample subcode for Commercial Recovery Score (Collections Score)</p> <ul> <li>Commercial Recovery Score Logistic Regression (Model 243) - 0517614</li> <li>Commercial Recovery Score Machine Learning (Model 245) - 0517614</li> </ul> <p>&nbsp;</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.scoressearch",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/scores/search",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Scores Auto Search",
+      "description": "<p>The Scores Auto Search API provides our Scores API response, but with a Business Name and Address request input. The Commercial Scores API allows you to request Experian's Intelliscore Plus Score, Financial Stability Risk Score, or Commercial Recovery Score, or any combination thereof.</p> <p>Scores Auto Search uses the following inputs:</p> <p> <ul> <li>Business Name, City and State - Required</li> <li>Street Address, Zip Code, Phone and Tax ID - Optional</li> <li>Match Reliability Code - Optional. The default MRC value is 96, if not specified</li> <li>Geo - Optional. Geo set as true will return geographic data on the location</li> <li>Comments - Optional. Echos back in your response.</li> <li>Commercial Score - Optional. Controls if you receive commercial score info</li> <li>FSR Score - Optional. Controls if you receive FSR score info</li> <li>Colllections Score (object) - Optional. Controls if you receive the Collections score info</li> <li>Subcode - Required</li> </ul> </p> <p>S",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.search",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/search",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Advanced Business Search. The primary search method",
+      "description": "<p>The Business Search API allows you to leverage Experian's powerful search match technology to find information on a business. The Search API presents a list of business to the business you are searching for, ranked by match reliability code. Each business returned in the list will include the legal name, address, and phone number of the business Experian has on file, and optionally business geocode data. Additionally, several depth indicators show the businesses trade line activity and the availability of other key data, each of which help provide confidence in having the best matching business based on your search input.</p><br> <p><strong>SBCS Consortium Members</strong> can use the Businesses API /search endpoint.</p> <p><strong>SBFE Consortium Members</strong> must use the <a href=\"/products/us/businesses/small-business-financial-exchangetm\">SBFE MultiSegments API</a>, using either the List of Similars product option to search for a business, or a Name/Address request for automa",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.trades",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/trades",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Commercial Trades",
+      "description": "<p>Use the Trades API to request a summary or detail of all continuous, new, and additional payment experiences, and request snapshots of monthly and quarterly payment trends. Investigating detailed tradeline activity is essential for developing a deeper understanding of a business applicant's credit risk and payment history.</p>",
+      "status": "draft"
+    },
+    {
+      "name": "experian.business.uccfilings",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/v1/uccfilings",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-comments": "{{input.x_comments}}",
+        "Content-Type": "{{input.content_type}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "UCC Filings",
+      "description": "<p>The UCC Filings API returns both summary and detail level views of Uniform Commercial Code-1 Filings (UCC-1) filed with the Secretary of State. UCC Filings identify lenders or financial institutions that have a secured interest in a particular piece of property; this is very important when the collateral includes substantial, or derogatory items such as Accounts Receivable, Contracts, Inventory, or Notes Receivable. Experian keeps UCCs on file for 5 years.</p>",
+      "status": "draft"
+    }
+  ]
+}

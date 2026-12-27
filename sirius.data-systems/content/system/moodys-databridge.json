@@ -1,0 +1,1175 @@
+{
+  "format": 1,
+  "category": "location",
+  "connector": {
+    "name": "moodys-databridge",
+    "display_name": "Moody's Data Bridge",
+    "description": "Moody's RMS Data Bridge: managed SQL Server data access for EDM/RDM databases (servers, databases, imports, exports, jobs). Intelligent Risk Platform API key; US data center (EU host allowed).",
+    "base_url": "https://api-use1.rms.com",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "timeout_ms": 30000,
+    "allowed_hosts": [
+      "api-euw1.rms.com"
+    ],
+    "enabled": false,
+    "icon": "moodys",
+    "access": "contract",
+    "lines_of_business": [
+      "property",
+      "commercial"
+    ],
+    "tags": []
+  },
+  "mappings": [],
+  "actions": [
+    {
+      "name": "moodys.data_bridge.archive_database",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Databases/{{input.database_name}}/archive",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-rms-resource-group-id": "{{input.x_rms_resource_group_id}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Archive database",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.completemultipartupload",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/databases/{{input.database_name}}/{{input.file_extension}}/complete-upload",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Complete multipart upload",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.createdatabase",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Databases",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Create database",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.createlogin",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Logins",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        202
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Create login",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.delete_link",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/linked-servers/{{input.linked_server_name}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Delete link to server instance",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.deletearchive",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Archives/{{input.archive_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Delete archive",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.deletedatabasesession",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/databases/{{input.database_name}}/sessions/{{input.spid}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Delete database session",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.deleteinstancelogin",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Logins/{{input.login_name}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        202,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Delete server instance login",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.deleteipaddress",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/databridge/v1/Cluster/allowed-ips/{{input.ip_address}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Delete IP address",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.deleteipaddresses",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/databridge/v1/Cluster/allowed-ips/{{input.cidr_ip_address}}/{{input.cidr_ip_prefix}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Delete range of IP addresses",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.deletesession",
+      "role": "custom",
+      "method": "DELETE",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/sessions/{{input.spid}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200,
+        204
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Delete session",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.exportdatabase",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Databases/{{input.database_name}}/export",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "exportTo": "{{input.export_to}}",
+        "detachOnly": "{{input.detach_only}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        202
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Export database to URI",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.get_acl",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/Cluster",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get Data Bridge ACL",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.get_linked_servers",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/linked-servers",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get linked server instances",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getarchive",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Archives/{{input.archive_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get archive",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getarchives",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Archives",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "sort": "{{input.sort}}",
+        "limit": "{{input.limit}}",
+        "filter": "{{input.filter}}",
+        "offset": "{{input.offset}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "List archives by server instance",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getclientip",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/MyIp",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get client IP",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getdatabasebyinstance",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Databases/{{input.database_name}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get database",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getdatabasesbyinstance",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Databases",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "sort": "{{input.sort}}",
+        "adminAccess": "{{input.admin_access}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "List databases",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getinstance",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get server instance",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getinstances",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/sql-instances",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "List server instances",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getipaddresses",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/Cluster/allowed-ips",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get IP addresses",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getjobdetails",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/Jobs/{{input.job_id}}/details",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get job details",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getjobdetailsbyserver",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/jobs/{{input.job_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get job by server instance",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getjobsbyserver",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/jobs",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "List jobs by server instance",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getjobstatus",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/Jobs/{{input.job_id}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get job status",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getloginsbyinstance",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Logins",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "List logins by server instance",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getsessionsbydatabase",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/databases/{{input.database_name}}/sessions",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "List sessions by database",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getsessionsbyserver",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/sessions",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "filter": "{{input.filter}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "List sessions by server instance",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.getuploaddirectoryuri",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Databases/{{input.database_name}}/import",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {
+        "importFrom": "{{input.import_from}}"
+      },
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get upload directory URI",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.geturiformultipartupload",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/databases/{{input.database_name}}/{{input.file_extension}}/upload-part/{{input.upload_id}}/{{input.part_number}}",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get pre-signed URL for multipart upload",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.identifyencryptedconnection",
+      "role": "custom",
+      "method": "GET",
+      "url_template": "{{base}}/databridge/v1/Cluster/server-security",
+      "side_effect": "read",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Get cluster security",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.initiatemultipartupload",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/databases/{{input.database_name}}/{{input.file_extension}}/init-upload",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": null,
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Initiate multipart upload",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.link_server",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/linked-servers",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Create link to server instance",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.movedatabase",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Databases/{{input.database_name}}/move",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        202
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Move database",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.overwriteacl",
+      "role": "custom",
+      "method": "PATCH",
+      "url_template": "{{base}}/databridge/v1/Cluster/allowed-ips",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Overwrite Data Bridge ACL",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.pindatabase",
+      "role": "custom",
+      "method": "PUT",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Databases/{{input.database_name}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Pin database",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.renamedatabase",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Databases/{{input.database_name}}/rename",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        202
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Rename database",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.restorearchive",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Archives/{{input.archive_id}}/restore",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        202
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Restore database from archive",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.settlsprotocolversion",
+      "role": "custom",
+      "method": "PUT",
+      "url_template": "{{base}}/databridge/v1/Cluster/server-security",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Set TLS protocol version",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.shrinkdatabase",
+      "role": "custom",
+      "method": "POST",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Databases/{{input.database_name}}/shrink",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        202
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Shrink database",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.update_archive",
+      "role": "custom",
+      "method": "PATCH",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Databases/{{input.database_name}}/archives/{{input.archive_id}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json",
+        "x-rms-resource-group-id": "{{input.x_rms_resource_group_id}}"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Update archive",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.updateacl",
+      "role": "custom",
+      "method": "PUT",
+      "url_template": "{{base}}/databridge/v1/Cluster/allowed-ips",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Update Data Bridge ACL",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.updateloginpassword",
+      "role": "custom",
+      "method": "PATCH",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/Logins/{{input.login_name}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Update login password",
+      "description": null,
+      "status": "draft"
+    },
+    {
+      "name": "moodys.data_bridge.uploaddatapartbynumber",
+      "role": "custom",
+      "method": "PUT",
+      "url_template": "{{base}}/databridge/v1/sql-instances/{{input.instance_name}}/databases/{{input.database_name}}/{{input.file_extension}}/upload-part/{{input.upload_id}}/{{input.part_number}}",
+      "side_effect": "write",
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "query_template": {},
+      "body_template": "{{input.body}}",
+      "response_mapping": {},
+      "success_codes": [
+        200
+      ],
+      "idempotency": null,
+      "pagination": null,
+      "timeout_ms": 10000,
+      "retry_policy": {},
+      "rate_limit_per_minute": null,
+      "schema_version": 1,
+      "display_name": "Upload data part by number",
+      "description": null,
+      "status": "draft"
+    }
+  ]
+}
