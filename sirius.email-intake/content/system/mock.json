@@ -1,0 +1,165 @@
+{
+  "format": 1,
+  "category": "data",
+  "connector": {
+    "name": "mock",
+    "display_name": "MOCK",
+    "description": "Sample REST system (mockapi.io) to try endpoints, mappings and flows without a real system of record.",
+    "base_url": "https://6a3cd0c0d8e212699e22cc9c.mockapi.io",
+    "default_headers": {
+      "Accept": "application/json"
+    },
+    "enabled": true
+  },
+  "mappings": [
+    {
+      "name": "mock.intake_response",
+      "display_name": "Mock intake response",
+      "description": "One intake record of the mock API, as the fields flows use.",
+      "definition": {
+        "source_fields": [
+          {
+            "path": "id",
+            "type": "text"
+          },
+          {
+            "path": "correlation_id",
+            "type": "text"
+          },
+          {
+            "path": "confirmed_intent",
+            "type": "text"
+          },
+          {
+            "path": "record_id",
+            "type": "text"
+          },
+          {
+            "path": "container_name",
+            "type": "text"
+          },
+          {
+            "path": "folder_path",
+            "type": "text"
+          },
+          {
+            "path": "callback_url",
+            "type": "text"
+          },
+          {
+            "path": "comments",
+            "type": "text"
+          },
+          {
+            "path": "sdf",
+            "type": "text"
+          }
+        ],
+        "target_fields": [
+          {
+            "path": "id",
+            "type": "text"
+          },
+          {
+            "path": "correlationid",
+            "type": "text"
+          },
+          {
+            "path": "intent",
+            "type": "text"
+          },
+          {
+            "path": "record",
+            "type": "text"
+          },
+          {
+            "path": "container",
+            "type": "text"
+          },
+          {
+            "path": "folder",
+            "type": "text"
+          }
+        ],
+        "links": [
+          {
+            "source": "source:id",
+            "target": "target:id"
+          },
+          {
+            "source": "source:correlation_id",
+            "target": "target:correlationid"
+          },
+          {
+            "source": "source:confirmed_intent",
+            "target": "target:intent"
+          },
+          {
+            "source": "source:record_id",
+            "target": "target:record"
+          },
+          {
+            "source": "source:container_name",
+            "target": "target:container"
+          },
+          {
+            "source": "source:folder_path",
+            "target": "target:folder"
+          }
+        ]
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "mock.get",
+      "display_name": "List intake records",
+      "description": "Lists every intake record on the mock system.",
+      "method": "GET",
+      "url_template": "{{base}}/api/v1/intake",
+      "success_codes": [
+        200
+      ],
+      "response_message_mapping": "mock.intake_response",
+      "status": "published"
+    },
+    {
+      "name": "mock.get_by_id",
+      "display_name": "Get an intake record",
+      "description": "Reads one intake record by its id.",
+      "method": "GET",
+      "url_template": "{{base}}/api/v1/intake/{{input.id}}",
+      "success_codes": [
+        200
+      ],
+      "response_message_mapping": "mock.intake_response",
+      "status": "published"
+    },
+    {
+      "name": "mock.post",
+      "display_name": "Create an intake record",
+      "description": "Creates an intake record from the request body.",
+      "method": "POST",
+      "url_template": "{{base}}/api/v1/intake",
+      "body_template": "{{input.body}}",
+      "success_codes": [
+        200,
+        201
+      ],
+      "response_message_mapping": "mock.intake_response",
+      "status": "published"
+    },
+    {
+      "name": "mock.delete",
+      "display_name": "Delete an intake record",
+      "description": "Deletes one intake record by its id.",
+      "method": "DELETE",
+      "url_template": "{{base}}/api/v1/intake/{{input.id}}",
+      "success_codes": [
+        200,
+        204
+      ],
+      "status": "published"
+    }
+  ]
+}

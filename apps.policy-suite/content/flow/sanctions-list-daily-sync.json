@@ -1,7 +1,6 @@
 {
   "name": "Sanctions list daily sync",
   "description": "Every day at 06:00 UTC: downloads the OFAC SDN and Consolidated lists as files and loads them into the Sanctions list entries table (changed entries updated, new ones added, delisted ones removed).",
-  "retired": false,
   "sample": {},
   "design": {
     "name": "sanctions-daily-sync",
