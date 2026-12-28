@@ -51,20 +51,10 @@
       "module": "Policy Suite"
     },
     {
-      "icon": "history",
-      "label": "Recommendation history",
-      "module": "ai-studio",
-      "permission": "product.recommendation.read",
-      "section": "Products",
-      "target": "/products/recommendations",
-      "target_kind": "route"
-    },
-    {
       "icon": "wand-sparkles",
       "label": "Recommend products",
       "module": "ai-studio",
       "permission": "product.recommendation.run",
-      "section": "Products",
       "target": "/ai-studio/recommend",
       "target_kind": "route"
     },
