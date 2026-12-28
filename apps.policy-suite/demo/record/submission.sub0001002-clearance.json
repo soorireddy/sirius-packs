@@ -1,0 +1,13 @@
+{
+  "values": {
+    "short_description": "Pacific Rim Logistics - Clearance",
+    "channel": "email",
+    "priority": 2,
+    "reference": "SUB0001002",
+    "insured": "Pacific Rim Logistics",
+    "broker": "Marsh McLennan",
+    "line_of_business": "marine",
+    "stage": "clearance",
+    "activity": "Insured Verification"
+  }
+}

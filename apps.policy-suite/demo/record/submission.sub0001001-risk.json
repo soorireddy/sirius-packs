@@ -1,0 +1,14 @@
+{
+  "values": {
+    "short_description": "Apex Aero Services - Risk assessment",
+    "channel": "email",
+    "priority": 4,
+    "reference": "SUB0001001",
+    "insured": "Apex Aero Services",
+    "broker": "Lockton Companies",
+    "line_of_business": "aviation",
+    "stage": "risk",
+    "activity": "Underwriter Narrative",
+    "risk_cell": "3-3"
+  }
+}

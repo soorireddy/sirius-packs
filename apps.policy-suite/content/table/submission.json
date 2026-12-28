@@ -1,0 +1,149 @@
+{
+  "description": "A submission at one underwriting stage: each record is a case of its own type, worked by the submission playbook",
+  "label": "Submissions",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "read",
+        "update"
+      ],
+      "roles": {}
+    },
+    "extends": "case",
+    "display_column": "insured",
+    "columns": [
+      {
+        "label": "Submission",
+        "name": "reference",
+        "type": "string",
+        "required": true,
+        "max_length": 20,
+        "hint": "The submission number the stage cases share (SUB0001010)"
+      },
+      {
+        "label": "Insured name",
+        "name": "insured",
+        "type": "string",
+        "required": true,
+        "max_length": 120
+      },
+      {
+        "label": "Broker",
+        "name": "broker",
+        "type": "string",
+        "max_length": 120
+      },
+      {
+        "label": "Line of business",
+        "name": "line_of_business",
+        "type": "choice",
+        "choices": [
+          {
+            "active": true,
+            "label": "Auto",
+            "order": 1,
+            "value": "auto"
+          },
+          {
+            "active": true,
+            "label": "Aviation",
+            "order": 2,
+            "value": "aviation"
+          },
+          {
+            "active": true,
+            "label": "Casualty",
+            "order": 3,
+            "value": "casualty"
+          },
+          {
+            "active": true,
+            "label": "Construction",
+            "order": 4,
+            "value": "construction"
+          },
+          {
+            "active": true,
+            "label": "Cyber",
+            "order": 5,
+            "value": "cyber"
+          },
+          {
+            "active": true,
+            "label": "Energy",
+            "order": 6,
+            "value": "energy"
+          },
+          {
+            "active": true,
+            "label": "General",
+            "order": 7,
+            "value": "general"
+          },
+          {
+            "active": true,
+            "label": "Marine",
+            "order": 8,
+            "value": "marine"
+          },
+          {
+            "active": true,
+            "label": "Property",
+            "order": 9,
+            "value": "property"
+          }
+        ]
+      },
+      {
+        "label": "Stage",
+        "name": "stage",
+        "type": "choice",
+        "required": true,
+        "default": "clearance",
+        "choices": [
+          {
+            "active": true,
+            "label": "Clearance",
+            "order": 1,
+            "value": "clearance"
+          },
+          {
+            "active": true,
+            "label": "Risk assessment",
+            "order": 2,
+            "value": "risk"
+          },
+          {
+            "active": true,
+            "label": "Exposure management",
+            "order": 3,
+            "value": "exposure"
+          },
+          {
+            "active": true,
+            "label": "Quote & bind",
+            "order": 4,
+            "value": "quote"
+          }
+        ]
+      },
+      {
+        "label": "Activity",
+        "name": "activity",
+        "type": "string",
+        "max_length": 80,
+        "hint": "The playbook activity the case is at"
+      },
+      {
+        "label": "Risk cell",
+        "name": "risk_cell",
+        "type": "string",
+        "max_length": 5,
+        "hint": "Its cell on the risk heat map (row-column)"
+      }
+    ]
+  }
+}

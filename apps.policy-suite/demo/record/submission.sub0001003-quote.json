@@ -1,0 +1,13 @@
+{
+  "values": {
+    "short_description": "Metro Fleet Logistics Inc - Quote & bind",
+    "channel": "email",
+    "priority": 2,
+    "reference": "SUB0001003",
+    "insured": "Metro Fleet Logistics Inc",
+    "broker": "Aon",
+    "line_of_business": "auto",
+    "stage": "quote",
+    "activity": "Check for Sanctions"
+  }
+}

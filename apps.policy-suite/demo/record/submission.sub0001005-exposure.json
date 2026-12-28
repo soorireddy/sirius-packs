@@ -1,0 +1,13 @@
+{
+  "values": {
+    "short_description": "Blue Meridian Shipping Ltd - Exposure management",
+    "channel": "email",
+    "priority": 2,
+    "reference": "SUB0001005",
+    "insured": "Blue Meridian Shipping Ltd",
+    "broker": "Lockton Companies",
+    "line_of_business": "marine",
+    "stage": "exposure",
+    "activity": "Geo Mapping"
+  }
+}

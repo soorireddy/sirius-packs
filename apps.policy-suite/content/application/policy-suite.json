@@ -1,69 +1,58 @@
 {
-  "description": "Products, rules and recommendations, policies, insured fleets, vehicles, trucks and the sanctions list.",
+  "description": "Underwriting workspace, products, rules and recommendations, policies, insured fleets and the sanctions list.",
   "icon": "shield-check",
   "menu": [
+    {
+      "icon": "layout-dashboard",
+      "label": "Dashboard",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "target": "/policysuite/dashboard",
+      "target_kind": "route"
+    },
+    {
+      "icon": "badge-check",
+      "label": "Clearance",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "section": "Workspace",
+      "target": "/workspace/clearance",
+      "target_kind": "route"
+    },
+    {
+      "icon": "shield-check",
+      "label": "Risk assessment",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "section": "Workspace",
+      "target": "/workspace/risk",
+      "target_kind": "route"
+    },
+    {
+      "icon": "globe",
+      "label": "Exposure management",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "section": "Workspace",
+      "target": "/workspace/exposure",
+      "target_kind": "route"
+    },
+    {
+      "icon": "file-signature",
+      "label": "Quote & bind",
+      "module": "Policy Suite",
+      "permission": "record.read",
+      "section": "Workspace",
+      "target": "/workspace/quote-bind",
+      "target_kind": "route"
+    },
     {
       "icon": "briefcase-business",
       "label": "Fleets",
       "module": "Policy Suite",
       "permission": "record.read",
+      "section": "Records",
       "target": "/builder/tables/fleet/records",
-      "target_kind": "route"
-    },
-    {
-      "icon": "package",
-      "label": "Vehicles",
-      "module": "Policy Suite",
-      "permission": "record.read",
-      "target": "/builder/tables/vehicle/records",
-      "target_kind": "route"
-    },
-    {
-      "icon": "package",
-      "label": "Trucks",
-      "module": "Policy Suite",
-      "permission": "record.read",
-      "target": "/builder/tables/truck/records",
-      "target_kind": "route"
-    },
-    {
-      "icon": "shield-alert",
-      "label": "Sanctions list",
-      "module": "Policy Suite",
-      "permission": "record.read",
-      "target": "/builder/tables/sanction_entry/records",
-      "target_kind": "route"
-    },
-    {
-      "icon": "package",
-      "label": "Products",
-      "module": "Policy Suite",
-      "permission": "record.read",
-      "target": "/builder/tables/product/records",
-      "target_kind": "route"
-    },
-    {
-      "icon": "list-checks",
-      "label": "Product rules",
-      "module": "Policy Suite",
-      "permission": "record.read",
-      "target": "/builder/tables/product_rule/records",
-      "target_kind": "route"
-    },
-    {
-      "icon": "sliders-horizontal",
-      "label": "Product criteria",
-      "module": "Policy Suite",
-      "permission": "record.read",
-      "target": "/builder/tables/product_criterion/records",
-      "target_kind": "route"
-    },
-    {
-      "icon": "tags",
-      "label": "Value aliases",
-      "module": "Policy Suite",
-      "permission": "record.read",
-      "target": "/builder/tables/value_alias/records",
       "target_kind": "route"
     },
     {
@@ -71,23 +60,79 @@
       "label": "Policies",
       "module": "Policy Suite",
       "permission": "record.read",
+      "section": "Records",
       "target": "/builder/tables/policy/records",
       "target_kind": "route"
     },
     {
-      "icon": "sparkles",
-      "label": "Recommendations",
+      "icon": "package",
+      "label": "Trucks",
       "module": "Policy Suite",
       "permission": "record.read",
-      "target": "/builder/tables/product_recommendation/records",
+      "section": "Records",
+      "target": "/builder/tables/truck/records",
       "target_kind": "route"
     },
     {
-      "icon": "list-ordered",
-      "label": "Recommended products",
+      "icon": "package",
+      "label": "Vehicles",
       "module": "Policy Suite",
       "permission": "record.read",
-      "target": "/builder/tables/recommendation_item/records",
+      "section": "Records",
+      "target": "/builder/tables/vehicle/records",
+      "target_kind": "route"
+    },
+    {
+      "icon": "history",
+      "label": "Recommendation history",
+      "module": "ai-studio",
+      "permission": "product.recommendation.read",
+      "section": "Products",
+      "target": "/products/recommendations",
+      "target_kind": "route"
+    },
+    {
+      "icon": "wand-sparkles",
+      "label": "Recommend products",
+      "module": "ai-studio",
+      "permission": "product.recommendation.run",
+      "section": "Products",
+      "target": "/ai-studio/recommend",
+      "target_kind": "route"
+    },
+    {
+      "icon": "git-compare-arrows",
+      "label": "Criteria mapping",
+      "module": "setup",
+      "permission": "product.rule.read",
+      "section": "Products",
+      "target": "/products/criteria",
+      "target_kind": "route"
+    },
+    {
+      "icon": "list-checks",
+      "label": "Matching rules",
+      "module": "setup",
+      "permission": "product.rule.read",
+      "section": "Products",
+      "target": "/products/rules",
+      "target_kind": "route"
+    },
+    {
+      "icon": "package",
+      "label": "Product catalogue",
+      "module": "setup",
+      "permission": "product.catalog.read",
+      "section": "Products",
+      "target": "/products",
+      "target_kind": "route"
+    },
+    {
+      "icon": "shield-alert",
+      "label": "Sanctions list",
+      "module": "setup",
+      "permission": "record.read",
+      "target": "/builder/tables/sanction_entry/records",
       "target_kind": "route"
     }
   ],

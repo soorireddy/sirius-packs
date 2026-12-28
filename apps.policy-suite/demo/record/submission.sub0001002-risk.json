@@ -1,0 +1,14 @@
+{
+  "values": {
+    "short_description": "Pacific Rim Logistics - Risk assessment",
+    "channel": "email",
+    "priority": 2,
+    "reference": "SUB0001002",
+    "insured": "Pacific Rim Logistics",
+    "broker": "Marsh McLennan",
+    "line_of_business": "marine",
+    "stage": "risk",
+    "activity": "Bind Propensity",
+    "risk_cell": "1-1"
+  }
+}

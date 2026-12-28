@@ -1,0 +1,14 @@
+{
+  "values": {
+    "short_description": "Granite Peak Builders - Risk assessment",
+    "channel": "email",
+    "priority": 1,
+    "reference": "SUB0001006",
+    "insured": "Granite Peak Builders",
+    "broker": "Ryan Specialty Group",
+    "line_of_business": "construction",
+    "stage": "risk",
+    "activity": "Loss Prediction",
+    "risk_cell": "0-3"
+  }
+}

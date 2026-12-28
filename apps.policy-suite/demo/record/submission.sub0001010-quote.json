@@ -1,0 +1,13 @@
+{
+  "values": {
+    "short_description": "Summit Energy Partners - Quote & bind",
+    "channel": "email",
+    "priority": 2,
+    "reference": "SUB0001010",
+    "insured": "Summit Energy Partners",
+    "broker": "Colin Mbeki",
+    "line_of_business": "aviation",
+    "stage": "quote",
+    "activity": "Bind Details"
+  }
+}

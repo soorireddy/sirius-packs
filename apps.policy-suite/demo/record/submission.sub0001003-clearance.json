@@ -1,0 +1,13 @@
+{
+  "values": {
+    "short_description": "Northwind Energy Co - Clearance",
+    "channel": "email",
+    "priority": 3,
+    "reference": "SUB0001003",
+    "insured": "Northwind Energy Co",
+    "broker": "Aon",
+    "line_of_business": "energy",
+    "stage": "clearance",
+    "activity": "Extract"
+  }
+}

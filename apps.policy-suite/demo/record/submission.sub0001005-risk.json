@@ -1,0 +1,14 @@
+{
+  "values": {
+    "short_description": "Blue Meridian Shipping Ltd - Risk assessment",
+    "channel": "email",
+    "priority": 2,
+    "reference": "SUB0001005",
+    "insured": "Blue Meridian Shipping Ltd",
+    "broker": "Lockton Companies",
+    "line_of_business": "marine",
+    "stage": "risk",
+    "activity": "Initiate Risk Assessment",
+    "risk_cell": "2-2"
+  }
+}

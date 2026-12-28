@@ -1,0 +1,13 @@
+{
+  "values": {
+    "short_description": "Summit Energy Partners - Clearance",
+    "channel": "email",
+    "priority": 2,
+    "reference": "SUB0001010",
+    "insured": "Summit Energy Partners",
+    "broker": "Colin Mbeki",
+    "line_of_business": "aviation",
+    "stage": "clearance",
+    "activity": "Insured Verification"
+  }
+}

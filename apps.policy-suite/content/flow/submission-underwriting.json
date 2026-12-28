@@ -3,14 +3,16 @@
   "description": "Clearance, risk, exposure and quote & bind for a submission case.",
   "kind": "playbook",
   "sample": {
-    "table": "case",
+    "table": "submission",
     "record_id": "00000000-0000-7000-8000-000000000010",
     "action": "created",
     "data": {
-      "case_type": "submission"
+      "case_type": "submission",
+      "stage": "clearance"
     },
     "changed_fields": [
-      "case_type"
+      "case_type",
+      "stage"
     ]
   },
   "design": {
@@ -20,13 +22,13 @@
       {
         "id": "start",
         "kind": "record_created",
-        "label": "Submission case created",
-        "table": "case",
+        "label": "Submission created",
+        "table": "submission",
         "conditions": [
           {
-            "field": "case_type",
+            "field": "stage",
             "op": "eq",
-            "value": "submission",
+            "value": "clearance",
             "join": "and"
           }
         ],

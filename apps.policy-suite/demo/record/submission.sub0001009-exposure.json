@@ -1,0 +1,13 @@
+{
+  "values": {
+    "short_description": "Ironclad Steel Works - Exposure management",
+    "channel": "email",
+    "priority": 4,
+    "reference": "SUB0001009",
+    "insured": "Ironclad Steel Works",
+    "broker": "Aon",
+    "line_of_business": "casualty",
+    "stage": "exposure",
+    "activity": "Exposure Management Summary"
+  }
+}

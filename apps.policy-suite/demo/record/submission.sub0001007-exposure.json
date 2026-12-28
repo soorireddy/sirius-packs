@@ -1,0 +1,13 @@
+{
+  "values": {
+    "short_description": "DataFort Technologies - Exposure management",
+    "channel": "email",
+    "priority": 2,
+    "reference": "SUB0001007",
+    "insured": "DataFort Technologies",
+    "broker": "RT Specialty",
+    "line_of_business": "cyber",
+    "stage": "exposure",
+    "activity": "Extract"
+  }
+}

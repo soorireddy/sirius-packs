@@ -1,0 +1,13 @@
+{
+  "values": {
+    "short_description": "Blue Meridian Shipping Ltd - Clearance",
+    "channel": "email",
+    "priority": 2,
+    "reference": "SUB0001005",
+    "insured": "Blue Meridian Shipping Ltd",
+    "broker": "Lockton Companies",
+    "line_of_business": "marine",
+    "stage": "clearance",
+    "activity": "Confirm Data Review"
+  }
+}

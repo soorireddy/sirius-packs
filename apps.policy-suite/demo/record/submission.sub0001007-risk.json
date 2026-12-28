@@ -1,0 +1,14 @@
+{
+  "values": {
+    "short_description": "DataFort Technologies - Risk assessment",
+    "channel": "email",
+    "priority": 2,
+    "reference": "SUB0001007",
+    "insured": "DataFort Technologies",
+    "broker": "RT Specialty",
+    "line_of_business": "cyber",
+    "stage": "risk",
+    "activity": "Fraud Detection",
+    "risk_cell": "0-2"
+  }
+}

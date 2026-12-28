@@ -1,0 +1,13 @@
+{
+  "values": {
+    "short_description": "Harborview Hotels - Exposure management",
+    "channel": "email",
+    "priority": 3,
+    "reference": "SUB0001008",
+    "insured": "Harborview Hotels",
+    "broker": "Marsh McLennan",
+    "line_of_business": "energy",
+    "stage": "exposure",
+    "activity": "Capacity management"
+  }
+}
