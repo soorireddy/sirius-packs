@@ -47,7 +47,8 @@
       "label": "Policies",
       "permission": "record.read",
       "target": "/builder/tables/policy/records",
-      "target_kind": "route"
+      "target_kind": "route",
+      "module": "Policy Suite"
     },
     {
       "icon": "history",
