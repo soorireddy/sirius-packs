@@ -85,7 +85,7 @@
     {
       "icon": "shield-alert",
       "label": "Sanctions list",
-      "module": "setup",
+      "module": "Policy Suite",
       "permission": "record.read",
       "target": "/builder/tables/sanction_entry/records",
       "target_kind": "route"

@@ -17,5 +17,5 @@
     "sirius.email-intake"
   ],
   "summary": "Its own look (name, logo, colours and sign-in page), products, product rules and criteria, recommendations and policies, insured fleets, vehicles and trucks, submissions (cases that move through clearance, risk, exposure and quote), the sanctions list entries screening reads, and the teams, working hours, SLAs, assignment rules and roles the work runs on, and the document classifier and analyzers that read submissions. Demo data adds sample people, submissions, cases and tasks, placeholder model connections and an intake mailbox (switched off), and sample AI runs and review statistics.",
-  "version": "1.16.0"
+  "version": "1.17.0"
 }
