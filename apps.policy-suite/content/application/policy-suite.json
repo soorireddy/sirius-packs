@@ -1,5 +1,6 @@
 {
   "description": "Underwriting workspace, products, rules and recommendations, policies, insured fleets and the sanctions list.",
+  "home_page": "/policysuite/dashboard",
   "icon": "shield-check",
   "menu": [
     {
