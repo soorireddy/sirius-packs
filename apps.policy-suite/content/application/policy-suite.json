@@ -51,38 +51,35 @@
       "module": "Policy Suite"
     },
     {
-      "icon": "wand-sparkles",
-      "label": "Recommend products",
-      "module": "ai-studio",
-      "permission": "product.recommendation.run",
-      "target": "/ai-studio/recommend",
-      "target_kind": "route"
-    },
-    {
-      "icon": "git-compare-arrows",
-      "label": "Criteria mapping",
-      "module": "setup",
-      "permission": "product.rule.read",
-      "section": "Products",
-      "target": "/products/criteria",
+      "icon": "package",
+      "label": "Product catalogue",
+      "module": "Policy Suite",
+      "permission": "product.catalog.read",
+      "target": "/products",
       "target_kind": "route"
     },
     {
       "icon": "list-checks",
       "label": "Matching rules",
-      "module": "setup",
+      "module": "Policy Suite",
       "permission": "product.rule.read",
-      "section": "Products",
       "target": "/products/rules",
       "target_kind": "route"
     },
     {
-      "icon": "package",
-      "label": "Product catalogue",
-      "module": "setup",
-      "permission": "product.catalog.read",
-      "section": "Products",
-      "target": "/products",
+      "icon": "git-compare-arrows",
+      "label": "Criteria mapping",
+      "module": "Policy Suite",
+      "permission": "product.rule.read",
+      "target": "/products/criteria",
+      "target_kind": "route"
+    },
+    {
+      "icon": "wand-sparkles",
+      "label": "Recommend products",
+      "module": "ai-studio",
+      "permission": "product.recommendation.run",
+      "target": "/ai-studio/recommend",
       "target_kind": "route"
     },
     {
