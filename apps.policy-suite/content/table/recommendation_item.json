@@ -33,6 +33,45 @@
         "type": "reference"
       },
       {
+        "hint": "The kept definition the round evaluated",
+        "label": "Product revision",
+        "name": "product_revision",
+        "reference": "product_revision",
+        "type": "reference"
+      },
+      {
+        "choices": [
+          {
+            "active": true,
+            "label": "Product values",
+            "order": 1,
+            "value": "product_values"
+          },
+          {
+            "active": true,
+            "label": "Submitted values",
+            "order": 2,
+            "value": "submitted_values"
+          },
+          {
+            "active": true,
+            "label": "Submitted values, product defaults",
+            "order": 3,
+            "value": "submitted_with_product_defaults"
+          }
+        ],
+        "label": "Values from",
+        "name": "value_source_mode",
+        "type": "choice"
+      },
+      {
+        "hint": "Each coverage's terms as the product would write them for this submission",
+        "label": "Resolved coverages",
+        "max_length": 20000,
+        "name": "resolved_coverages",
+        "type": "json"
+      },
+      {
         "label": "Rank",
         "min_value": 1,
         "name": "rank",
