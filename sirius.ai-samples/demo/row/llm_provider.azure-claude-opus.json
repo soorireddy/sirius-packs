@@ -1,0 +1,19 @@
+{
+  "values": {
+    "api_version": "2024-02-15-preview",
+    "auth": "api_key",
+    "base_url": "https://khura-meu0h3zt-eastus2.services.ai.azure.com/anthropic/",
+    "description": "Azure-hosted Claude Opus 4.6. Add its API key, then switch it on and make it the default.",
+    "is_default": false,
+    "is_enabled": false,
+    "max_tokens": 8192,
+    "model_id": "claude-opus-4-6",
+    "name": "Azure Claude Opus 4.6",
+    "provider": "azure_claude",
+    "tags": [
+      "azure",
+      "claude",
+      "opus"
+    ]
+  }
+}

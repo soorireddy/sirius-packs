@@ -1,4 +1,5 @@
 {
+  "demo": true,
   "id": "sirius.ai-samples",
   "layer": "domain",
   "modules": {
@@ -11,6 +12,6 @@
     "sirius.ai-starter",
     "sirius.builder-starter"
   ],
-  "summary": "Working AI Studio samples: math and text tools, the skills that use them, the Calculation, Text transformation and Assistant desk agents, and the Arithmetic workflow that runs the Calculation agent on an event.",
-  "version": "1.0.0"
+  "summary": "Working AI Studio samples: math and text tools, the skills that use them, the Calculation, Text transformation and Assistant desk agents, and the Arithmetic workflow that runs the Calculation agent on an event. Demo data adds two Azure model connections (Claude Opus 4.6 and GPT-5-Chat) without their key: add it, then switch them on.",
+  "version": "1.1.0"
 }

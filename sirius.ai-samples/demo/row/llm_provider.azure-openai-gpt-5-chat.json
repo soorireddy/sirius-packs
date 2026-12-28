@@ -1,0 +1,19 @@
+{
+  "values": {
+    "api_version": "2024-02-15-preview",
+    "auth": "api_key",
+    "base_url": "https://khura-meu0h3zt-eastus2.cognitiveservices.azure.com/openai/",
+    "description": "Azure-hosted OpenAI GPT-5 Chat. Add its API key, then switch it on.",
+    "is_default": false,
+    "is_enabled": false,
+    "max_tokens": 8192,
+    "model_id": "gpt-5-chat",
+    "name": "Azure OpenAI GPT-5-Chat",
+    "provider": "azure_openai",
+    "tags": [
+      "azure",
+      "openai",
+      "gpt5"
+    ]
+  }
+}

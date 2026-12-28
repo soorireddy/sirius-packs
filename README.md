@@ -15,7 +15,7 @@ This repository is private: packs are the product's domain content.
 | `sirius.crm` CRM | domain | builder, Customers | opportunity, activity | CRM |
 | `sirius.service-desk` Service desk | domain | builder, Customers | service_category, ticket | Service desk |
 | `sirius.assets` Assets | domain | builder | location, asset | Assets |
-| `sirius.data-systems` Data systems | domain | connectors | (33 external systems) | Integration Studio |
+| `sirius.data-systems` Data systems | domain | connectors | (32 systems in the Connector Library, OFAC in Systems) | Integration Studio |
 | `apps.policy-suite` Policy Suite | application | AI, builder | fleet, vehicle, truck, sanction_entry | Policy Suite |
 | `apps.piam` PIAM | application | builder | site, access_zone, access_request, visitor, access_policy | PIAM |
 | `apps.vms` Visitor Management | application | builder | site, host, visitor | Visitor Management |

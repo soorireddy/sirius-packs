@@ -2,13 +2,13 @@
   "id": "sirius.data-systems",
   "layer": "domain",
   "modules": {
-    "connectors": ">=0.0.25",
+    "connectors": ">=0.0.30",
     "core": ">=0.0.20"
   },
   "name": "Data systems",
   "packs": [
     "sirius.connectors-starter"
   ],
-  "summary": "External data providers ready to connect: business and consumer credit, property and catastrophe risk, location and mapping, vehicle history, sanctions and public data (weather, floods, recalls). Each tenant adds its own credentials.",
-  "version": "1.1.0"
+  "summary": "External data providers in the Connector Library, ready to install: business and consumer credit, property and catastrophe risk, location and mapping, vehicle history and public data (weather, floods, recalls). Each tenant installs the ones it needs and adds its own credentials. The OFAC sanctions list service (public, no key) is installed in Systems, for the sanctions list sync.",
+  "version": "1.2.0"
 }
