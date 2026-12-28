@@ -43,7 +43,7 @@
       "target_kind": "route"
     },
     {
-      "icon": "file-text",
+      "icon": "file-signature",
       "label": "Policies",
       "permission": "record.read",
       "target": "/builder/tables/policy/records",
