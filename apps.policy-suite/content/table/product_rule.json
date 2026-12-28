@@ -129,6 +129,13 @@
         "type": "text"
       },
       {
+        "hint": "Why the rule exists, for the people who maintain it",
+        "label": "Description",
+        "max_length": 2000,
+        "name": "description",
+        "type": "text"
+      },
+      {
         "label": "Rule revision",
         "min_value": 1,
         "name": "rule_revision",

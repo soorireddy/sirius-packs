@@ -33,6 +33,13 @@
         "type": "string"
       },
       {
+        "hint": "The product's id in the system that publishes it (a synced product)",
+        "label": "External id",
+        "max_length": 120,
+        "name": "external_id",
+        "type": "string"
+      },
+      {
         "label": "Revision",
         "min_value": 1,
         "name": "revision",
@@ -116,6 +123,12 @@
             "label": "Submitted values",
             "order": 2,
             "value": "submitted_values"
+          },
+          {
+            "active": true,
+            "label": "Submitted values, product defaults",
+            "order": 3,
+            "value": "submitted_with_product_defaults"
           }
         ],
         "label": "Values from",

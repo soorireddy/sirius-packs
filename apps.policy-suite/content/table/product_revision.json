@@ -1,0 +1,64 @@
+{
+  "description": "Every distinct definition a product had, kept unchanged so a recommendation shows exactly what it evaluated",
+  "label": "Product revisions",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "read"
+      ]
+    },
+    "columns": [
+      {
+        "label": "Product",
+        "name": "product",
+        "reference": "product",
+        "required": true,
+        "type": "reference"
+      },
+      {
+        "label": "Revision",
+        "min_value": 1,
+        "name": "revision",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "label": "Definition",
+        "max_length": 20000,
+        "name": "definition",
+        "required": true,
+        "type": "json"
+      },
+      {
+        "hint": "SHA-256 of the definition: the same definition is kept once",
+        "label": "Definition fingerprint",
+        "max_length": 64,
+        "name": "definition_sha256",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "hint": "Where a synced definition was read (never with an access token)",
+        "label": "Source",
+        "max_length": 1000,
+        "name": "source_uri",
+        "type": "string"
+      },
+      {
+        "label": "Source ETag",
+        "max_length": 200,
+        "name": "source_etag",
+        "type": "string"
+      }
+    ],
+    "display_column": "definition_sha256",
+    "numbering": {
+      "digits": 7,
+      "prefix": "PRV",
+      "start": 1
+    }
+  }
+}

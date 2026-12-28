@@ -1,0 +1,71 @@
+{
+  "description": "Every version of a product rule's expression and wording, kept so a recommendation shows exactly which rules it ran",
+  "label": "Product rule versions",
+  "spec": {
+    "access": {
+      "api": true,
+      "flows": true,
+      "operations": [
+        "create",
+        "read"
+      ]
+    },
+    "columns": [
+      {
+        "hint": "The rule key and version, as recommendations name it (rule_key@v2)",
+        "label": "Version",
+        "max_length": 140,
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "unique": true
+      },
+      {
+        "label": "Rule",
+        "name": "rule",
+        "reference": "product_rule",
+        "required": true,
+        "type": "reference"
+      },
+      {
+        "label": "Version number",
+        "min_value": 1,
+        "name": "version_no",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "label": "Expression",
+        "max_length": 2000,
+        "name": "expression",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "label": "Weight",
+        "max_value": 100,
+        "min_value": 0,
+        "name": "weight",
+        "type": "integer"
+      },
+      {
+        "label": "Message",
+        "max_length": 1000,
+        "name": "message_template",
+        "type": "text"
+      },
+      {
+        "label": "Description",
+        "max_length": 2000,
+        "name": "description",
+        "type": "text"
+      }
+    ],
+    "display_column": "label",
+    "numbering": {
+      "digits": 7,
+      "prefix": "RLV",
+      "start": 1
+    }
+  }
+}

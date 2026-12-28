@@ -69,6 +69,66 @@
             "label": "Is one of",
             "order": 2,
             "value": "is_one_of"
+          },
+          {
+            "active": true,
+            "label": "Is",
+            "order": 3,
+            "value": "is"
+          },
+          {
+            "active": true,
+            "label": "Is not",
+            "order": 4,
+            "value": "is_not"
+          },
+          {
+            "active": true,
+            "label": "Is not one of",
+            "order": 5,
+            "value": "is_not_one_of"
+          },
+          {
+            "active": true,
+            "label": "Contains",
+            "order": 6,
+            "value": "contains"
+          },
+          {
+            "active": true,
+            "label": "Starts with",
+            "order": 7,
+            "value": "starts_with"
+          },
+          {
+            "active": true,
+            "label": "Less than",
+            "order": 8,
+            "value": "less_than"
+          },
+          {
+            "active": true,
+            "label": "Less than or equal to",
+            "order": 9,
+            "value": "less_than_or_equal_to"
+          },
+          {
+            "active": true,
+            "label": "Greater than",
+            "order": 10,
+            "value": "greater_than"
+          },
+          {
+            "active": true,
+            "label": "Greater than or equal to",
+            "order": 11,
+            "value": "greater_than_or_equal_to"
+          },
+          {
+            "active": true,
+            "label": "Between",
+            "order": 12,
+            "value": "between"
           }
         ],
         "label": "Comparison",
