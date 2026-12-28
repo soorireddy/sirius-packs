@@ -6,7 +6,6 @@
     {
       "icon": "layout-dashboard",
       "label": "Dashboard",
-      "module": "Policy Suite",
       "permission": "record.read",
       "target": "/policysuite/dashboard",
       "target_kind": "route"
@@ -14,7 +13,6 @@
     {
       "icon": "badge-check",
       "label": "Clearance",
-      "module": "Policy Suite",
       "permission": "record.read",
       "section": "Workspace",
       "target": "/workspace/clearance",
@@ -23,7 +21,6 @@
     {
       "icon": "shield-check",
       "label": "Risk assessment",
-      "module": "Policy Suite",
       "permission": "record.read",
       "section": "Workspace",
       "target": "/workspace/risk",
@@ -32,7 +29,6 @@
     {
       "icon": "globe",
       "label": "Exposure management",
-      "module": "Policy Suite",
       "permission": "record.read",
       "section": "Workspace",
       "target": "/workspace/exposure",
@@ -41,46 +37,16 @@
     {
       "icon": "file-signature",
       "label": "Quote & bind",
-      "module": "Policy Suite",
       "permission": "record.read",
       "section": "Workspace",
       "target": "/workspace/quote-bind",
       "target_kind": "route"
     },
     {
-      "icon": "briefcase-business",
-      "label": "Fleets",
-      "module": "Policy Suite",
-      "permission": "record.read",
-      "section": "Records",
-      "target": "/builder/tables/fleet/records",
-      "target_kind": "route"
-    },
-    {
       "icon": "file-text",
       "label": "Policies",
-      "module": "Policy Suite",
       "permission": "record.read",
-      "section": "Records",
       "target": "/builder/tables/policy/records",
-      "target_kind": "route"
-    },
-    {
-      "icon": "package",
-      "label": "Trucks",
-      "module": "Policy Suite",
-      "permission": "record.read",
-      "section": "Records",
-      "target": "/builder/tables/truck/records",
-      "target_kind": "route"
-    },
-    {
-      "icon": "package",
-      "label": "Vehicles",
-      "module": "Policy Suite",
-      "permission": "record.read",
-      "section": "Records",
-      "target": "/builder/tables/vehicle/records",
       "target_kind": "route"
     },
     {
