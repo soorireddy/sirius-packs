@@ -1,0 +1,9 @@
+{
+  "values": {
+    "config": {},
+    "display_name": "gengipsbox mailbox password",
+    "kind": "password",
+    "name": "gengipsbox-mailbox",
+    "secret_ref": "platform"
+  }
+}

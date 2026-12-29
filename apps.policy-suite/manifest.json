@@ -3,11 +3,11 @@
   "id": "apps.policy-suite",
   "layer": "application",
   "modules": {
-    "ai": ">=0.0.26",
-    "builder": ">=0.0.26",
-    "connectors": ">=0.0.26",
-    "core": ">=0.0.26",
-    "intake": ">=0.0.26"
+    "ai": ">=0.0.31",
+    "builder": ">=0.0.31",
+    "connectors": ">=0.0.31",
+    "core": ">=0.0.31",
+    "intake": ">=0.0.31"
   },
   "name": "Policy Suite",
   "packs": [
@@ -16,6 +16,6 @@
     "sirius.data-systems",
     "sirius.email-intake"
   ],
-  "summary": "Its own look (name, logo, colours and sign-in page), products, product rules and criteria, recommendations and policies, submissions (cases that move through clearance, risk, exposure and quote), the sanctions list entries screening reads, and the teams, working hours, SLAs, assignment rules and roles the work runs on, and the document classifier and analyzers that read submissions. Demo data adds sample people, submissions, cases and tasks, placeholder model connections and an intake mailbox (switched off), and sample AI runs and review statistics.",
-  "version": "1.20.0"
+  "summary": "Its own look (name, logo, colours and sign-in page), products, product rules and criteria, recommendations and policies, submissions (cases that move through clearance, risk, exposure and quote), the sanctions list entries screening reads, and the teams, working hours, SLAs, assignment rules and roles the work runs on, and the document classifier and analyzers that read submissions. Demo data adds sample people, submissions, cases and tasks, placeholder model connections and intake mailboxes with their Password credentials (switched off until the passwords are set), and sample AI runs and review statistics.",
+  "version": "1.21.0"
 }

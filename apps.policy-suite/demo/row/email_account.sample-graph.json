@@ -1,4 +1,7 @@
 {
+  "refs": {
+    "credential_id": "integration_auth_profile.sample-graph-mailbox"
+  },
   "values": {
     "address": "intake@example.onmicrosoft.com",
     "classification_required": true,

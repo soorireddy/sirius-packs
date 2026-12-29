@@ -1,0 +1,9 @@
+{
+  "values": {
+    "config": {},
+    "display_name": "Sample Graph mailbox app secret",
+    "kind": "password",
+    "name": "sample-graph-mailbox",
+    "secret_ref": "platform"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "values": {
+    "config": {},
+    "display_name": "Sample intake mailbox password",
+    "kind": "password",
+    "name": "sample-intake-mailbox",
+    "secret_ref": "platform"
+  }
+}

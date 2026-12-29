@@ -1,4 +1,7 @@
 {
+  "refs": {
+    "credential_id": "integration_auth_profile.gengipsbox-mailbox"
+  },
   "values": {
     "address": "gengipsbox@gmail.com",
     "classification_required": true,
