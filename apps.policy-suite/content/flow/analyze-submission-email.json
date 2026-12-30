@@ -1,0 +1,64 @@
+{
+  "name": "Analyze Submission Email",
+  "kind": "subflow",
+  "description": "Reads one email against the submission intake profile: line of business, request type, the fields each request needs and what is missing. The run is saved and analysis.completed starts the flows that act on it.",
+  "sample": {
+    "email_id": "00000000-0000-7000-8000-000000000001"
+  },
+  "design": {
+    "name": "analyze-submission-email",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Email to analyse",
+        "event_type": "subflow.started",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "analyse",
+        "kind": "analyze_message",
+        "label": "Analyze message",
+        "config": {
+          "profile": "submission_intake",
+          "record_ref": "event.email_id"
+        },
+        "x": 300,
+        "y": 160
+      },
+      {
+        "id": "done",
+        "kind": "end",
+        "label": "Analysed",
+        "x": 220,
+        "y": 260
+      },
+      {
+        "id": "not_analysed",
+        "kind": "end",
+        "label": "Not analysed",
+        "x": 400,
+        "y": 260
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-analyse",
+        "source": "start",
+        "target": "analyse"
+      },
+      {
+        "id": "analyse-done",
+        "source": "analyse",
+        "target": "done"
+      },
+      {
+        "id": "analyse-not-analysed",
+        "source": "analyse",
+        "target": "not_analysed",
+        "outcome": "failure"
+      }
+    ]
+  }
+}

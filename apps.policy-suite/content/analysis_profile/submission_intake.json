@@ -1,0 +1,251 @@
+{
+  "label": "Submission intake",
+  "description": "Reads broker and client emails: which line of business (property or auto), which request (new, renewal, update or duplicate), takes out what that combination needs and says what is missing. Conversations, automatic replies and noise carry no request.",
+  "note": "Line of business x request type: property and auto; new, renewal, update, duplicate",
+  "definition": {
+    "dimensions": [
+      {
+        "name": "line_of_business",
+        "label": "Line of business",
+        "description": "Which kind of cover the request is about.",
+        "values": [
+          {
+            "code": "property",
+            "label": "Property",
+            "description": "Buildings, contents, premises, stock and business interruption cover.",
+            "examples": [
+              "Please quote the commercial property for the warehouse at 12 Dock Road.",
+              "Attached is the statement of values for the renewal of the buildings cover."
+            ],
+            "keywords": [
+              "property",
+              "buildings",
+              "contents",
+              "premises",
+              "statement of values",
+              "SOV",
+              "warehouse",
+              "business interruption"
+            ]
+          },
+          {
+            "code": "auto",
+            "label": "Auto",
+            "description": "Motor and fleet cover: cars, vans, trucks and their drivers.",
+            "examples": [
+              "Please add the new van to the fleet policy from Monday.",
+              "We need motor fleet terms for 14 vehicles."
+            ],
+            "keywords": ["motor", "fleet", "vehicle", "vehicles", "auto", "car", "van", "truck", "driver schedule"]
+          }
+        ]
+      },
+      {
+        "name": "request_type",
+        "label": "Request type",
+        "description": "What the sender asks for.",
+        "values": [
+          {
+            "code": "new",
+            "label": "New",
+            "description": "A quote or cover for a risk not insured with us yet (new business).",
+            "examples": [
+              "Could you provide a quotation for a new client?",
+              "Please find attached a new submission for ABC Logistics."
+            ],
+            "keywords": ["new business", "new submission", "new client", "quotation", "quote request", "new risk"]
+          },
+          {
+            "code": "renewal",
+            "label": "Renewal",
+            "description": "Terms for an expiring policy to continue for another period.",
+            "examples": [
+              "The policy expires on 1 March; please send renewal terms.",
+              "Please renew the fleet policy on the same basis."
+            ],
+            "keywords": ["renewal", "renew", "expiring policy", "renewal terms", "due for renewal"]
+          },
+          {
+            "code": "update",
+            "label": "Update",
+            "description": "A change to a live policy before it expires: add or remove a location or vehicle, change values, cover or details (mid-term adjustment, endorsement).",
+            "examples": [
+              "Please endorse the policy to add a second location from 1 May.",
+              "Please remove the van AB12 CDE from the fleet from today.",
+              "The client has moved; please update the address on the policy."
+            ],
+            "keywords": [
+              "mid-term adjustment",
+              "MTA",
+              "endorsement",
+              "endorse",
+              "amend the policy",
+              "change to the policy",
+              "update the policy",
+              "add to the policy",
+              "remove from the policy"
+            ]
+          },
+          {
+            "code": "duplicate",
+            "label": "Duplicate",
+            "description": "The same request sent again: a resend, a reminder or a copy of an earlier email, with nothing new to do. A flow links it to the earlier request instead of opening a new one.",
+            "examples": [
+              "Resending the submission below as we have not heard back.",
+              "Sending again in case the first email did not reach you.",
+              "Duplicate of my email of 3 March, please ignore if already received."
+            ],
+            "keywords": [
+              "resending",
+              "resend",
+              "sending again",
+              "sent again",
+              "duplicate",
+              "chasing",
+              "as per my previous email",
+              "did not reach you",
+              "ignore if already received"
+            ]
+          }
+        ]
+      }
+    ],
+    "fields": [
+      {
+        "name": "named_insured",
+        "label": "Named insured",
+        "description": "The insured (client company or person) exactly as written; never the sender or the broker.",
+        "hints": ["named insured", "insured", "client", "assured", "insured name"],
+        "personal": true
+      },
+      {
+        "name": "broker",
+        "label": "Broker",
+        "description": "The broker or intermediary sending the request.",
+        "hints": ["broker", "intermediary", "agent"]
+      },
+      {
+        "name": "policy_number",
+        "label": "Policy number",
+        "description": "The existing policy or certificate number as printed.",
+        "hints": ["policy number", "policy no", "policy ref", "certificate number", "our ref"]
+      },
+      {
+        "name": "effective_date",
+        "label": "Effective date",
+        "type": "date",
+        "description": "When the new or renewed cover starts.",
+        "hints": ["inception date", "effective date", "start date", "renewal date", "inception"]
+      },
+      {
+        "name": "change_date",
+        "label": "Change date",
+        "type": "date",
+        "description": "When the update takes effect.",
+        "hints": ["effective from", "with effect from", "change date", "from"]
+      },
+      {
+        "name": "change_description",
+        "label": "Change",
+        "description": "What changes on the policy, in the sender's words.",
+        "sources": ["subject", "body"]
+      },
+      {
+        "name": "property_address",
+        "label": "Property address",
+        "description": "The insured location's full address.",
+        "hints": ["risk address", "property address", "location", "premises address"],
+        "personal": true
+      },
+      {
+        "name": "total_insured_value",
+        "label": "Total insured value",
+        "type": "number",
+        "description": "The total sum insured (TIV) across locations, in the stated currency.",
+        "hints": ["total insured value", "TIV", "sum insured", "total sum insured"]
+      },
+      {
+        "name": "vehicle_count",
+        "label": "Number of vehicles",
+        "type": "number",
+        "description": "How many vehicles are to be insured.",
+        "hints": ["number of vehicles", "fleet size", "vehicles"]
+      },
+      {
+        "name": "vehicle_registration",
+        "label": "Vehicle registration",
+        "description": "The registration (plate) of the vehicle the update is about.",
+        "hints": ["registration", "reg no", "reg", "plate"],
+        "personal": true
+      }
+    ],
+    "requirements": [
+      { "when": {}, "fields": ["named_insured"] },
+      { "when": {}, "fields": ["broker"], "level": "optional" },
+
+      { "when": { "request_type": "new" }, "fields": ["effective_date"] },
+      {
+        "when": { "request_type": "new" },
+        "fields": ["policy_number", "change_date", "change_description"],
+        "level": "not_asked"
+      },
+
+      { "when": { "request_type": "renewal" }, "fields": ["policy_number", "effective_date"] },
+      {
+        "when": { "request_type": "renewal" },
+        "fields": ["change_date", "change_description"],
+        "level": "not_asked"
+      },
+
+      { "when": { "request_type": "update" }, "fields": ["policy_number", "change_description", "change_date"] },
+      { "when": { "request_type": "update" }, "fields": ["effective_date"], "level": "not_asked" },
+
+      {
+        "when": { "request_type": "duplicate" },
+        "fields": ["effective_date", "change_date", "change_description"],
+        "level": "not_asked"
+      },
+
+      {
+        "when": { "line_of_business": "property", "request_type": "new" },
+        "fields": ["property_address", "total_insured_value"]
+      },
+      {
+        "when": { "line_of_business": "property", "request_type": "renewal" },
+        "fields": ["total_insured_value"]
+      },
+      {
+        "when": { "line_of_business": "property", "request_type": "duplicate" },
+        "fields": ["property_address", "total_insured_value"],
+        "level": "not_asked"
+      },
+      { "when": { "line_of_business": "auto", "request_type": "new" }, "fields": ["vehicle_count"] },
+      { "when": { "line_of_business": "auto", "request_type": "update" }, "fields": ["vehicle_registration"] },
+      {
+        "when": { "line_of_business": "auto", "request_type": "duplicate" },
+        "fields": ["vehicle_count", "vehicle_registration"],
+        "level": "not_asked"
+      },
+
+      {
+        "when": { "line_of_business": "auto" },
+        "fields": ["property_address", "total_insured_value"],
+        "level": "not_asked"
+      },
+      {
+        "when": { "line_of_business": "property" },
+        "fields": ["vehicle_count", "vehicle_registration"],
+        "level": "not_asked"
+      }
+    ],
+    "analyzers": [
+      { "kind": "rules", "label": "Rules and keywords", "threshold": 0.85 },
+      { "kind": "agent", "label": "Message reader agent", "threshold": 0.75, "settings": { "agent": "message-reader" } }
+    ],
+    "detect_intent": true,
+    "multiple_requests": true,
+    "max_requests": 5,
+    "review_below": 0.6,
+    "budget": { "max_model_calls": 2, "timeout_seconds": 60 }
+  }
+}

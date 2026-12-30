@@ -1,0 +1,70 @@
+{
+  "name": "Review analysed request",
+  "description": "A message analysis left a request incomplete or unsure. Confirm the values that are right, correct the wrong ones, fill in what is missing, then confirm: the request is checked again.",
+  "area": "analysis",
+  "template": "verify",
+  "ui_template": "generic",
+  "surface": "page",
+  "priority": 3,
+  "initial_state": "reviewing",
+  "timeout": { "after": "P2D", "calendar": "business", "warn_before": "PT4H", "action": "exit:expired" },
+  "labels": true,
+  "items": {
+    "from": "context.items",
+    "item_type": "field",
+    "key": "it.key",
+    "label": "it.label",
+    "mandatory": "it.required",
+    "suggested": "{'value': it.value, 'confidence': it.confidence}",
+    "status": "it.problem == null ? 'verified' : 'pending'"
+  },
+  "states": {
+    "reviewing": {
+      "kind": "human",
+      "label": "Reviewing",
+      "blocks": ["reason", "field_grid", "history"],
+      "ai_assist": false,
+      "actions": ["accept_field", "override_field", "reject_field", "confirm", "dismiss"]
+    }
+  },
+  "actions": {
+    "accept_field": {
+      "label": "Accept",
+      "kind": "draft",
+      "inputs": { "type": "object", "required": ["item"], "properties": { "item": { "type": "string" } } },
+      "apply": [{ "op": "item.accept", "args": { "item": "inputs.item" } }]
+    },
+    "override_field": {
+      "label": "Correct",
+      "kind": "draft",
+      "inputs": { "type": "object", "required": ["item", "value"], "properties": { "item": { "type": "string" }, "value": { "type": "string", "maxLength": 2000 } } },
+      "apply": [{ "op": "item.set", "args": { "item": "inputs.item", "status": "'verified'", "value": "inputs.value", "source": "'human'" } }]
+    },
+    "reject_field": {
+      "label": "Remove",
+      "kind": "draft",
+      "inputs": { "type": "object", "required": ["item", "reason"], "properties": { "item": { "type": "string" }, "reason": { "type": "string", "minLength": 3, "maxLength": 500 } } },
+      "apply": [{ "op": "item.set", "args": { "item": "inputs.item", "status": "'rejected'", "reason": "inputs.reason", "source": "'human'" } }]
+    },
+    "confirm": {
+      "label": "Confirm",
+      "kind": "commit",
+      "style": "primary",
+      "guard": "!items.exists(i, i.status == 'pending')",
+      "guard_message": "Some values still need review",
+      "to": "exit:confirmed"
+    },
+    "dismiss": {
+      "label": "Not a request",
+      "kind": "commit",
+      "style": "danger",
+      "inputs": { "type": "object", "required": ["reason"], "properties": { "reason": { "type": "string", "minLength": 3, "maxLength": 500 } } },
+      "to": "exit:dismissed"
+    }
+  },
+  "exits": {
+    "confirmed": { "label": "Confirmed", "outcome": "resolved" },
+    "dismissed": { "label": "Not a request", "outcome": "reject" },
+    "expired": { "label": "Not reviewed in time", "outcome": "reject" }
+  }
+}
