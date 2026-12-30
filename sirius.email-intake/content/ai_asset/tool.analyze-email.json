@@ -26,6 +26,6 @@
     "output_schema": {
       "type": "object"
     },
-    "timeout_ms": 60000
+    "timeout_ms": 180000
   }
 }
