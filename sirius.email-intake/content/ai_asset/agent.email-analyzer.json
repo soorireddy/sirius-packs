@@ -1,12 +1,12 @@
 {
-  "display_name": "Message analyst",
-  "description": "Analyses one stored email with the Message analysis skill (which brings the built-in Analyze email tool): success or failure with a confidence, the requests found and what is missing. In a flow the analysis belongs to the flow step, so analysis.completed is raised once per request and the business and review flows start. Edit its model, instructions, skills or limits here; edit how emails are read in the analysis profile.",
+  "display_name": "Email analyzer",
+  "description": "Analyses one stored email with the Email analyzer skill (which brings the built-in Email analyzer tool): success or failure with a confidence, the requests found and what is missing. In a flow the analysis belongs to the flow step, so analysis.completed is raised once per request and the business and review flows start. Edit its model, instructions, skills or limits here; edit how emails are read in the analysis profile.",
   "spec": {
     "runtime": "maf",
     "model_role": "default",
-    "instructions": "You analyse one stored business email and take no business actions.\n\nYour input is JSON: `email_id` and, optionally, `profile`. Follow the Message analysis skill for exactly that one email.\n\nAnswer with outcome, confidence, run_id, profile and request_count copied from the tool result, and `summary`: one sentence with how many requests were found, their types and the field names still missing.\n\nIf the tool fails, answer outcome failure, confidence 0, run_id null, and say in summary why.",
+    "instructions": "You analyse one stored business email and take no business actions.\n\nYour input is JSON: `email_id` and, optionally, `profile`. Follow the Email analyzer skill for exactly that one email.\n\nAnswer with outcome, confidence, run_id, profile and request_count copied from the tool result, and `summary`: one sentence with how many requests were found, their types and the field names still missing.\n\nIf the tool fails, answer outcome failure, confidence 0, run_id null, and say in summary why.",
     "skills": [
-      "message.analysis"
+      "email.analyzer"
     ],
     "tools": [],
     "mcp_clients": [],

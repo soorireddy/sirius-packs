@@ -1,7 +1,7 @@
 {
   "name": "Analyze Submission Email",
   "kind": "subflow",
-  "description": "Asks the Message analyst agent to read one email with the submission intake profile: line of business, request type, the fields each request needs and what is missing. Only an answer naming a saved run counts as analysed; the run's analysis.completed starts the flows that act on it.",
+  "description": "Asks the Email analyzer agent to read one email with the submission intake profile: line of business, request type, the fields each request needs and what is missing. Only an answer naming a saved run counts as analysed; the run's analysis.completed starts the flows that act on it.",
   "sample": {
     "email_id": "00000000-0000-7000-8000-000000000001"
   },
@@ -19,8 +19,8 @@
       {
         "id": "analyse",
         "kind": "ai_agent",
-        "label": "Message analyst",
-        "reference": "message-analyst",
+        "label": "Email analyzer",
+        "reference": "email-analyzer",
         "values": {
           "email_id": "event.email_id",
           "profile": "'submission_intake'"
