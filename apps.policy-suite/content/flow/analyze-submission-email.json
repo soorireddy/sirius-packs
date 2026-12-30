@@ -1,7 +1,7 @@
 {
   "name": "Analyze Submission Email",
   "kind": "subflow",
-  "description": "Reads one email against the submission intake profile: line of business, request type, the fields each request needs and what is missing. The run is saved and analysis.completed starts the flows that act on it.",
+  "description": "Asks the Message analyst agent to read one email with the submission intake profile: line of business, request type, the fields each request needs and what is missing. Only an answer naming a saved run counts as analysed; the run's analysis.completed starts the flows that act on it.",
   "sample": {
     "email_id": "00000000-0000-7000-8000-000000000001"
   },
@@ -18,28 +18,37 @@
       },
       {
         "id": "analyse",
-        "kind": "analyze_message",
-        "label": "Analyze message",
-        "config": {
-          "profile": "submission_intake",
-          "record_ref": "event.email_id"
+        "kind": "ai_agent",
+        "label": "Message analyst",
+        "reference": "message-analyst",
+        "values": {
+          "email_id": "event.email_id",
+          "profile": "'submission_intake'"
         },
         "x": 300,
         "y": 160
+      },
+      {
+        "id": "saved",
+        "kind": "condition",
+        "label": "Analysis saved?",
+        "expression": "type(outputs.analyse.answer) == map && has(outputs.analyse.answer.run_id) && type(outputs.analyse.answer.run_id) == string",
+        "x": 300,
+        "y": 260
       },
       {
         "id": "done",
         "kind": "end",
         "label": "Analysed",
         "x": 220,
-        "y": 260
+        "y": 360
       },
       {
         "id": "not_analysed",
         "kind": "end",
         "label": "Not analysed",
         "x": 400,
-        "y": 260
+        "y": 360
       }
     ],
     "edges": [
@@ -51,13 +60,26 @@
       {
         "id": "analyse-done",
         "source": "analyse",
-        "target": "done"
+        "target": "saved"
       },
       {
         "id": "analyse-not-analysed",
         "source": "analyse",
         "target": "not_analysed",
         "outcome": "failure"
+      },
+      {
+        "id": "saved-yes",
+        "source": "saved",
+        "target": "done",
+        "label": "Saved"
+      },
+      {
+        "id": "saved-no",
+        "source": "saved",
+        "target": "not_analysed",
+        "outcome": "failure",
+        "label": "No run"
       }
     ]
   }
