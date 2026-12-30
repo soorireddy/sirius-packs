@@ -1,6 +1,6 @@
 {
   "name": "Email received",
-  "description": "An email was stored (the email table's record created): ignore an auto-reply, end a duplicate, and turn a received email into its intake case (titled with its subject, read with Table Action), then mark it new (which starts classification); in parallel, save the case to the Aiven database and call the mock system.",
+  "description": "An email was stored by a mailbox that reads in Text mode (the email table's record created, only when analysis_mode is text): ignore an auto-reply, end a duplicate, and turn a received email into its intake case (titled with its subject, read with Table Action), then mark it new (which starts classification); in parallel, save the case to the Aiven database and call the mock system.",
   "sample": {
     "table": "email",
     "record_id": "00000000-0000-7000-8000-000000000001",
@@ -12,7 +12,9 @@
       "intake_case_id": null,
       "intake_case_number": null,
       "correlation_id": "00000000-0000-7000-8000-000000000003",
-      "received_at": 1791900000000
+      "received_at": 1791900000000,
+      "analysis_mode": "text",
+      "analysis_profile": null
     },
     "changed_fields": []
   },
@@ -30,10 +32,18 @@
       {
         "id": "start",
         "kind": "record_created",
-        "label": "Email stored",
+        "label": "Email stored (Text mode)",
         "table": "email",
         "x": 373,
-        "y": 126
+        "y": 126,
+        "conditions": [
+          {
+            "field": "analysis_mode",
+            "op": "eq",
+            "value": "text",
+            "join": "and"
+          }
+        ]
       },
       {
         "id": "is_received",

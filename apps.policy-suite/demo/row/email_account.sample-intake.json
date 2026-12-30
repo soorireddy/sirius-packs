@@ -4,6 +4,8 @@
   },
   "values": {
     "address": "intake@example.com",
+    "analysis_mode": "agentic",
+    "analysis_profile": "submission_intake",
     "classification_required": true,
     "classification_rules": {
       "change": {

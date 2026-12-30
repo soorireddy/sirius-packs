@@ -3,6 +3,7 @@
   "id": "sirius.email-intake",
   "layer": "domain",
   "modules": {
+    "ai": ">=0.0.31",
     "builder": ">=0.0.31",
     "connectors": ">=0.0.31",
     "core": ">=0.0.31",
@@ -10,10 +11,11 @@
   },
   "name": "Email intake",
   "packs": [
+    "sirius.ai-starter",
     "sirius.builder-starter",
     "sirius.connectors-starter",
     "sirius.intake-starter"
   ],
-  "summary": "The flows that run an intake mailbox: an email arriving, classified (or not), reviewed by a person when needed, its documents extracted, and a task when extraction fails, and the MOCK sample system its flows call. Demo data adds an IMAP mailbox and its Password credential (the mailbox stays off until the credential has its password).",
-  "version": "1.3.0"
+  "summary": "The flows that run an intake mailbox: an email arriving, classified (or not), reviewed by a person when needed, its documents extracted, and a task when extraction fails; for a mailbox in Agentic mode, the email analysed with the mailbox's analysis profile and a person's review of any request left incomplete or unsure; the MOCK sample system its flows call, and the built-in Analyze email tool agents call. Demo data adds an IMAP mailbox and its Password credential (the mailbox stays off until the credential has its password).",
+  "version": "1.4.0"
 }

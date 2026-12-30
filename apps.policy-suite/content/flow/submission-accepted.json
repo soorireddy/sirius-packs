@@ -1,0 +1,96 @@
+{
+  "name": "Submission accepted",
+  "description": "A submission email's request is complete (analysis.completed with the submission intake profile and status complete, first time or after a person's review): hands it to the submission business flow. For now it records the hand-over; the business steps plug in here.",
+  "sample": {
+    "run_id": "00000000-0000-7000-8000-000000000011",
+    "outcome": "success",
+    "confidence": 0.93,
+    "profile": "submission_intake",
+    "profile_version": 1,
+    "source_kind": "email_message",
+    "source_id": "00000000-0000-7000-8000-000000000001",
+    "intent": "request",
+    "request_count": 1,
+    "fast_lane": false,
+    "request_index": 0,
+    "status": "complete",
+    "dimensions": {
+      "line_of_business": "property",
+      "request_type": "new"
+    },
+    "field_names": [
+      "insured_name",
+      "effective_date"
+    ],
+    "missing_fields": [],
+    "lowest_confidence": 0.93
+  },
+  "design": {
+    "name": "submission-accepted",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Analysis completed",
+        "event_type": "analysis.completed",
+        "x": 300,
+        "y": 60
+      },
+      {
+        "id": "accepted",
+        "kind": "condition",
+        "label": "Complete submission?",
+        "expression": "event.profile == 'submission_intake' && event.status == 'complete'",
+        "x": 300,
+        "y": 150
+      },
+      {
+        "id": "hand_over",
+        "kind": "log",
+        "label": "Hand over to the submission flow",
+        "expression": "'Submission accepted: run ' + string(event.run_id) + ', request ' + string(event.request_index)",
+        "x": 220,
+        "y": 240
+      },
+      {
+        "id": "done",
+        "kind": "end",
+        "label": "Handed over",
+        "x": 220,
+        "y": 330
+      },
+      {
+        "id": "other",
+        "kind": "end",
+        "label": "Not a complete submission",
+        "x": 420,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-accepted",
+        "source": "start",
+        "target": "accepted"
+      },
+      {
+        "id": "accepted-hand",
+        "source": "accepted",
+        "target": "hand_over",
+        "label": "Yes"
+      },
+      {
+        "id": "accepted-other",
+        "source": "accepted",
+        "target": "other",
+        "outcome": "failure",
+        "label": "No"
+      },
+      {
+        "id": "hand-done",
+        "source": "hand_over",
+        "target": "done"
+      }
+    ]
+  }
+}
