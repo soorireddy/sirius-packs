@@ -1,6 +1,6 @@
 {
-  "display_name": "Analyze email",
-  "description": "Reads one stored email with message analysis: success or failure with a confidence, the message type, and each request's values, the fields found and the fields still missing. Field values stay in the saved run (run_id). Built in: Sirius runs it in the caller's tenant.",
+  "display_name": "Email analyzer",
+  "description": "Reads one stored email with its analysis profile: success or failure with a confidence, the message type, and each request's values, the fields found and the fields still missing. Field values stay in the saved run (run_id). Built in: Sirius runs it in the caller's tenant.",
   "spec": {
     "executor": {
       "type": "platform",

@@ -3,11 +3,11 @@
   "id": "sirius.email-intake",
   "layer": "domain",
   "modules": {
-    "ai": ">=0.0.33",
-    "builder": ">=0.0.33",
-    "connectors": ">=0.0.33",
-    "core": ">=0.0.33",
-    "intake": ">=0.0.33"
+    "ai": ">=0.0.35",
+    "builder": ">=0.0.35",
+    "connectors": ">=0.0.35",
+    "core": ">=0.0.35",
+    "intake": ">=0.0.35"
   },
   "name": "Email intake",
   "packs": [
@@ -16,6 +16,6 @@
     "sirius.connectors-starter",
     "sirius.intake-starter"
   ],
-  "summary": "The flows that run an intake mailbox: an email arriving, classified (or not), reviewed by a person when needed, its documents extracted, and a task when extraction fails; for a mailbox in Agentic mode, the email analysed by the Message analyst agent with the mailbox's analysis profile and a person's review of any request left incomplete or unsure; the MOCK sample system its flows call, the built-in Analyze email tool, the Message analysis skill that brings it and the Message analyst agent that uses that skill. Demo data adds an IMAP mailbox and its Password credential (the mailbox stays off until the credential has its password).",
-  "version": "1.5.0"
+  "summary": "The flows that run an intake mailbox: an email arriving, classified (or not), reviewed by a person when needed, its documents extracted, and a task when extraction fails; for a mailbox in Agentic mode, the email analysed by the Email analyzer agent with the mailbox's analysis profile then the Email analysed flow: a complete request starts its documents' extraction, an incomplete or unsure one goes to a person's review, and an email the analyzer could not read gets a task; the MOCK sample system its flows call, the Email analyzer: a built-in tool, the skill that brings it and the agent that uses that skill. Demo data adds an IMAP mailbox and its Password credential (the mailbox stays off until the credential has its password).",
+  "version": "1.6.0"
 }
