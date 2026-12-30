@@ -1,0 +1,445 @@
+{
+  "name": "Email analysed",
+  "description": "The Email analyzer read an email (analysis.completed, once per request). A request with every required field (success) starts document extraction for the email's attachments; an email without documents is marked extracted. A request with required values missing, unsure values or an unknown kind (failure) goes to a person in a Review analysed request task; their corrections are checked again and raise analysis.completed again, so the request comes back here: success extracts, still failing asks again. A message without a request (conversation, auto-reply, noise) ends here. Extraction is per email and asked once: a second complete request of the same email finds it already requested. If extraction cannot start, a review task is created.",
+  "sample": {
+    "run_id": "00000000-0000-7000-8000-000000000011",
+    "outcome": "failure",
+    "confidence": 0.62,
+    "profile": "service_requests",
+    "profile_version": 1,
+    "source_kind": "email_message",
+    "source_id": "00000000-0000-7000-8000-000000000001",
+    "intent": "request",
+    "request_count": 1,
+    "fast_lane": false,
+    "request_index": 0,
+    "status": "incomplete",
+    "dimensions": {
+      "kind": "order"
+    },
+    "field_names": [
+      "quantity"
+    ],
+    "missing_fields": [
+      "delivery_date"
+    ],
+    "lowest_confidence": 0.62
+  },
+  "design": {
+    "name": "email-analysed",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Email analysed",
+        "event_type": "analysis.completed",
+        "x": 400,
+        "y": 40
+      },
+      {
+        "id": "is_email",
+        "kind": "condition",
+        "label": "From an email?",
+        "expression": "event.source_kind == 'email_message' && event.source_id != null",
+        "x": 400,
+        "y": 130
+      },
+      {
+        "id": "not_email",
+        "kind": "end",
+        "label": "Not an email",
+        "x": 640,
+        "y": 130
+      },
+      {
+        "id": "has_request",
+        "kind": "condition",
+        "label": "A request?",
+        "expression": "event.status != null",
+        "x": 400,
+        "y": 220
+      },
+      {
+        "id": "no_request",
+        "kind": "end",
+        "label": "No request (conversation, auto-reply, noise)",
+        "x": 640,
+        "y": 220
+      },
+      {
+        "id": "complete",
+        "kind": "condition",
+        "label": "Request complete?",
+        "expression": "event.status == 'complete'",
+        "x": 400,
+        "y": 310
+      },
+      {
+        "id": "docs",
+        "kind": "record",
+        "label": "Look up the email's documents",
+        "table": "document",
+        "operation": "lookup",
+        "values": {
+          "email_id": "event.source_id"
+        },
+        "x": 200,
+        "y": 400
+      },
+      {
+        "id": "has_docs",
+        "kind": "condition",
+        "label": "Any documents?",
+        "expression": "size(outputs.docs.records) > 0",
+        "x": 200,
+        "y": 490
+      },
+      {
+        "id": "each",
+        "kind": "for_each",
+        "label": "Doc Extraction per document",
+        "reference": "Doc Extraction",
+        "expression": "outputs.docs.records",
+        "on_item_failure": "continue",
+        "x": 80,
+        "y": 580
+      },
+      {
+        "id": "in_progress",
+        "kind": "record",
+        "label": "Mark extraction in progress",
+        "table": "email",
+        "operation": "update",
+        "record_ref": "event.source_id",
+        "values": {
+          "extraction_status": "'in_progress'"
+        },
+        "x": 80,
+        "y": 670
+      },
+      {
+        "id": "done",
+        "kind": "end",
+        "label": "Extraction started",
+        "x": 0,
+        "y": 760
+      },
+      {
+        "id": "no_docs",
+        "kind": "record",
+        "label": "Mark extraction completed (no documents)",
+        "table": "email",
+        "operation": "update",
+        "record_ref": "event.source_id",
+        "values": {
+          "extraction_status": "'completed'"
+        },
+        "x": 280,
+        "y": 580
+      },
+      {
+        "id": "nothing_to_extract",
+        "kind": "end",
+        "label": "No documents to extract",
+        "x": 300,
+        "y": 670
+      },
+      {
+        "id": "not_marked",
+        "kind": "end",
+        "label": "Requested, status not set",
+        "x": 160,
+        "y": 760
+      },
+      {
+        "id": "case",
+        "kind": "record",
+        "label": "Find the email's intake case",
+        "table": "intake_case",
+        "operation": "lookup_one",
+        "values": {
+          "email_id": "event.source_id"
+        },
+        "x": 0,
+        "y": 400
+      },
+      {
+        "id": "not_started_task",
+        "kind": "record",
+        "label": "Create review task (extraction not started)",
+        "table": "task",
+        "operation": "create",
+        "values": {
+          "short_description": "'Doc Extraction'",
+          "description": "'Document extraction could not start after the email was analysed. Check the documents and start it.'",
+          "priority": "2",
+          "category": "'extraction_review'",
+          "parent_id": "outputs.case.id"
+        },
+        "x": 0,
+        "y": 490
+      },
+      {
+        "id": "task_created",
+        "kind": "end",
+        "label": "Review task created",
+        "x": -80,
+        "y": 580
+      },
+      {
+        "id": "task_failed",
+        "kind": "end",
+        "label": "Task not created",
+        "x": -80,
+        "y": 670
+      },
+      {
+        "id": "read",
+        "kind": "read_analysis",
+        "label": "Read analysis",
+        "config": {},
+        "x": 600,
+        "y": 400
+      },
+      {
+        "id": "not_read",
+        "kind": "end",
+        "label": "Analysis not readable",
+        "x": 760,
+        "y": 490
+      },
+      {
+        "id": "review",
+        "kind": "human_task",
+        "label": "Review analysed request",
+        "reference": "analysis.request_review",
+        "question": "Review analysed request",
+        "values": {
+          "items": "outputs.read.items",
+          "reason": "event.status == 'incomplete' ? 'Required values are missing. Fill them in from the message.' : 'Some values are unsure, or the kind of request is unknown. Check them.'"
+        },
+        "once_per": "{'run': event.run_id, 'request': event.request_index}",
+        "x": 560,
+        "y": 490
+      },
+      {
+        "id": "reassess",
+        "kind": "reassess_analysis",
+        "label": "Reassess analysis",
+        "config": {
+          "values": "outputs.review.output.items"
+        },
+        "x": 480,
+        "y": 580
+      },
+      {
+        "id": "reassessed",
+        "kind": "end",
+        "label": "Reassessed (analysed again)",
+        "x": 420,
+        "y": 670
+      },
+      {
+        "id": "not_reassessed",
+        "kind": "end",
+        "label": "Not reassessed",
+        "x": 560,
+        "y": 670
+      },
+      {
+        "id": "dismissed",
+        "kind": "end",
+        "label": "Not a request",
+        "x": 640,
+        "y": 580
+      },
+      {
+        "id": "expired",
+        "kind": "end",
+        "label": "Not reviewed in time",
+        "x": 740,
+        "y": 580
+      },
+      {
+        "id": "not_opened",
+        "kind": "end",
+        "label": "Task not opened",
+        "x": 840,
+        "y": 580
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-email",
+        "source": "start",
+        "target": "is_email"
+      },
+      {
+        "id": "email-request",
+        "source": "is_email",
+        "target": "has_request",
+        "label": "Email"
+      },
+      {
+        "id": "email-other",
+        "source": "is_email",
+        "target": "not_email",
+        "outcome": "failure",
+        "label": "Other"
+      },
+      {
+        "id": "request-complete",
+        "source": "has_request",
+        "target": "complete",
+        "label": "Yes"
+      },
+      {
+        "id": "request-none",
+        "source": "has_request",
+        "target": "no_request",
+        "outcome": "failure",
+        "label": "No"
+      },
+      {
+        "id": "complete-docs",
+        "source": "complete",
+        "target": "docs",
+        "label": "Success"
+      },
+      {
+        "id": "complete-review",
+        "source": "complete",
+        "target": "read",
+        "outcome": "failure",
+        "label": "Failure"
+      },
+      {
+        "id": "docs-has",
+        "source": "docs",
+        "target": "has_docs"
+      },
+      {
+        "id": "docs-task",
+        "source": "docs",
+        "target": "case",
+        "outcome": "failure",
+        "label": "Refused"
+      },
+      {
+        "id": "has-each",
+        "source": "has_docs",
+        "target": "each",
+        "label": "Yes"
+      },
+      {
+        "id": "has-none",
+        "source": "has_docs",
+        "target": "no_docs",
+        "outcome": "failure",
+        "label": "None"
+      },
+      {
+        "id": "each-progress",
+        "source": "each",
+        "target": "in_progress"
+      },
+      {
+        "id": "each-task",
+        "source": "each",
+        "target": "case",
+        "outcome": "failure",
+        "label": "Refused"
+      },
+      {
+        "id": "case-task",
+        "source": "case",
+        "target": "not_started_task"
+      },
+      {
+        "id": "case-failed",
+        "source": "case",
+        "target": "task_failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "progress-done",
+        "source": "in_progress",
+        "target": "done"
+      },
+      {
+        "id": "progress-failed",
+        "source": "in_progress",
+        "target": "not_marked",
+        "outcome": "failure"
+      },
+      {
+        "id": "none-done",
+        "source": "no_docs",
+        "target": "nothing_to_extract"
+      },
+      {
+        "id": "none-failed",
+        "source": "no_docs",
+        "target": "not_marked",
+        "outcome": "failure"
+      },
+      {
+        "id": "task-done",
+        "source": "not_started_task",
+        "target": "task_created"
+      },
+      {
+        "id": "task-failed",
+        "source": "not_started_task",
+        "target": "task_failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "read-review",
+        "source": "read",
+        "target": "review"
+      },
+      {
+        "id": "read-failed",
+        "source": "read",
+        "target": "not_read",
+        "outcome": "failure"
+      },
+      {
+        "id": "review-confirmed",
+        "source": "review",
+        "target": "reassess",
+        "label": "confirmed"
+      },
+      {
+        "id": "review-dismissed",
+        "source": "review",
+        "target": "dismissed",
+        "label": "dismissed"
+      },
+      {
+        "id": "review-expired",
+        "source": "review",
+        "target": "expired",
+        "label": "expired"
+      },
+      {
+        "id": "review-failed",
+        "source": "review",
+        "target": "not_opened",
+        "outcome": "failure"
+      },
+      {
+        "id": "reassess-done",
+        "source": "reassess",
+        "target": "reassessed"
+      },
+      {
+        "id": "reassess-failed",
+        "source": "reassess",
+        "target": "not_reassessed",
+        "outcome": "failure"
+      }
+    ]
+  }
+}
