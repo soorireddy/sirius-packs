@@ -3,11 +3,11 @@
   "id": "apps.policy-suite",
   "layer": "application",
   "modules": {
-    "ai": ">=0.0.31",
-    "builder": ">=0.0.31",
-    "connectors": ">=0.0.31",
-    "core": ">=0.0.31",
-    "intake": ">=0.0.31"
+    "ai": ">=0.0.34",
+    "builder": ">=0.0.34",
+    "connectors": ">=0.0.34",
+    "core": ">=0.0.34",
+    "intake": ">=0.0.34"
   },
   "name": "Policy Suite",
   "packs": [
@@ -16,6 +16,6 @@
     "sirius.data-systems",
     "sirius.email-intake"
   ],
-  "summary": "Its own look (name, logo, colours and sign-in page), products, product rules and criteria, recommendations and policies, submissions (cases that move through clearance, risk, exposure and quote), the sanctions list entries screening reads, and the teams, working hours, SLAs, assignment rules and roles the work runs on, the document classifier and analyzers that read submissions, the analysis profile that sorts submission emails by line of business and request type and says what each request still misses, and the flow that hands a complete submission on. Demo data adds sample people, submissions, cases and tasks, placeholder model connections and intake mailboxes with their Password credentials (switched off until the passwords are set; the sample mailbox reads in Agentic mode with the submission intake profile), and sample AI runs and review statistics.",
-  "version": "1.22.0"
+  "summary": "Its own look (name, logo, colours and sign-in page), products, product rules and criteria, recommendations and policies, submissions (cases that move through clearance, risk, exposure and quote), the sanctions list entries screening reads, and the teams, working hours, SLAs, assignment rules and roles the work runs on, the document classifier and analyzers that read submissions, the analysis profile that sorts submission emails by line of business and request type and says what each request still misses, and the flow that hands a complete submission on. Demo data adds sample people, submissions, cases and tasks, placeholder model connections, and sample AI runs and review statistics.",
+  "version": "1.23.0"
 }
