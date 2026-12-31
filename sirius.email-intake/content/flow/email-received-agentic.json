@@ -96,17 +96,16 @@
       },
       {
         "id": "not_analysed_task",
-        "kind": "record",
-        "label": "Create task (email not analysed)",
-        "table": "task",
-        "operation": "create",
+        "kind": "create_task",
+        "label": "Email not analysed",
+        "reference": "analysis.email_not_analysed",
         "values": {
-          "short_description": "'Email not analysed'",
-          "description": "'The Email analyzer could not read this email (no analysis run was saved). Check the mailbox profile and the email, then read it by hand or run the flow again.'",
-          "priority": "2",
-          "category": "'analysis_review'",
-          "parent_id": "outputs.create.id"
+          "email_id": "event.record_id",
+          "case_id": "outputs.create.id",
+          "reason": "'No analysis run was saved.'"
         },
+        "record_ref": "outputs.create.id",
+        "once_per": "event.record_id",
         "x": 264,
         "y": 554
       },

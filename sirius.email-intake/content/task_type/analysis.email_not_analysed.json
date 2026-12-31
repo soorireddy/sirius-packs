@@ -1,0 +1,101 @@
+{
+  "name": "Email not analysed",
+  "description": "The Email analyzer could not read the email. Check the mailbox profile and the email, then read it by hand or run the flow again.",
+  "area": "analysis",
+  "template": "exception",
+  "ui_template": "generic",
+  "surface": "page",
+  "priority": 2,
+  "initial_state": "open",
+  "timeout": {
+    "after": "P2D",
+    "calendar": "business",
+    "warn_before": "PT4H",
+    "action": "exit:expired"
+  },
+  "params": {
+    "type": "object",
+    "required": [
+      "email_id",
+      "reason"
+    ],
+    "properties": {
+      "email_id": {
+        "type": "string",
+        "format": "uuid",
+        "x-ref": "email_message",
+        "description": "The email"
+      },
+      "case_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "uuid",
+        "x-ref": "intake_case",
+        "description": "The email's case"
+      },
+      "reason": {
+        "type": "string",
+        "maxLength": 1000,
+        "description": "Why the email was not analysed"
+      }
+    }
+  },
+  "states": {
+    "open": {
+      "kind": "human",
+      "label": "Open",
+      "blocks": [
+        "reason",
+        "history"
+      ],
+      "ai_assist": false,
+      "actions": [
+        "done",
+        "dismiss"
+      ]
+    }
+  },
+  "actions": {
+    "done": {
+      "label": "Done",
+      "kind": "commit",
+      "style": "primary",
+      "to": "exit:done"
+    },
+    "dismiss": {
+      "label": "Dismiss",
+      "kind": "commit",
+      "style": "secondary",
+      "inputs": {
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          }
+        }
+      },
+      "to": "exit:dismissed"
+    }
+  },
+  "exits": {
+    "done": {
+      "label": "Done",
+      "outcome": "resolved"
+    },
+    "dismissed": {
+      "label": "Dismissed",
+      "outcome": "reject"
+    },
+    "expired": {
+      "label": "Expired",
+      "outcome": "reject"
+    }
+  }
+}
