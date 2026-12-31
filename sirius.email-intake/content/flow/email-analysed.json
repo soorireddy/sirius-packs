@@ -33,46 +33,46 @@
         "kind": "trigger",
         "label": "Email analysed",
         "event_type": "analysis.completed",
-        "x": 400,
-        "y": 40
+        "x": 856,
+        "y": 0
       },
       {
         "id": "is_email",
         "kind": "condition",
         "label": "From an email?",
         "expression": "event.source_kind == 'email_message' && event.source_id != null",
-        "x": 400,
-        "y": 130
+        "x": 856,
+        "y": 96
       },
       {
         "id": "not_email",
         "kind": "end",
         "label": "Not an email",
-        "x": 640,
-        "y": 130
+        "x": 952,
+        "y": 232
       },
       {
         "id": "has_request",
         "kind": "condition",
         "label": "A request?",
         "expression": "event.status != null",
-        "x": 400,
-        "y": 220
+        "x": 768,
+        "y": 192
       },
       {
         "id": "no_request",
         "kind": "end",
         "label": "No request (conversation, auto-reply, noise)",
-        "x": 640,
-        "y": 220
+        "x": 880,
+        "y": 320
       },
       {
         "id": "complete",
         "kind": "condition",
         "label": "Request complete?",
         "expression": "event.status == 'complete'",
-        "x": 400,
-        "y": 310
+        "x": 664,
+        "y": 288
       },
       {
         "id": "docs",
@@ -83,16 +83,16 @@
         "values": {
           "email_id": "event.source_id"
         },
-        "x": 200,
-        "y": 400
+        "x": 520,
+        "y": 384
       },
       {
         "id": "has_docs",
         "kind": "condition",
         "label": "Any documents?",
         "expression": "size(outputs.docs.records) > 0",
-        "x": 200,
-        "y": 490
+        "x": 288,
+        "y": 480
       },
       {
         "id": "each",
@@ -101,8 +101,8 @@
         "reference": "Doc Extraction",
         "expression": "outputs.docs.records",
         "on_item_failure": "continue",
-        "x": 80,
-        "y": 580
+        "x": 184,
+        "y": 576
       },
       {
         "id": "in_progress",
@@ -114,15 +114,15 @@
         "values": {
           "extraction_status": "'in_progress'"
         },
-        "x": 80,
-        "y": 670
+        "x": 88,
+        "y": 688
       },
       {
         "id": "done",
         "kind": "end",
         "label": "Extraction started",
         "x": 0,
-        "y": 760
+        "y": 800
       },
       {
         "id": "no_docs",
@@ -134,22 +134,22 @@
         "values": {
           "extraction_status": "'completed'"
         },
-        "x": 280,
-        "y": 580
+        "x": 296,
+        "y": 672
       },
       {
         "id": "nothing_to_extract",
         "kind": "end",
         "label": "No documents to extract",
-        "x": 300,
-        "y": 670
+        "x": 184,
+        "y": 768
       },
       {
         "id": "not_marked",
         "kind": "end",
         "label": "Requested, status not set",
-        "x": 160,
-        "y": 760
+        "x": 304,
+        "y": 928
       },
       {
         "id": "case",
@@ -160,8 +160,8 @@
         "values": {
           "email_id": "event.source_id"
         },
-        "x": 0,
-        "y": 400
+        "x": 624,
+        "y": 664
       },
       {
         "id": "not_started_task",
@@ -176,37 +176,37 @@
           "category": "'extraction_review'",
           "parent_id": "outputs.case.id"
         },
-        "x": 0,
-        "y": 490
+        "x": 480,
+        "y": 760
       },
       {
         "id": "task_created",
         "kind": "end",
         "label": "Review task created",
-        "x": -80,
-        "y": 580
+        "x": 360,
+        "y": 856
       },
       {
         "id": "task_failed",
         "kind": "end",
         "label": "Task not created",
-        "x": -80,
-        "y": 670
+        "x": 632,
+        "y": 912
       },
       {
         "id": "read",
         "kind": "read_analysis",
         "label": "Read analysis",
         "config": {},
-        "x": 600,
-        "y": 400
+        "x": 1064,
+        "y": 432
       },
       {
         "id": "not_read",
         "kind": "end",
         "label": "Analysis not readable",
-        "x": 760,
-        "y": 490
+        "x": 1224,
+        "y": 528
       },
       {
         "id": "review",
@@ -219,8 +219,8 @@
           "reason": "event.status == 'incomplete' ? 'Required values are missing. Fill them in from the message.' : 'Some values are unsure, or the kind of request is unknown. Check them.'"
         },
         "once_per": "{'run': event.run_id, 'request': event.request_index}",
-        "x": 560,
-        "y": 490
+        "x": 888,
+        "y": 528
       },
       {
         "id": "reassess",
@@ -229,43 +229,43 @@
         "config": {
           "values": "outputs.review.output.items"
         },
-        "x": 480,
-        "y": 580
+        "x": 800,
+        "y": 624
       },
       {
         "id": "reassessed",
         "kind": "end",
         "label": "Reassessed (analysed again)",
-        "x": 420,
-        "y": 670
+        "x": 744,
+        "y": 768
       },
       {
         "id": "not_reassessed",
         "kind": "end",
         "label": "Not reassessed",
-        "x": 560,
-        "y": 670
+        "x": 808,
+        "y": 848
       },
       {
         "id": "dismissed",
         "kind": "end",
         "label": "Not a request",
-        "x": 640,
-        "y": 580
+        "x": 928,
+        "y": 800
       },
       {
         "id": "expired",
         "kind": "end",
         "label": "Not reviewed in time",
-        "x": 740,
-        "y": 580
+        "x": 1000,
+        "y": 752
       },
       {
         "id": "not_opened",
         "kind": "end",
         "label": "Task not opened",
-        "x": 840,
-        "y": 580
+        "x": 1056,
+        "y": 656
       }
     ],
     "edges": [

@@ -35,7 +35,7 @@
           }
         ],
         "x": 373,
-        "y": 126
+        "y": 0
       },
       {
         "id": "is_received",
@@ -43,7 +43,7 @@
         "label": "Received?",
         "expression": "event.data.status == 'received'",
         "x": 373,
-        "y": 217
+        "y": 91
       },
       {
         "id": "read",
@@ -53,7 +53,7 @@
         "operation": "read",
         "record_ref": "event.record_id",
         "x": 264,
-        "y": 306
+        "y": 180
       },
       {
         "id": "create",
@@ -66,7 +66,7 @@
           "short_description": "outputs.read.data.subject"
         },
         "x": 200,
-        "y": 400
+        "y": 274
       },
       {
         "id": "analyse",
@@ -77,22 +77,22 @@
           "email_id": "event.record_id"
         },
         "x": 136,
-        "y": 496
+        "y": 370
       },
       {
         "id": "saved",
         "kind": "condition",
         "label": "Analysis saved?",
         "expression": "type(outputs.analyse.answer) == map && has(outputs.analyse.answer.run_id) && type(outputs.analyse.answer.run_id) == string",
-        "x": 136,
-        "y": 592
+        "x": 88,
+        "y": 466
       },
       {
         "id": "analysed",
         "kind": "end",
         "label": "Analysed",
-        "x": 64,
-        "y": 688
+        "x": 0,
+        "y": 562
       },
       {
         "id": "not_analysed_task",
@@ -107,36 +107,36 @@
           "category": "'analysis_review'",
           "parent_id": "outputs.create.id"
         },
-        "x": 224,
-        "y": 688
+        "x": 264,
+        "y": 554
       },
       {
         "id": "not_analysed",
         "kind": "end",
         "label": "Not analysed",
-        "x": 224,
-        "y": 784
+        "x": 160,
+        "y": 658
       },
       {
         "id": "task_not_created",
         "kind": "end",
         "label": "Not analysed, task not created",
         "x": 384,
-        "y": 784
+        "y": 658
       },
       {
         "id": "not_created",
         "kind": "end",
         "label": "Intake case not created",
         "x": 296,
-        "y": 496
+        "y": 370
       },
       {
         "id": "not_read",
         "kind": "end",
         "label": "Email not readable",
         "x": 376,
-        "y": 400
+        "y": 274
       },
       {
         "id": "is_duplicate",
@@ -144,21 +144,21 @@
         "label": "Duplicate?",
         "expression": "event.data.status == 'duplicate'",
         "x": 617,
-        "y": 308
+        "y": 182
       },
       {
         "id": "duplicate",
         "kind": "end",
         "label": "Duplicate",
         "x": 546,
-        "y": 412
+        "y": 286
       },
       {
         "id": "ignored",
         "kind": "end",
         "label": "Auto-reply ignored",
         "x": 709,
-        "y": 406
+        "y": 280
       }
     ],
     "edges": [
