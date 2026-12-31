@@ -12,7 +12,6 @@
   "priority": 2,
   "short_description": "Add a vehicle to the fleet policy",
   "state": 10,
-  "type": "endorsement",
   "work_notes": [
     "Vehicle check raised as TASK9000001 for underwriting."
   ]

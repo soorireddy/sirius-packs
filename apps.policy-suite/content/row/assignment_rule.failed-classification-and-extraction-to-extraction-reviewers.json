@@ -4,7 +4,7 @@
   },
   "values": {
     "active": true,
-    "condition": "task.category == 'extraction_review'",
+    "condition": "task.type in ['docai.document_classification_failed', 'docai.extraction_failed']",
     "name": "Failed classification and extraction to extraction reviewers",
     "sort_order": 120,
     "task_class": "task"

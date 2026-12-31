@@ -6,6 +6,5 @@
   "parent": "vehicle-add",
   "priority": 3,
   "short_description": "Check the added vehicle against fleet guidelines",
-  "state": 1,
-  "type": "review"
+  "state": 1
 }

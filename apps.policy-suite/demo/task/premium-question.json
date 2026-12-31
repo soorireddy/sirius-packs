@@ -12,6 +12,5 @@
   "resolution_code": "answered",
   "resolution_notes": "Explained the rate change at renewal.",
   "short_description": "Why did the premium change?",
-  "state": 3,
-  "type": "question"
+  "state": 3
 }
