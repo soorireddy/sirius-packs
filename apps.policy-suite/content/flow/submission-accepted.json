@@ -48,7 +48,7 @@
         "id": "hand_over",
         "kind": "log",
         "label": "Hand over to the submission flow",
-        "expression": "'Submission accepted: run ' + string(event.run_id) + ', request ' + string(event.request_index)",
+        "expression": "'Submission accepted: run ' + string(event.run_id) + ', request ' + string(int(event.request_index) + 1)",
         "x": 220,
         "y": 240
       },
