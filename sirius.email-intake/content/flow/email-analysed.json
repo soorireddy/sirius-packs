@@ -165,24 +165,23 @@
       },
       {
         "id": "not_started_task",
-        "kind": "record",
-        "label": "Create review task (extraction not started)",
-        "table": "task",
-        "operation": "create",
+        "kind": "create_task",
+        "label": "Extraction not started",
+        "reference": "analysis.extraction_not_started",
         "values": {
-          "short_description": "'Doc Extraction'",
-          "description": "'Document extraction could not start after the email was analysed. Check the documents and start it.'",
-          "priority": "2",
-          "category": "'extraction_review'",
-          "parent_id": "outputs.case.id"
+          "email_id": "event.source_id",
+          "case_id": "outputs.case.id",
+          "reason": "'Document extraction could not start.'"
         },
+        "record_ref": "outputs.case.id",
+        "once_per": "event.source_id",
         "x": 480,
         "y": 760
       },
       {
         "id": "task_created",
         "kind": "end",
-        "label": "Review task created",
+        "label": "Task created",
         "x": 360,
         "y": 856
       },
