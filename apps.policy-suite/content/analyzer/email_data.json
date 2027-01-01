@@ -1,0 +1,224 @@
+{
+  "description": "Submission email extraction: request, parties, references and requested values",
+  "fields": [
+    {
+      "description": "The broker's name. When the email requests a Mid-Term Adjustment (MTA): extract only the NEW broker name when the MTA changes the broker (broker of record change; an email's 'broker name change', 'change of broker' or 'new broker' is this change), exactly as written in the email, never the current or old broker; for any other MTA return null. For an MTA this field is never the email's sender, unless the email names the sender as the new broker. For every other email (not an MTA) extract the mail's sender name (broker or submitting party). Where the newest message, the text above the first quoted header, states a new broker, it overrides any broker requested in the quoted earlier messages; the sender is the sender of the newest message (its own 'From' header and signature), never of a quoted earlier message.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_name",
+      "sort_order": 0
+    },
+    {
+      "description": "Extract the email sent date and return it strictly in the format: 'YYYY-MM-DD HH:MM:SS', where HH represents hours, MM represents minutes, and SS represents seconds (24-hour clock). If time is not found, return the date only. Do not include double quotes, commas, or any additional text, labels, or metadata. Read it from the newest message only (its own 'From' or 'Sent' header), never from a quoted earlier message.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "common_info_submission_date",
+      "sort_order": 1
+    },
+    {
+      "description": "Classify the intent of the WHOLE email thread, not only the newest message. Read all messages oldest to newest, including quoted and forwarded content. The newest message's own text is the part above the first quoted From:/Sent:/Subject: block, and the attachment list belongs to the newest message. Messages from the insurer/system (notices, reminders, queries) give context but are never the sender's own request or confirmation. Decide what the newest message does in the context of the earlier messages: whether it starts a new matter or follows up on a matter already raised earlier in the thread (adds, corrects, resends). If the newest message has no text of its own, rely on the rest of the thread. Choose the single best-matching intent from the enum using the enum descriptions. Values: INTENT_NEW_SUBMISSION: The latest substantive broker/insured/client message in the thread asks for cover on a brand-new policy, with no existing policy reference. Attachments may include ACORD forms, SOV, or application documents. If the email's subject or body contains update-related wording (e.g. \"Update Submission,\" \"revised,\" \"corrected,\" \"please update\") anywhere, it strictly does not qualify as new submission — even if \"Create\" or \"Submission\" also appears in the same subject or thread. ; INTENT_RENEWAL_NEW: Requires an explicit sentence from the broker/insured/client requesting or confirming renewal (e.g. 'yes, proceed', 'please renew', 'I would like to continue with the renewal'), and NO earlier message in the thread already requested or confirmed this renewal, from any sender, including the same sender. It may be in the newest message or quoted under a blank newest message (e.g. notice -> forwarded to insured -> insured replies 'Yes, proceed' -> forwarded to us). The insurer renewal notice ('A renewal case has been generated...', 'reply with your confirmation', 'Renewal Team') and the subject line never count as that sentence; notice plus a blank reply is INTENT_AMBIGUOUS. If an earlier message already requested/confirmed the renewal and the newest message adds, corrects or resends something (e.g. 'Adding the new doc for the renewal policy'), use INTENT_RENEWAL_UPDATE.; INTENT_RENEWAL_UPDATE: Earlier in the thread the broker/insured/client already requested or confirmed renewal of this policy (e.g. 'I would like to continue with the renewal', 'please renew', 'yes, proceed', with or without documents). The newest message then adds to, corrects, completes or resends something for that same renewal: additional or previously missed documents, missing or corrected information, revised values, or resent attachments (e.g. 'Adding the new doc for the renewal policy', 'attached the missing loss runs', 'please use the revised SOV'). Judge from the thread; the newest message itself need not repeat the word renewal. A blank reply to an insurer/system renewal notice, or a thread containing only the insurer/system notice, is not RENEWAL_UPDATE.; INTENT_ENDORSEMENT: Mid-term modification to an in-force policy (e.g. adding/removing vehicles, locations, coverages, or changing limits). Policy number is typically present.; INTENT_UPDATE_COMMUNICATION: Must be a reply to a system or underwriter query that contains contextual clarification only, with no new documents attached and no new information update. No standalone processing action required.; INTENT_UPDATE_DATA: Always provides missing or corrected information requested by underwriting — such as updated SOV, revised values, or additional insured details. Usually a reply with attachments or inline data. Strictly must contain missing or corrected information for update. If no new update of information is requested, it should not fall in this category. Do not let subject-line wording (e.g. \"Create Submission\") override this — judge by whether information is being supplied/corrected for an existing matter. ; INTENT_AMBIGUOUS: Use when: (a) the thread matches two or more intents with similar strength; (b) no sentence outside insurer/system messages (notices, reminders, queries) requests, confirms, asks about or supplies something, e.g. an insurer/system message followed only by a reply with no text or attachments of its own. A blank reply does not answer the earlier message, even if the quoted text mentions a policy, renewal, change or document request; or (c) out-of-office, non-delivery report, delivery receipt, spam. Never AMBIGUOUS for a summarization or output-format instruction (e.g. 'Limit the summarized value within 100 words and express them in points'): use INTENT_SUMMARIZE, even with no sender, greeting or insurance details.; INTENT_MTA: Assign when the email requests or asks about any mid-term change to a policy — address/location change, add/remove vehicle, sum insured change, cancellation, add interested party, name change, whether the policy extends to cover a specific peril/location/risk, excess or deductible queries, or other amendment including coverage queries or unconfirmed changes.; INTENT_SUMMARIZE: Assign when the email or text file ask to summarize the content for json files or any document",
+      "enum_values": [
+        "INTENT_NEW_SUBMISSION",
+        "INTENT_RENEWAL_NEW",
+        "INTENT_RENEWAL_UPDATE",
+        "INTENT_ENDORSEMENT",
+        "INTENT_UPDATE_COMMUNICATION",
+        "INTENT_UPDATE_DATA",
+        "INTENT_AMBIGUOUS",
+        "INTENT_MTA",
+        "INTENT_SUMMARIZE"
+      ],
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "classify",
+      "name": "intent_understanding",
+      "sort_order": 2
+    },
+    {
+      "description": "Provide a concise 2–4 sentence summary of the email's business purpose. Include the requested action, any referenced policy number, submission number, claim number, or other business identifiers, key organizations or business entities involved, and any urgency indicators. If the email is an MTA, specify the exact mid-term change being requested (e.g., address/location change, add/remove vehicle, sum insured change, mid-term cancellation, add interested party, or other amendment) and its current status (new request, ongoing, or update to a previous change). Do not include or repeat any personally identifiable information (PII), including sender names, recipient names, individual names, email addresses, phone numbers, physical addresses, signatures, or contact details. Focus only on the business context and requested outcome. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "intent_summary",
+      "sort_order": 3
+    },
+    {
+      "description": "Extract the existing policy number if referenced in the email or subject line, exactly as it appears with no spaces or characters added or removed. Return null if not present. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_number",
+      "sort_order": 4
+    },
+    {
+      "description": "Extract any submission, quote, or reference number mentioned in the email. Return null if not present. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "submission_number",
+      "sort_order": 5
+    },
+    {
+      "description": "Extract the name of the insured entity (company or individual) referenced in the email. Return null if not present. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "insured_name",
+      "sort_order": 6
+    },
+    {
+      "description": "Extract the coverage effective date or requested start date mentioned in the email. Return in 'YYYY-MM-DD' format if found, otherwise return null. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "effective_date",
+      "sort_order": 7
+    },
+    {
+      "description": "Determine whether this email is a reply to a prior thread (Re:, Fwd: in subject, or quoted prior message body present) rather than a new outbound email. Values: YES: Email is a reply or forward — a prior thread exists.; NO: Email is a fresh outbound message with no prior thread.",
+      "enum_values": [
+        "YES",
+        "NO"
+      ],
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "classify",
+      "name": "is_reply",
+      "sort_order": 8
+    },
+    {
+      "description": "Assess whether the email contains explicit urgency signals (e.g. 'urgent', 'ASAP', 'deadline today', 'binding tomorrow', 'expiring') that require expedited handling. Values: URGENT: Email contains explicit urgency language or a binding/expiry deadline within 48 hours.; NORMAL: No urgent language or deadline pressure detected.",
+      "enum_values": [
+        "URGENT",
+        "NORMAL"
+      ],
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "classify",
+      "name": "urgency_flag",
+      "sort_order": 9
+    },
+    {
+      "description": "Extract the Vehicle Identification Number (VIN) if mentioned in the email body or subject. A VIN is a 17-character alphanumeric code. Return null if not present. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "vehicle_vin",
+      "sort_order": 10
+    },
+    {
+      "description": "Extract the vehicle description as stated in the email — typically Year, Make, and Model (e.g. '2024 Ford F-150', '2022 Freightliner Cascadia'). Return null if not present. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "vehicle_description",
+      "sort_order": 11
+    },
+    {
+      "description": "Extract the fleet unit number assigned to the vehicle (e.g. 'Unit 047', 'Unit #12'). Used in commercial auto fleet policies where vehicles are tracked by unit number rather than VIN. Return null if not present. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "vehicle_unit_number",
+      "sort_order": 12
+    },
+    {
+      "description": "Return a JSON array of document types the sender explicitly states are attached or will follow (e.g. [\"ACORD 125\", \"SOV\", \"Loss Runs\", \"Driver Schedule\", \"Vehicle Schedule\"]). Use standard insurance document names where recognisable. Return an empty array [] if no documents are mentioned. List the documents the newest message says are attached or will follow; when the newest message only refers back to a forwarded message (e.g. 'see below', 'as attached'), use the documents that forwarded message names. Never list documents named only in a quoted earlier reply.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "mentioned_documents",
+      "sort_order": 13
+    },
+    {
+      "description": "Return a JSON object of structured identifiers found in the email that are not covered by dedicated fields above. These are used for downstream lookup and matching. Examples: {\"state\": \"TX\", \"naics_code\": \"236220\", \"carrier_mentioned\": \"Travelers\", \"prior_carrier\": \"AIG\", \"total_insured_value\": \"$14.5M\", \"number_of_vehicles\": \"12\", \"driver_name\": \"John Smith\", \"loss_run_years\": \"5\"}. Include only values explicitly stated in the email. Return {} if nothing additional found. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "metadata_identifiers",
+      "sort_order": 14
+    },
+    {
+      "description": "Return a JSON array of short signal tags describing intent-relevant patterns observed in this email. These are especially useful when intent is unclear (LOW_CONFIDENCE or AMBIGUOUS). Choose from or extend this list: cancellation_mentioned, new_lob_signal, loss_run_requested, coverage_gap_flagged, prior_carrier_switch, binding_authority_query, rate_increase_query, claim_in_progress, payment_issue, document_incomplete, multi_policy_reference, renewal_at_risk, appetite_check. Only include tags that have clear evidence in the email body. Return [] if no signals found.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "metadata_tags",
+      "sort_order": 15
+    },
+    {
+      "description": "Extract the renewal case identifier referenced in the email or subject line (e.g. a renewal case or reference number for an expiring or recently expired policy). Return null if not present. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "renewal_case_id",
+      "sort_order": 16
+    },
+    {
+      "description": "Extract the MTA effective date ONLY if the email requests a Mid-Term Adjustment (MTA) on an existing policy (look for 'mid-term adjustment', 'MTA', 'endorsement', 'Do mid-term adjustment for Policy_num'). If the email intent is MTA, ALWAYS extract the MTA effective date from the email body, regardless of the wording. Look for dates associated with phrases such as 'Effective date for MTA is', 'MTA effective date', 'effective from', 'effective as of', 'effective date', or similar wording. If the MTA effective date is clearly stated elsewhere in the body, use it. Do NOT use the email Sent/Date header or any email metadata as the effective date. Return the date as YYYY-MM-DD, converting DD/MM/YYYY if needed. If MTA is requested but no effective date is stated or identifiable in the body, return an empty string. For new submission, new business, renewal, or any non-MTA request, return an empty string. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "mta_effective_date",
+      "sort_order": 17
+    },
+    {
+      "description": "Extract the sender's/broker's email address from the 'From' field of the email. Return null if not present. Read it from the newest message only (its own 'From' header and signature), never from a quoted earlier message, even when an earlier message in the chain names a broker.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "sender_email_address",
+      "sort_order": 18
+    },
+    {
+      "description": "Only when the email requests a Mid-Term Adjustment (MTA) that changes the policy's named insured (policyholder) name: extract the NEW named insured (policyholder) name after the change, exactly as written in the email (the full new insured or company name; an email's 'insured name change', 'company name change' or 'new name is' is this change, never the broker). Otherwise null; never the old value. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_client_name",
+      "sort_order": 19
+    },
+    {
+      "description": "Only when the email requests a Mid-Term Adjustment (MTA) that changes the policy's policy currency: extract the NEW policy currency after the change, exactly as written in the email (the new currency, e.g. 'USD' or 'Euro'). Otherwise null; never the old value. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "holder_policy_currency",
+      "sort_order": 20
+    },
+    {
+      "description": "Only when the email requests a Mid-Term Adjustment (MTA) that changes the policy's total sum insured: extract the NEW total sum insured after the change, exactly as written in the email (the new total amount with its currency, never the increase or decrease). Otherwise null; never the old value. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "top_risk_sum_insured",
+      "sort_order": 21
+    },
+    {
+      "description": "Only when the email requests a Mid-Term Adjustment (MTA) that changes the policy's policy limit: extract the NEW policy limit after the change, exactly as written in the email (the new total limit with its currency, never the increase or decrease). Otherwise null; never the old value. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; use a quoted message only when the newest one does not state the value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "top_risk_policy_limit",
+      "sort_order": 22
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "annotationFormat": "markdown",
+      "chartFormat": "chartjs",
+      "enableFigureAnalysis": false,
+      "enableFigureDescription": false,
+      "enableFormula": false,
+      "enableLayout": true,
+      "enableOcr": true,
+      "returnDetails": true,
+      "tableFormat": "html"
+    }
+  }
+}

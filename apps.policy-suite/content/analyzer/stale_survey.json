@@ -1,0 +1,29 @@
+{
+  "description": "Stale check: date of a survey report",
+  "fields": [
+    {
+      "description": "Extract the survey or inspection date from the survey document. Look for labels such as \"Survey Date,\" \"Date of Survey,\" \"Inspection Date,\" \"Date of Inspection,\" \"Date of Visit,\" \"Submission Date,\" or any other label indicating the date on which the survey or inspection was conducted. Return the date in YYYY-MM-DD format. If no such date is found, return an empty string.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "survey_date",
+      "sort_order": 0
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "annotationFormat": "markdown",
+      "chartFormat": "chartjs",
+      "enableFigureAnalysis": false,
+      "enableFigureDescription": false,
+      "enableFormula": true,
+      "enableLayout": true,
+      "enableOcr": true,
+      "returnDetails": false,
+      "tableFormat": "html"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "categories": [
+    {
+      "category": "acord_form_25",
+      "description": "If the document corresponds to Acord form 25",
+      "sort_order": 0,
+      "target": "acord_25"
+    },
+    {
+      "category": "other",
+      "description": "Readable content outside all supported document categories",
+      "sort_order": 0
+    },
+    {
+      "category": "acord_form_28",
+      "description": "If the document corresponds to Acord form 28",
+      "sort_order": 1,
+      "target": "acord_28"
+    },
+    {
+      "category": "acord_form_45",
+      "description": "If the document corresponds to Acord form 45",
+      "sort_order": 2,
+      "target": "acord_45"
+    },
+    {
+      "category": "acord_form_101",
+      "description": "If the document corresponds to Acord form 101",
+      "sort_order": 3,
+      "target": "acord_101"
+    },
+    {
+      "category": "acord_form_125",
+      "description": "If the document corresponds to Acord form 125",
+      "sort_order": 4,
+      "target": "acord_125"
+    },
+    {
+      "category": "acord_form_126",
+      "description": "If the document corresponds to Acord form 126",
+      "sort_order": 5,
+      "target": "acord_126"
+    },
+    {
+      "category": "acord_form_127",
+      "description": "If the document corresponds to Acord form 127",
+      "sort_order": 6,
+      "target": "acord_127"
+    },
+    {
+      "category": "acord_form_129",
+      "description": "If the document corresponds to Acord form 129",
+      "sort_order": 7,
+      "target": "acord_129"
+    },
+    {
+      "category": "acord_form_131",
+      "description": "If the document corresponds to Acord form 131",
+      "sort_order": 8,
+      "target": "acord_131"
+    },
+    {
+      "category": "acord_form_140",
+      "description": "If the document corresponds to Acord form 140",
+      "sort_order": 9,
+      "target": "acord_140"
+    },
+    {
+      "category": "acord_form_829",
+      "description": "If the document corresponds to Acord form 829",
+      "sort_order": 10,
+      "target": "acord_829"
+    }
+  ],
+  "description": "ACORD form classifier: finds which ACORD form each part is and routes it to that form's extractor",
+  "kind": "classifier",
+  "model_role": "classification",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "annotationFormat": "markdown",
+      "chartFormat": "chartjs",
+      "enableFigureAnalysis": false,
+      "enableFigureDescription": false,
+      "enableFormula": false,
+      "enableLayout": false,
+      "enableOcr": true,
+      "returnDetails": false,
+      "tableFormat": "html"
+    }
+  }
+}

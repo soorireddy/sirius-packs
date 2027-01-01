@@ -1,0 +1,45 @@
+{
+  "description": "Stale check: dates on an ACORD form",
+  "fields": [
+    {
+      "description": "Extract the document date from the ACORD form. Look for labels such as \"Date,\" \"Application Date,\" \"Prepared Date,\" \"Submission Date,\" \"Issue Date,\" or any other date that indicates when the form was created, prepared, submitted, or issued. Do not extract dates associated with the policy period, including \"Effective Date,\" \"Policy Period From,\" \"Policy Period To,\" \"Inception Date,\" \"Expiration Date,\" or coverage start/end dates. If multiple qualifying dates are present, return the most relevant document-level date. Return the date in YYYY-MM-DD format. If not found, return an empty string.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "application_date",
+      "sort_order": 0
+    },
+    {
+      "description": "Extract the policy period start date. Look for labels such as \"Policy Period From,\" \"Effective Date,\" \"Coverage Effective,\" \"Inception Date,\" or similar labels indicating the beginning of the policy or coverage period. Do not extract report dates, submission dates, or policy expiration dates. Return the date in YYYY-MM-DD format. If not found, return an empty string.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_period_from",
+      "sort_order": 1
+    },
+    {
+      "description": "Extract the policy period end date. Look for labels such as \"Policy Period To,\" \"Expiration Date,\" \"Policy Expiration Date,\" \"Coverage End Date,\" or similar labels indicating the end of the policy or coverage period. Do not extract effective dates, inception dates, or other non-expiration dates. Return the date in YYYY-MM-DD format. If not found, return an empty string.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_period_to",
+      "sort_order": 2
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "annotationFormat": "markdown",
+      "chartFormat": "chartjs",
+      "enableFigureAnalysis": false,
+      "enableFigureDescription": false,
+      "enableFormula": true,
+      "enableLayout": true,
+      "enableOcr": true,
+      "returnDetails": false,
+      "tableFormat": "html"
+    }
+  }
+}

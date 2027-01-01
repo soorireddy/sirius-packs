@@ -1,0 +1,93 @@
+{
+  "description": "ACORD 45 (additional interest schedule) extraction",
+  "fields": [
+    {
+      "description": "Locate the form date on the ACORD 45 schedule and extract it as the submission date. Format: yyyy-mm-dd.",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "common_info_submission_date",
+      "sort_order": 0
+    },
+    {
+      "description": "Locate the label 'POLICY NUMBER' and extract the policy number exactly as shown.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "overall_policy_number",
+      "sort_order": 1
+    },
+    {
+      "description": "Locate the label 'AGENCY' and extract the full agency or broker name exactly as shown.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_name",
+      "sort_order": 2
+    },
+    {
+      "description": "Locate the label 'NAMED INSURED(S)' and extract the insured name exactly as shown.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_client_name",
+      "sort_order": 3
+    },
+    {
+      "description": "Locate the label 'CARRIER' and extract the insurance company name exactly as shown.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_leader_company",
+      "sort_order": 4
+    },
+    {
+      "description": "Locate the label 'NAIC CODE' and extract the code shown for the carrier.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_industry_code",
+      "sort_order": 5
+    },
+    {
+      "description": "Locate the label 'EFFECTIVE DATE' and extract only the effective date. Format: yyyy-mm-dd.",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "common_info_policy_period_from",
+      "sort_order": 6
+    },
+    {
+      "description": "Locate the label 'AGENCY CUSTOMER ID' and extract the identifier that follows it exactly as shown.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_id",
+      "sort_order": 7
+    },
+    {
+      "description": "Locate the label 'AGENCY' and extract the broker organization name exactly as shown.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_organization_name",
+      "sort_order": 8
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "annotationFormat": "markdown",
+      "chartFormat": "chartjs",
+      "enableFigureAnalysis": false,
+      "enableFigureDescription": false,
+      "enableFormula": true,
+      "enableLayout": true,
+      "enableOcr": true,
+      "returnDetails": false,
+      "tableFormat": "html"
+    }
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "description": "Mid-term change extraction: what changes on the policy and the new values, from the email body",
+  "fields": [
+    {
+      "description": "MTA change type 'Location Addition' (fixed category: Risk Amendment). Definition: Adding a new insured location/property to the policy. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Location Addition|| Category: Risk Amendment|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "location_addition",
+      "sort_order": 0
+    },
+    {
+      "description": "MTA change type 'Location Removal' (fixed category: Risk Amendment). Definition: Removing an existing location from the policy schedule. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Location Removal|| Category: Risk Amendment|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "location_removal",
+      "sort_order": 1
+    },
+    {
+      "description": "MTA change type 'Location Amendment' (fixed category: Risk Amendment). Definition: Updating address, occupancy type, or declared value of a location. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Location Amendment|| Category: Risk Amendment|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "location_amendment",
+      "sort_order": 2
+    },
+    {
+      "description": "MTA change type 'Location Full Schedule' (fixed category: Risk Amendment). Definition: The attached SOV / location schedule replaces the policy's whole location schedule — a complete, updated list of every insured location (also called 'Full', 'Full Location Schedule' or 'Location Full Schedule'), so locations missing from it are removed. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. Return it ONLY when the email explicitly says the attached schedule replaces the policy's current location schedule, or asks for the locations not on it to be removed. An attachment that merely lists all locations alongside an addition, amendment or removal (for example 'our full location list including the new site') is NOT this change type: return Location Addition, Location Amendment or Location Removal instead. If requested, return exactly 'Location Full Schedule|| Category: Risk Amendment|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "location_full_schedule",
+      "sort_order": 3
+    },
+    {
+      "description": "MTA change type 'Sum Insured Increase' (fixed category: Risk Amendment). Definition: Increasing the declared insurable value of assets. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Sum Insured Increase|| Category: Risk Amendment|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "sum_insured_increase",
+      "sort_order": 4
+    },
+    {
+      "description": "MTA change type 'Sum Insured Decrease' (fixed category: Risk Amendment). Definition: Reducing the declared insurable value of assets. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Sum Insured Decrease|| Category: Risk Amendment|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "sum_insured_decrease",
+      "sort_order": 5
+    },
+    {
+      "description": "MTA change type 'Headcount Change' (fixed category: Risk Amendment). Definition: Updating employee/workforce numbers (EL, PA, Group lines). In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Headcount Change|| Category: Risk Amendment|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "headcount_change",
+      "sort_order": 6
+    },
+    {
+      "description": "MTA change type 'Fleet Amendment' (fixed category: Risk Amendment). Definition: Adding, removing or updating vehicles on a motor fleet policy. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Fleet Amendment|| Category: Risk Amendment|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "fleet_amendment",
+      "sort_order": 7
+    },
+    {
+      "description": "MTA change type 'Asset Addition/Removal' (fixed category: Risk Amendment). Definition: Changes to scheduled items — equipment, machinery, high-value assets. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Asset Addition/Removal|| Category: Risk Amendment|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "asset_addition_removal",
+      "sort_order": 8
+    },
+    {
+      "description": "MTA change type 'Extension of Coverage' (fixed category: Coverage). Definition: Adding a new coverage section or insured peril. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Extension of Coverage|| Category: Coverage|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "extension_of_coverage",
+      "sort_order": 9
+    },
+    {
+      "description": "MTA change type 'Restriction of Coverage' (fixed category: Coverage). Definition: Removing or narrowing an existing coverage section or peril. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Restriction of Coverage|| Category: Coverage|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "restriction_of_coverage",
+      "sort_order": 10
+    },
+    {
+      "description": "MTA change type 'Limit Increase' (fixed category: Coverage). Definition: Raising policy or section indemnity limits. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Limit Increase|| Category: Coverage|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "limit_increase",
+      "sort_order": 11
+    },
+    {
+      "description": "MTA change type 'Limit Decrease' (fixed category: Coverage). Definition: Reducing policy or section indemnity limits. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Limit Decrease|| Category: Coverage|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "limit_decrease",
+      "sort_order": 12
+    },
+    {
+      "description": "MTA change type 'Deductible Increase' (fixed category: Coverage). Definition: Raising the excess/deductible — reduces insurer exposure. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Deductible Increase|| Category: Coverage|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "deductible_increase",
+      "sort_order": 13
+    },
+    {
+      "description": "MTA change type 'Deductible Decrease' (fixed category: Coverage). Definition: Lowering the excess/deductible — increases insurer exposure. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Deductible Decrease|| Category: Coverage|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "deductible_decrease",
+      "sort_order": 14
+    },
+    {
+      "description": "MTA change type 'Sublimit Amendment' (fixed category: Coverage). Definition: Changing sublimits within an existing coverage section. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Sublimit Amendment|| Category: Coverage|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "sublimit_amendment",
+      "sort_order": 15
+    },
+    {
+      "description": "MTA change type 'Endorsement Addition' (fixed category: Coverage). Definition: Attaching a new endorsement, clause, or wording to the policy. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Endorsement Addition|| Category: Coverage|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "endorsement_addition",
+      "sort_order": 16
+    },
+    {
+      "description": "MTA change type 'Endorsement Removal' (fixed category: Coverage). Definition: Removing a previously attached endorsement or clause. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Endorsement Removal|| Category: Coverage|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "endorsement_removal",
+      "sort_order": 17
+    },
+    {
+      "description": "MTA change type 'Named Insured Change' (fixed category: Named Party). Definition: Updating the primary insured entity name or legal structure. Brokers word this many ways: 'insured name change', 'named insured change', 'change of insured', 'change the insured name to', 'new insured name', 'new name is', 'rename the insured', 'company name change', 'legal name change', 'change of legal entity', 'name change following a merger, acquisition or rebrand' -- every one of them, with or without the new name stated, is this change type. The new name may be written in any form (underscores, abbreviations, a team or trading name). It is a Clerical Correction instead only when the email says the insured's current name is spelled or recorded wrongly, and an Additional Insured Add when another party is added beside the insured. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Named Insured Change|| Category: Named Party|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "named_insured_change",
+      "sort_order": 18
+    },
+    {
+      "description": "MTA change type 'Additional Insured Add' (fixed category: Named Party). Definition: Adding a new additional insured party to the policy. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Additional Insured Add|| Category: Named Party|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "additional_insured_add",
+      "sort_order": 19
+    },
+    {
+      "description": "MTA change type 'Additional Insured Removal' (fixed category: Named Party). Definition: Removing an additional insured party from the policy. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Additional Insured Removal|| Category: Named Party|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "additional_insured_removal",
+      "sort_order": 20
+    },
+    {
+      "description": "MTA change type 'Loss Payee Amendment' (fixed category: Named Party). Definition: Adding or updating a mortgagee or loss payee designation. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Loss Payee Amendment|| Category: Named Party|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "loss_payee_amendment",
+      "sort_order": 21
+    },
+    {
+      "description": "MTA change type 'Broker of Record Change' (fixed category: Named Party). Definition: Transferring the policy to a new broker of record. Brokers word this many ways: 'broker change', 'change of broker', 'broker name change', 'change the broker to', 'new broker', 'appoint broker', 'broker of record letter', 'BOR', 'transfer to broker' -- every one of them, with or without a named new broker, is this change type. The new broker may be a firm or a person's name. It is a Clerical Correction instead only when the email says the current broker's name is spelled or recorded wrongly. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Broker of Record Change|| Category: Named Party|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "broker_of_record_change",
+      "sort_order": 22
+    },
+    {
+      "description": "MTA change type 'Co-insurer Amendment' (fixed category: Named Party). Definition: Changes to the co-insurance panel or share percentages. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Co-insurer Amendment|| Category: Named Party|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "co_insurer_amendment",
+      "sort_order": 23
+    },
+    {
+      "description": "MTA change type 'Policy Period Extension' (fixed category: Administrative). Definition: Extending the policy expiry date beyond the original term. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Policy Period Extension|| Category: Administrative|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "policy_period_extension",
+      "sort_order": 24
+    },
+    {
+      "description": "MTA change type 'Policy Period Reduction' (fixed category: Administrative). Definition: Shortening the policy period / bringing forward expiry. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Policy Period Reduction|| Category: Administrative|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "policy_period_reduction",
+      "sort_order": 25
+    },
+    {
+      "description": "MTA change type 'Premium Adjustment' (fixed category: Administrative). Definition: Retrospective premium change (e.g. auditable/adjustable policies). In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Premium Adjustment|| Category: Administrative|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "premium_adjustment",
+      "sort_order": 26
+    },
+    {
+      "description": "MTA change type 'Currency Change' (fixed category: Administrative). Definition: Updating the policy currency denomination. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Currency Change|| Category: Administrative|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "currency_change",
+      "sort_order": 27
+    },
+    {
+      "description": "MTA change type 'Reinstatement' (fixed category: Administrative). Definition: Reinstating coverage after a lapse or mid-term cancellation. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Reinstatement|| Category: Administrative|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "reinstatement",
+      "sort_order": 28
+    },
+    {
+      "description": "MTA change type 'Cancellation' (fixed category: Administrative). Definition: Mid-term termination of the policy by insured, broker or UW. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Cancellation|| Category: Administrative|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "cancellation",
+      "sort_order": 29
+    },
+    {
+      "description": "MTA change type 'Clerical Correction' (fixed category: Administrative). Definition: Fixing administrative errors — name spelling, dates, reference numbers. Only when the email says information already on the policy is wrong (misspelled, mistyped, recorded incorrectly) and asks to correct it. A requested change to a new value -- a new insured name, a new broker, a new amount or date -- is that change type, never a Clerical Correction, even when the email calls it a 'name change'. A reply that replaces a value requested in an earlier quoted message (for example a different new broker than the one asked for before) is also that change type with the newest value, never a Clerical Correction: only information already on the policy can be clerically wrong. Return null unless the email explicitly says information already recorded on the policy is wrong. In a reply or forward, a newest message that asks for a different value than a quoted earlier message is not a correction of the policy and never makes this a Clerical Correction. A quoted earlier message holds what someone asked for, not what is recorded on the policy, so a newest message that asks for a different name, even one that looks like a respelling of the quoted name, is the requested change type, never a Clerical Correction. Evaluate independently of other change types. If requested, return exactly 'Clerical Correction|| Category: Administrative|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "clerical_correction",
+      "sort_order": 30
+    },
+    {
+      "description": "MTA change type 'Sanctions Endorsement' (fixed category: Compliance). Definition: Adding exclusion wording triggered by a sanctions screening result. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Sanctions Endorsement|| Category: Compliance|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "sanctions_endorsement",
+      "sort_order": 31
+    },
+    {
+      "description": "MTA change type 'Regulatory Amendment' (fixed category: Compliance). Definition: Policy change required to comply with jurisdictional regulation. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Regulatory Amendment|| Category: Compliance|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "regulatory_amendment",
+      "sort_order": 32
+    },
+    {
+      "description": "MTA change type 'AML-Triggered Review' (fixed category: Compliance). Definition: Policy amendment following an Anti-Money Laundering flag or referral. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'AML-Triggered Review|| Category: Compliance|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "aml_triggered_review",
+      "sort_order": 33
+    },
+    {
+      "description": "MTA change type 'OFAC/SDN Match Resolution' (fixed category: Compliance). Definition: Policy update following a sanctions list (OFAC/SDN) match resolution. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'OFAC/SDN Match Resolution|| Category: Compliance|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "ofac_sdn_match_resolution",
+      "sort_order": 34
+    },
+    {
+      "description": "MTA change type 'Limit Reinstatement' (fixed category: Claims-Triggered). Definition: Reinstating indemnity limits consumed or reduced by a paid claim. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Limit Reinstatement|| Category: Claims-Triggered|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "limit_reinstatement",
+      "sort_order": 35
+    },
+    {
+      "description": "MTA change type 'Deductible Waiver' (fixed category: Claims-Triggered). Definition: Waiving the policy deductible following a qualifying loss event. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Deductible Waiver|| Category: Claims-Triggered|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "deductible_waiver",
+      "sort_order": 36
+    },
+    {
+      "description": "MTA change type 'Coverage Suspension' (fixed category: Claims-Triggered). Definition: Temporarily suspending a coverage section following a major loss. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. Evaluate independently of other change types. If requested, return exactly 'Coverage Suspension|| Category: Claims-Triggered|| Reason: <1-2 sentences citing the evidence>' (fixed prefix). Otherwise null, never a line saying it does not apply. No personally identifiable information (e.g. names, emails, phone numbers, addresses) in the reason.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "coverage_suspension",
+      "sort_order": 37
+    },
+    {
+      "description": "For every MTA change type requested in this MTA, its NEW value after the change, read from the email subject, email body and all attachment content. In a reply or forward the newest message (above the first quoted header such as 'From:' or 'On ... wrote:') wins; read quoted messages only for what it refers back to. A value stated in the newest message wins over the value in a quoted earlier message. One item per requested change type. Return an empty list when no change type is requested.",
+      "estimate_source_and_confidence": false,
+      "field_type": "array",
+      "items": {
+        "method": "generate",
+        "properties": {
+          "Change": {
+            "description": "The NEW value after the change (the new total, never the difference), formatted by change type. Sum Insured, Limit, Sublimit, Deductible Increase/Decrease, Limit Reinstatement, Premium Adjustment: ISO currency code, a space, then the amount as a plain decimal with no separators or symbols, e.g. 'GBP 3200000'. Broker of Record Change, Named Insured Change, Additional Insured Add/Removal, Loss Payee Amendment, Co-insurer Amendment: the new party name. Location Addition/Removal/Amendment/Full Schedule: every location's full postal address on one line including the country, separated by '; ' (for an amendment, the location's new address). Policy Period Extension/Reduction: the new expiry date, Cancellation/Reinstatement: the cancellation or reinstatement date, as YYYY-MM-DD. Headcount Change: the new headcount as an integer. Every other change type: the name of the endorsement, coverage section, currency or asset. Empty when the MTA does not state the value. Do not include email addresses or phone numbers.",
+            "method": "generate",
+            "type": "string"
+          },
+          "Change_Type": {
+            "description": "The requested change type this value belongs to: exactly one label from the enum, never the email's own wording (an email's 'broker name change' is 'Broker of Record Change', 'insured name change' is 'Named Insured Change'). Every change type in this list must also be returned by its own change-type field.",
+            "enum": [
+              "Location Addition",
+              "Location Removal",
+              "Location Amendment",
+              "Location Full Schedule",
+              "Sum Insured Increase",
+              "Sum Insured Decrease",
+              "Headcount Change",
+              "Fleet Amendment",
+              "Asset Addition/Removal",
+              "Extension of Coverage",
+              "Restriction of Coverage",
+              "Limit Increase",
+              "Limit Decrease",
+              "Deductible Increase",
+              "Deductible Decrease",
+              "Sublimit Amendment",
+              "Endorsement Addition",
+              "Endorsement Removal",
+              "Named Insured Change",
+              "Additional Insured Add",
+              "Additional Insured Removal",
+              "Loss Payee Amendment",
+              "Broker of Record Change",
+              "Co-insurer Amendment",
+              "Policy Period Extension",
+              "Policy Period Reduction",
+              "Premium Adjustment",
+              "Currency Change",
+              "Reinstatement",
+              "Cancellation",
+              "Clerical Correction",
+              "Sanctions Endorsement",
+              "Regulatory Amendment",
+              "AML-Triggered Review",
+              "OFAC/SDN Match Resolution",
+              "Limit Reinstatement",
+              "Deductible Waiver",
+              "Coverage Suspension"
+            ],
+            "method": "classify",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "method": "generate",
+      "name": "change_values",
+      "sort_order": 38
+    },
+    {
+      "description": "A plain-language explanation (max 500 characters) of the overall mid-term adjustment being requested and why the detected change type(s) were assigned. Regenerate whenever re-classification occurs. Describe the request made in the newest message of the email; quoted earlier messages are context only. Do not include personally identifiable information.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "intent_summary",
+      "sort_order": 39
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "annotationFormat": "markdown",
+      "chartFormat": "chartjs",
+      "enableFigureAnalysis": false,
+      "enableFigureDescription": false,
+      "enableFormula": false,
+      "enableLayout": false,
+      "enableOcr": true,
+      "returnDetails": false,
+      "tableFormat": "html"
+    }
+  }
+}

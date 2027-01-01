@@ -1,0 +1,29 @@
+{
+  "description": "Stale check: date of a statement of values",
+  "fields": [
+    {
+      "description": "Extract the primary document date from the document. Look for labels such as \"Submission Date,\" \"Date of Submission,\" \"Valuation Date,\" \"As of Date,\" \"Issue Date,\" \"Issued Date,\" \"Valid From,\" \"Effective Date,\" or similar labels indicating when the document was created, issued, valued, became valid, or took effect. If multiple qualifying dates are present, return the most prominent document-level date. Do not extract policy expiration or end dates such as \"Valid To,\" \"Expiration Date,\" or \"Policy Period To.\" Return the date in YYYY-MM-DD format. If not found, return an empty string.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "stale_date",
+      "sort_order": 0
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "annotationFormat": "markdown",
+      "chartFormat": "chartjs",
+      "enableFigureAnalysis": false,
+      "enableFigureDescription": false,
+      "enableFormula": true,
+      "enableLayout": true,
+      "enableOcr": true,
+      "returnDetails": false,
+      "tableFormat": "html"
+    }
+  }
+}

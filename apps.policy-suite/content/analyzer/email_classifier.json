@@ -1,0 +1,32 @@
+{
+  "categories": [
+    {
+      "category": "email_data",
+      "description": "Represents an email message containing metadata such as sender, recipients, subject, and message body but does not necessarily contain all the mentioned metadatas. Used to classify and analyze communication content and context.",
+      "sort_order": 0,
+      "target": "email_data"
+    },
+    {
+      "category": "other",
+      "description": "Readable content outside all supported document categories",
+      "sort_order": 0
+    }
+  ],
+  "description": "Email classifier: routes a submission email to the email extraction",
+  "kind": "classifier",
+  "model_role": "classification",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "annotationFormat": "markdown",
+      "chartFormat": "chartjs",
+      "enableFigureAnalysis": false,
+      "enableFigureDescription": false,
+      "enableFormula": false,
+      "enableLayout": false,
+      "enableOcr": true,
+      "returnDetails": false,
+      "tableFormat": "html"
+    }
+  }
+}

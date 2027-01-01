@@ -1,0 +1,98 @@
+{
+  "categories": [
+    {
+      "category": "loss_ratio_record",
+      "description": "A financial report showing the ratio of claims paid to premiums earned over a period. It reflects insurer profitability and helps guide underwriting and pricing.",
+      "sort_order": 0,
+      "target": "stale_loss_ratio"
+    },
+    {
+      "category": "other",
+      "description": "Readable content outside all supported document categories",
+      "sort_order": 0
+    },
+    {
+      "category": "survey_report",
+      "description": "A detailed inspection report evaluating the condition, value, and risks of an insured asset. It supports underwriting decisions with expert assessment and evidence.",
+      "sort_order": 1,
+      "target": "stale_survey"
+    },
+    {
+      "category": "sov_data",
+      "description": "A schedule of values: a data listing of one or more insured locations in which each location has its own address and its own insured values (as a total and/or split by interest such as Buildings, Contents, Machinery/Equipment, Stock, BI/Rent). It may also contain prior-year values, comparisons, exchange rates. NOT SOV: any policy, schedule, slip, quotation or wording, i.e. a document that sets out terms of cover (premium, insured perils, conditions)",
+      "sort_order": 2,
+      "target": "stale_sov"
+    },
+    {
+      "category": "slip_form",
+      "description": "A broker's placement slip (MRC, quote/binding slip or cover note) for one named insured. It is set out as short headed fields with the values filled in: UMR, Insured, Period, Interest, Territory, Sums Insured/Limits, Deductibles, Premium, and a Security section with each insurer's line % and the leader. Clauses appear only as titles or references (e.g. LMA5401). NOT a slip: a policy wording that reproduces full Definitions or Conditions text; anything lacking premium or insurer lines; an internal underwriting form;",
+      "sort_order": 3,
+      "target": "stale_slip"
+    },
+    {
+      "category": "acord_form_101",
+      "description": "Correponds to standardized insurance Acord form 101.",
+      "sort_order": 4,
+      "target": "stale_acord"
+    },
+    {
+      "category": "acord_form_125",
+      "description": "Correponds to standardized insurance Acord form 125.",
+      "sort_order": 5,
+      "target": "stale_acord"
+    },
+    {
+      "category": "acord_form_126",
+      "description": "Correponds to standardized insurance Acord form 126.",
+      "sort_order": 6,
+      "target": "stale_acord"
+    },
+    {
+      "category": "acord_form_127",
+      "description": "Correponds to standardized insurance Acord form 127.",
+      "sort_order": 7,
+      "target": "stale_acord"
+    },
+    {
+      "category": "acord_form_129",
+      "description": "Correponds to standardized insurance Acord form 129.",
+      "sort_order": 8,
+      "target": "stale_acord"
+    },
+    {
+      "category": "acord_form_131",
+      "description": "Correponds to standardized insurance Acord form 131.",
+      "sort_order": 9,
+      "target": "stale_acord"
+    },
+    {
+      "category": "acord_form_140",
+      "description": "Correponds to standardized insurance Acord form 140.",
+      "sort_order": 10,
+      "target": "stale_acord"
+    },
+    {
+      "category": "acord_form_25",
+      "description": "Correponds to standardized insurance Acord form 25.",
+      "sort_order": 11,
+      "target": "stale_acord"
+    }
+  ],
+  "description": "Stale check classifier: routes each document to its date check",
+  "kind": "classifier",
+  "model_role": "classification",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "annotationFormat": "markdown",
+      "chartFormat": "chartjs",
+      "enableFigureAnalysis": false,
+      "enableFigureDescription": false,
+      "enableFormula": false,
+      "enableLayout": false,
+      "enableOcr": true,
+      "returnDetails": false,
+      "tableFormat": "html"
+    }
+  }
+}

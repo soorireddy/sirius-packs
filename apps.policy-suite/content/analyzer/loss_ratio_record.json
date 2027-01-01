@@ -1,0 +1,660 @@
+{
+  "description": "Loss ratio record extraction",
+  "fields": [
+    {
+      "description": "The earliest year of policy start mentioned in the document.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "top_risk_loss_period_from",
+      "sort_order": 0
+    },
+    {
+      "description": "The latest year of the policy ending period mentioned in the document.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "top_risk_loss_period_to",
+      "sort_order": 1
+    },
+    {
+      "description": "The list contains the details on the loss records of the company for the past 5 years",
+      "estimate_source_and_confidence": false,
+      "field_type": "array",
+      "items": {
+        "method": "extract",
+        "properties": {
+          "LossRatio": {
+            "description": "Locate the value labeled 'ClaimAmount' and the value labeled 'Premium'. Convert both to numbers. If 'Premium' is not zero, divide 'ClaimAmount' by 'Premium', multiply the result by 100, and return the number. If not found or division by zero, return 'Invalid'.",
+            "method": "extract",
+            "type": "number"
+          },
+          "Premium": {
+            "description": "From the column headers explicitly mentioning \"Premium\":     \"Premium (100%) (CNY) (Tax Included)\"     \"Net Premium 100%\"     \"GWP Earned Aft Co-Out\" value for the respective year approximated to the near integer in the table of the loss record. Retain the original format of the amounts listed.",
+            "method": "extract",
+            "type": "string"
+          },
+          "Rate": {
+            "description": "The Rate mentioned in the table if found else return \"0\"",
+            "method": "extract",
+            "type": "string"
+          },
+          "TotalSumInsured": {
+            "description": "Contains the Total sum insured by insurer for the respective years approximated to the nearest integer if found. Extract all values under column headers similar to: \"Insured Amount\", \"Coverage Amount (100%) (<placeholder value>)\", \"Sum Insured (100%) (<placeholder value>)\", Retain the original format of the amounts listed, ***CRITICAL: IF NOT FOUND RETURN \"0\".***",
+            "method": "extract",
+            "type": "string"
+          },
+          "Year": {
+            "description": "Contains the UW-Year value from the table for the past 5 years from the current year",
+            "method": "extract",
+            "type": "string"
+          },
+          "ai_4_1_Loss_Summary_Totalpaidandoutstanding": {
+            "description": "From the column headers \"Compensation Amount\"     \"100% Paid Expenses (Orig Curr)\"     \"Gross Incurred Claims\"     \"Claims Incurred Aft Co-Out\"  value in the table for the respective years if found else return \"0\". Retain the original format of the amounts listed.",
+            "method": "extract",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "method": "generate",
+      "name": "summary_loss_summary",
+      "sort_order": 2
+    },
+    {
+      "description": "The arithmetic summation of the subfield \"Premium\" from the table: \"ai_4_1_Loss_Summary_LossSummary\" from the \"ai_3_14_Top_Risk_Details_LossPeriodFrom\" year till \"ai_3_14_Top_Risk_Details_LossPeriodTo\" year cumulatively and ensure the original format of the value is retained",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "loss_record_total_premium",
+      "sort_order": 3
+    },
+    {
+      "description": "The arithmetic summation of the subfield \"ClaimsAmount\" from the table: \"ai_4_1_Loss_Summary_LossSummary\"  from the \"ai_3_14_Top_Risk_Details_LossPeriodFrom\" year till \"ai_3_14_Top_Risk_Details_LossPeriodTo\" year cumulatively and ensure the original format of the value is retained",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "loss_summary_total_lossforthepast5years",
+      "sort_order": 4
+    },
+    {
+      "description": "The calculation of :( (ai_4_1_Loss_Summary_TotalLossforthepast5years/ai_2_8_Loss_Record_TotalPremium)*100) with a \"%\" ending the result",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "loss_record_overall_lr",
+      "sort_order": 5
+    },
+    {
+      "description": "Identify the evaulated as of date in the text for loss records/loss claims. If not found, do not return a blank or \"\", return \"NA\"",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "loss_record_evaluated_as_of",
+      "sort_order": 6
+    },
+    {
+      "description": "Return with the currency used in the calculations/tabular data in the loss record sheet if found else return \"NA\"",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "loss_record_currency",
+      "sort_order": 7
+    },
+    {
+      "description": "Name of Agent or Broker",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "agent_name",
+      "sort_order": 8
+    },
+    {
+      "description": "Name of Insured Person",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "insured_name",
+      "sort_order": 9
+    },
+    {
+      "description": "Current Date mentioned in the Document",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "date",
+      "sort_order": 10
+    },
+    {
+      "description": "Numbers of loss year requested",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "number_of_loss_years",
+      "sort_order": 11
+    },
+    {
+      "description": "Loss run Summary",
+      "estimate_source_and_confidence": false,
+      "field_type": "array",
+      "items": {
+        "method": "extract",
+        "properties": {
+          "Claim_Status": {
+            "description": "Extract the status of the claim if present. You will find words like \"Open\", \"Closed\", \"O\" for Open, \"C\" for Closed. If unable to extract, then return \"NA\".",
+            "method": "extract",
+            "type": "string"
+          },
+          "Claimant_Name": {
+            "description": "Extract the claimant name or insured name. Look for headers like \"Name\" or \"Claimant Name\" or \"Driver\" or \"Insured Name\" and return the value. If unable to find, check the table with the header \"Policy\" to locate the value.",
+            "method": "extract",
+            "type": "string"
+          },
+          "Description": {
+            "description": "Extract the description of the claim.",
+            "method": "extract",
+            "type": "string"
+          },
+          "Effective_Date": {
+            "description": "Extract the \"Effective Date\" or \"Start Date\" in the table. If unable to find, check the table with the header \"Policy\" to extract the value.",
+            "method": "extract",
+            "type": "string"
+          },
+          "Expenses_Paid": {
+            "description": "Locate the column that contains the Expenses Paid and extract the values. Check all the pages for tables containing this value.",
+            "method": "extract",
+            "type": "string"
+          },
+          "Expenses_Reserved": {
+            "description": "Locate the column that contains the Expenses Reserved and extract the values",
+            "method": "extract",
+            "type": "string"
+          },
+          "Expiration_Date": {
+            "description": "Extract the \"Expiration Date\" or \"End Date\" in the table. If unable to find, check the table with the header \"Policy\" to extract the value.",
+            "method": "extract",
+            "type": "string"
+          },
+          "Loss_Date": {
+            "description": "Extract the date when the loss occurred. It will be present under the section Loss Date.",
+            "method": "extract",
+            "type": "string"
+          },
+          "Losses_Paid": {
+            "description": "Locate \"Losses Paid\" in the table. Check the table with the header \"Summary\" and extract the value. Check all the pages for tables containing this value.",
+            "method": "extract",
+            "type": "string"
+          },
+          "Losses_Reserved": {
+            "description": "Locate the column that contains the Losses Reserve and extract the values",
+            "method": "extract",
+            "type": "string"
+          },
+          "Number_Of_Claims": {
+            "description": "Locate the column that contains the Number of claims and extract the values.",
+            "method": "extract",
+            "type": "string"
+          },
+          "Policy_Claim_Number": {
+            "description": "Locate \"Policy Number\" in the table. Check the table with the header \"Policy\" and extract the value. Check all the pages for tables containing this value.",
+            "method": "extract",
+            "type": "string"
+          },
+          "Policy_Term": {
+            "description": "Locate the column that contains the Policy terms and extract the values. For each time you encounter policy term, add data in a new row. Check all the pages for tables containing this value.",
+            "method": "extract",
+            "type": "string"
+          },
+          "Policy_Type": {
+            "description": "Locate the column that contains the Policy type and extract the value",
+            "method": "extract",
+            "type": "string"
+          },
+          "Recoveries": {
+            "description": "Extract the recoveries or recovery value.",
+            "method": "extract",
+            "type": "string"
+          },
+          "Reported_Date": {
+            "description": "Extracted the date when the loss was reported. Find the word \"Reported Date\" or similar words to find the date that is directly associated with it.",
+            "method": "extract",
+            "type": "string"
+          },
+          "Total_Incurred": {
+            "description": "Locate the column that contains the Total incurred Values and extract it.",
+            "method": "extract",
+            "type": "string"
+          },
+          "Valuation_Date": {
+            "description": "Extract the \"Valuation Date\" in the table. If unable to find, check the table with the header \"Policy\" to extract the value.",
+            "method": "extract",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "method": "generate",
+      "name": "loss_run_summary",
+      "sort_order": 12
+    },
+    {
+      "description": "Total number of claims or occurence mentioned in the loss run summary table",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "total_number_of_claims",
+      "sort_order": 13
+    },
+    {
+      "description": "Total losses paid. Find it in the \"Grand Total\" section or \"Total\" section.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "total_losses_paid",
+      "sort_order": 14
+    },
+    {
+      "description": "Total Amount Incurred. Find it in the \"Grand Total\" section or \"Total\" section.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "total_incurred",
+      "sort_order": 15
+    },
+    {
+      "description": "Extract the name of the company providing insurance at the top of the document.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "insurance_company_name",
+      "sort_order": 16
+    },
+    {
+      "description": "Extract the broker phone number from the broker details section. Look for sections with similar name to \"Broker Details\" or \"Brokerage\" and extract the phone number of the broker. If none found, then return NA.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_phone_number",
+      "sort_order": 17
+    },
+    {
+      "description": "Extract the name of the company providing insurance at the top of the document.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "insurance_company_address",
+      "sort_order": 18
+    },
+    {
+      "description": "Extract the total paid value under the paid column. Find it in the \"Grand Total\" section or \"Total\" section. If not present, then return \"NA\".",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "total_paid_value",
+      "sort_order": 19
+    },
+    {
+      "description": "Extract the total reserve value under the reserve column. Find it in the \"Grand Total\" section or \"Total\" section. If key is not present then return \"NA\".",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "total_reserve_value",
+      "sort_order": 20
+    },
+    {
+      "description": "Extract the total recovery value under the recovery value. Find it in the \"Grand Total\" section or \"Total\" section. If not present, then return \"NA\"",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "total_recovery_value",
+      "sort_order": 21
+    },
+    {
+      "description": "Extract the total allocated expenses under the allocated expenses column. Find it in the \"Grand Total\" section or \"Total\" section. If not present then return \"NA\".",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "total_allocated_expenses",
+      "sort_order": 22
+    },
+    {
+      "description": "Extract the agent or broker Address",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "agent_address",
+      "sort_order": 23
+    },
+    {
+      "description": "Extract the district office value if present.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "district_office",
+      "sort_order": 24
+    },
+    {
+      "description": "Extract the cancellation code if present.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "cancellation_code",
+      "sort_order": 25
+    },
+    {
+      "description": "Extract the quote id if present.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "quote_id",
+      "sort_order": 26
+    },
+    {
+      "description": "Extract the quote type if present,",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "quote_type",
+      "sort_order": 27
+    },
+    {
+      "description": "Extract the policy year if present.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_year",
+      "sort_order": 28
+    },
+    {
+      "description": "Extract the estimated annual if present.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "estimated_annual_amount",
+      "sort_order": 29
+    },
+    {
+      "description": "Extract the governing class if present.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "governing_class",
+      "sort_order": 30
+    },
+    {
+      "description": "Extract the Policy Number in the header of the document.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_number",
+      "sort_order": 31
+    },
+    {
+      "description": "Find words similar to \"Start Date\" or \"Inception Date\" at the header of the document and extract it. If you don't find it in the header then return the string \"NA\".",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_start_date",
+      "sort_order": 32
+    },
+    {
+      "description": "Find words similar to \"End Date\" or \"Expiration Date\" at the header of the document and extract it. If you do not find it in the header then return the string \"NA\".",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_end_date",
+      "sort_order": 33
+    },
+    {
+      "description": "Extract the insured compnay or person's address.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "insured_address",
+      "sort_order": 34
+    },
+    {
+      "description": "Extract the policy period mentioned in the document.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_period",
+      "sort_order": 35
+    },
+    {
+      "description": "Extract the Account Number from the document. If you can't find it, search the header or the top of the document.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "account_number",
+      "sort_order": 36
+    },
+    {
+      "description": "Extract the Agency Name listed under the Agency section or header.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "agency_name",
+      "sort_order": 37
+    },
+    {
+      "description": "Extract the Agency Address listed under the Agency section or header.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "agency_address",
+      "sort_order": 38
+    },
+    {
+      "description": "Extract the Master Agency Name listed under the Agency section or header.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "master_agency_name",
+      "sort_order": 39
+    },
+    {
+      "description": "Extract the Affinity Group in the header or section listed under the Affinity Group. If there is no value or not a part of group or mentioned similar to \"No Group\", return \"NA\" only. Otherwise return the extracted value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "affinity_group",
+      "sort_order": 40
+    },
+    {
+      "description": "Find the field Report Date or Evaluation Date and extract it denoting the date of the documentation.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "report_date",
+      "sort_order": 41
+    },
+    {
+      "description": "Extract the broker name from the document.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_name",
+      "sort_order": 42
+    },
+    {
+      "description": "Extract the deductible field.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "deductible",
+      "sort_order": 43
+    },
+    {
+      "description": "Extract the policy limit value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_limit",
+      "sort_order": 44
+    },
+    {
+      "description": "Table that has Claim related Information",
+      "estimate_source_and_confidence": false,
+      "field_type": "array",
+      "items": {
+        "method": "generate",
+        "properties": {
+          "Accident_State": {
+            "description": "Locate the corresponding column 'Coverage' of every table present in the document. From this column, extract name of state where accident took place. Process every page in the document, identify all tables on each page, and extract the values in the exact order they appear across pages. Return the complete list in sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Claim_Number": {
+            "description": "Locate the first column 'Claimant' of every table present in the document. From this column, extract 'Claim Number'. Process every page in the document, identify all tables on each page, and extract the values in the exact order they appear across pages. Return the complete list in sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Claim_Status": {
+            "description": "Locate the first column 'Claimant' of every table present in the document. From this column, extract claim status. Process every page in the document, identify all tables on each page, and extract the values in the exact order they appear across pages. Return the complete list in sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Claimaint_Garage_Location": {
+            "description": "Locate the first column 'Claimant' of every table present in the document. From this column, extract Garage Location. If Garage Location is not present, return \"NA\". Process every page in the document, identify all tables on each page, and extract the values in the exact order they appear across pages. Return the complete list in sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Claimant_Name": {
+            "description": "Locate the first column labeled “Claimant” in every table within the document. From this column, extract the Claimant Name. If multiple names are present, extract each name as a separate row. Process every page of the document, detect all tables on each page, and extract the values in the exact order in which they appear across pages. Return the complete list in sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Close_Date": {
+            "description": "Locate the first column 'Claimant' of every table present in the document. From this column, extract Close Date. Process every page in the document, identify all tables on each page, and extract the values in the exact order they appear across pages. Return the complete list in sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Coverage_Date_Reported": {
+            "description": "Locate the corresponding column 'Coverage' of every table present in the document. From this column, extract Date of Report. Process every page in the document, identify all tables on each page, and extract the values in the exact order they appear across pages. Return the complete list in sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Coverage_Description": {
+            "description": "Locate the corresponding column 'Coverage' of every table present in the document. From this column, extract coverage description. Process every page in the document, identify all tables on each page, and extract the values in the exact order they appear across pages. Return the complete list in sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Coverage_Report_Lag": {
+            "description": "Locate the corresponding column 'Coverage' of every table present in the document. From this column, extract Report Lag. Process every page in the document, identify all tables on each page, and extract the values in the exact order they appear across pages. Return the complete list in sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Deductible": {
+            "description": "Extract the Deductible Amount of the incident, if present. Find similar words to \"Deductible\", \"Deductible Value\", \"Deductible Amount\" and extract the information in the page. If no such value present, return \"NA\".",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Driver_Name": {
+            "description": "Locate the corresponding column 'Coverage' of every table present in the document. From this column, extract Drivers Name. Process every page in the document, identify all tables on each page, and extract the values in the exact order they appear across pages. Return the complete list in sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Loss_Years": {
+            "description": "Locate the first column 'Claimant' of every table present in the document. From this column, extract Loss Years. Process every page in the document, identify all tables on each page, and extract the values in the exact order they appear across pages. Return the complete list in sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Policy_Limit": {
+            "description": "Extract the Policy Limit of the incident. Find similar words to \"Policy Limit\" and extract the information in the page.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Policy_Term": {
+            "description": "Extract the Policy Term of the incident. Find similar words to \"Policy Term\" and \"Policy Period\" and extract the information in that field.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Total_Expense_Reserves": {
+            "description": "Locate the column labeled “Total Expense Reserves” in every table throughout the document. For each table, extract the value(s) listed under this column. Process all pages sequentially, detect every table on each page, and collect the extracted values in the exact order they appear across pages and tables. Return the complete list of values in the same sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Total_Incurred": {
+            "description": "Locate the column labeled “Total Incurred” in every table throughout the document. For each table, extract the value(s) listed under this column. Process all pages sequentially, detect every table on each page, and collect the extracted values in the exact order they appear across pages and tables. Return the complete list of values in the same sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Total_Loss_Reserves": {
+            "description": "Locate the column labeled “Total Loss Reserves” in every table throughout the document. For each table, extract the value(s) listed under this column. Process all pages sequentially, detect every table on each page, and collect the extracted values in the exact order they appear across pages and tables. Return the complete list of values in the same sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Total_Paid_Expenses": {
+            "description": "Locate the column labeled “Total Paid Expenses” in every table throughout the document. For each table, extract the value(s) listed under this column. Process all pages sequentially, detect every table on each page, and collect the extracted values in the exact order they appear across pages and tables. Return the complete list of values in the same sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Total_Paid_Losses": {
+            "description": "Locate the column labeled “Total Paid Losses” in every table throughout the document. For each table, extract the value(s) listed under this column. Process all pages sequentially, detect every table on each page, and collect the extracted values in the exact order they appear across pages and tables. Return the complete list of values in the same sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "Total_Recovery": {
+            "description": "Locate the column labeled 'Total Recovery' of every table present in the document. From this column, extract Loss Date. Process every page in the document, identify all tables on each page, and extract the values in the exact order they appear across pages. Return the complete list in sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "ai_4_2_Loss_Details_DateOfLoss": {
+            "description": "Locate the first column 'Claimant' of every table present in the document. From this column, extract Loss Date. Process every page in the document, identify all tables on each page, and extract the values in the exact order they appear across pages. Return the complete list in sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "ai_4_2_Loss_Details_Peril": {
+            "description": "Locate the first column 'Claimant' of every table present in the document. From this column, extract Claim Description. Even if the claim description is already mapped to another claimant name in the same section, extract the description. Process every page in the document, identify all tables on each page, and extract the values in the exact order they appear across pages. Return the complete list in sequence.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "method": "generate",
+      "name": "claim_table",
+      "sort_order": 45
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "annotationFormat": "markdown",
+      "chartFormat": "chartjs",
+      "enableFigureAnalysis": false,
+      "enableFigureDescription": false,
+      "enableFormula": false,
+      "enableLayout": true,
+      "enableOcr": true,
+      "estimateFieldSourceAndConfidence": true,
+      "returnDetails": true,
+      "tableFormat": "html"
+    }
+  }
+}

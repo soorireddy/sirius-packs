@@ -1,0 +1,69 @@
+{
+  "categories": [
+    {
+      "category": "acord_form",
+      "description": "Standardized insurance Acord forms used across the industry for data exchange and policy processing. They streamline communication between insurers, agents, and clients with consistent formatting.",
+      "sort_order": 0,
+      "target": "acord_form"
+    },
+    {
+      "category": "other",
+      "description": "Readable content outside all supported document categories",
+      "sort_order": 0
+    },
+    {
+      "category": "loss_ratio_record",
+      "description": "A financial report showing the ratio of claims paid to premiums earned over a period. It reflects insurer profitability and helps guide underwriting and pricing.",
+      "sort_order": 1,
+      "target": "loss_ratio_record"
+    },
+    {
+      "category": "certificate",
+      "description": "Represents a certificate of insurance used in the commercial auto and trucking industry—specifically Form E (for intrastate operations) and BMC‑91X/BIPD (for interstate operations)—that serves as regulatory proof that a motor carrier carries the required bodily injury and property damage auto liability coverage.",
+      "sort_order": 2,
+      "target": "acord_25"
+    },
+    {
+      "category": "survey_report",
+      "description": "A detailed inspection report evaluating the condition, value, and risks of an insured asset. It supports underwriting decisions with expert assessment and evidence.",
+      "sort_order": 3,
+      "target": "survey_report"
+    },
+    {
+      "category": "sov_data",
+      "description": "A schedule of values: a data listing of one or more insured locations in which each location has its own address and its own insured values (as a total and/or split by interest such as Buildings, Contents, Machinery/Equipment, Stock, BI/Rent). It may also contain prior-year values, comparisons, exchange rates. NOT SOV: any policy, schedule, slip, quotation or wording, i.e. a document that sets out terms of cover (premium, insured perils, conditions)",
+      "sort_order": 4,
+      "target": "sov_data"
+    },
+    {
+      "category": "email_data",
+      "description": "Represents an email message containing metadata such as sender, recipients, subject, and message body. Used to classify and analyze communication content and context.",
+      "sort_order": 5,
+      "target": "email_data"
+    },
+    {
+      "category": "slip_form",
+      "description": "A broker's placement slip (MRC, quote/binding slip or cover note) for one named insured. It is set out as short headed fields with the values filled in: UMR, Insured, Period, Interest, Territory, Sums Insured/Limits, Deductibles, Premium, and a Security section with each insurer's line % and the leader. Clauses appear only as titles or references (e.g. LMA5401). NOT a slip: a policy wording that reproduces full Definitions or Conditions text; anything lacking premium or insurer lines; an internal underwriting form;",
+      "sort_order": 6,
+      "target": "slip_form"
+    }
+  ],
+  "description": "Submission document classifier: ACORD forms, certificates, loss ratios, surveys, statements of values, emails and slips",
+  "kind": "classifier",
+  "model_role": "classification",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "annotationFormat": "markdown",
+      "chartFormat": "chartjs",
+      "enableFigureAnalysis": false,
+      "enableFigureDescription": false,
+      "enableFormula": false,
+      "enableLayout": true,
+      "enableOcr": true,
+      "estimateFieldSourceAndConfidence": true,
+      "returnDetails": true,
+      "tableFormat": "html"
+    }
+  }
+}

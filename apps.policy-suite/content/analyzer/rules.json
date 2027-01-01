@@ -1,0 +1,158 @@
+{
+  "description": "Property underwriting rules check",
+  "fields": [
+    {
+      "description": "Extract the insurance policy period by identifying relevant phrases such as 'Period of Insurance,' 'Insurance Period,' 'Inception,' 'Start Date of Insurance Policy,' 'Policy Period From,' and similar terms that indicate the coverage timeframe. If the document contains the field 'Insurance Period,' extract only its value and disregard other related period fields. If no valid policy period can be found, return an empty string. DO NOT LOOK FOR THE VALUE IN ANY OTHER IMAGE DATA OR ALTERNATE DATA, Return the date in UTC format without the time:(YYYY-MM-DD). Example: If extracted output is 25th April 2026, then you will have to return it in : 2026-04-25",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "common_info_policy_period_from",
+      "sort_order": 0
+    },
+    {
+      "description": "Please extract the 'Period of Insurance' or any closely related terms such as 'Insurance Period,' 'End,' 'Expiry Date of Insurance Policy,' 'Policy Period To,' or similar expressions that indicate the duration of the insurance coverage. When the document contains the term 'Insurance Period,' prioritize and extract only that value. If no valid policy period can be identified, return an empty value. DO NOT LOOK FOR THE VALUE IN ANY OTHER IMAGE DATA OR ALTERNATE DATA, Return the date in UTC format without the time:(YYYY-MM-DD). Example: If extracted output is 25th April 2026, then you will have to return it in : 2026-04-25",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "common_info_policy_period_to",
+      "sort_order": 1
+    },
+    {
+      "description": "Search the document for the terms Exemptions from Liability, War and Civil War Exclusion, Civil War Exclusion, or War and Civil War Exclusion Clause. If any of these terms are found and they explicitly apply as an exclusion to War and Civil War for the relevant field (even when subject to conditions), return \\'P\\' along with the reason why the value \\'P\\' was returned with regards to the rules applied to return that value. If any of these terms are found and they explicitly does NOT apply as an exclusion to War and Civil War for the relevant field (even when subject to conditions)or none of these terms are found, return \\'F\\' along with the reason why it returned the value \\'F\\', Do not make any assumptions or infer exclusions; follow these rules strictly. Include exact phrases or references from the document to support your reasoning. .Example: \\'P|{Reasoning}\\' or \\'F|{Reasoning}}.\\'",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_01_war_and_civil_war",
+      "sort_order": 2
+    },
+    {
+      "description": "Search the document for the term Terrorism. If found, and are subject to conditions that apply specifically to EXCLUSION of Terrorism, then return 'P' along with the reason why the value \\'P\\' was returned with regards to the rules applied to return that value. If found, and are NOT subject to conditions that apply specifically to EXCLUSION of Terrorism or If the term Terrorism is not found then, return 'F' along with the reason why it returned the value \\'F\\'. Do not make any assumptions or infer exclusion from context. Include exact phrases or references from the document to support your reasoning. .Example: \\'P|{Reasoning}\\' or \\'F|{Reasoning}}.\\'",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_02_terrorism",
+      "sort_order": 3
+    },
+    {
+      "description": "Search the document for the terms Cyber Risk Exclusion Clause, Affirmative Cyber Exclusion Clause, Additional Clauses: Cyber Risk Exclusion Clause, Aioi Nissay Dowa Additional Cyber Risk Exclusion Clause, Additional Exclusion of Cyber Risks Clause, or Cyber Risks Exclusion Clause. If any of these terms are found and they subject explicitly to the EXCLUSION of the terms mentioned then, return 'P' along with the reason why the value \\'P\\' was returned with regards to the rules applied to return that value.. If any of these terms are found and they are NOT subjected explicitly to the EXCLUSION of the terms mentioned or If none of these terms are found then, return 'F' along with the reason why it returned the value \\'F\\'.Include exact phrases or references from the document to support your reasoning. .Example: \\'P|{Reasoning}\\' or \\'F|{Reasoning}}.\\'",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_03_cyber",
+      "sort_order": 4
+    },
+    {
+      "description": "Search the document for the terms Mold/Fungi, Mold Exclusion Clause, or Fungi Exclusion Clause. If any of these terms are found, and are subjected explicitly to the EXCLUSION of the terms then, return 'P' along with the reason why the value \\'P\\' was returned with regards to the rules applied to return that value. If any of these terms are found, and are NOT subjected explicitly to the EXCLUSION of the terms or If none of these terms are found or the exclusion is not clearly stated for the specific field then, return 'F' along with the reason why it returned the value \\'F\\'. Do not make assumptions or infer exclusions; follow these rules strictly. Include exact phrases or references from the document to support your reasoning. Example: \\'P|{Reasoning}\\' or \\'F|{Reasoning}}.\\'",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_04_mold_or_fungi",
+      "sort_order": 5
+    },
+    {
+      "description": "Search the document for the terms diseases, Communicable Disease, or Communicable Disease Exclusion Clause. If any of these terms are found and are subjected explicitly to the EXCLUSION of the terms found, return 'P' along with the reason why the value \\'P\\' was returned with regards to the rules applied to return that value. If any of these terms are found and are NOT subjected explicitly to the EXCLUSION of the terms found or If none of these terms are found, or if the exclusion does not clearly state no coverage or applicability, return 'F' along with the reason why it returned the value \\'F\\'. Do not make assumptions or infer exclusions; follow these rules strictly.Include exact phrases or references from the document to support your reasoning. .Example: \\'P|{Reasoning}\\' or \\'F|{Reasoning}}.\\'",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_05_communicable_disease",
+      "sort_order": 6
+    },
+    {
+      "description": "Search the document for any of the following terms: Exemptions from Liability, Radioactive Contamination Exclusion, Radioactive Contamination Exclusion Clause, Biological_, Chemical_, Nuclear, Nuclear Exclusion Clause. If any of these terms are found and explicitly apply as an exclusion for the relevant field—taking into account any conditions (e.g., 'subject to exclusion') only if they clearly apply—return 'P' along with the reason why it returned the value \\'P\\'. If any of these terms are found and explicitly DOES NOT apply as an exclusion for the relevant field or If none of these terms are found, or if the exclusion is not clearly stated or applicable for the specific field-return 'F' along with the reason why it returned the value \\'F\\'.Include exact phrases or references from the document to support your reasoning. .Example: \\'P|{Reasoning}\\' or \\'F|{Reasoning}}.\\'",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_06_nbcr",
+      "sort_order": 7
+    },
+    {
+      "description": "Search the document for the terms Financial Guarantee, Insolvency, or Financial Guarantee and Insolvency. If any of these terms are explicitly found, and are subject to the EXCLSUION of the conditions associated with the terms or If none of these terms are found, return 'P' along with the reason why it returned the value \\'P\\'. If any of these terms are found, and are NOT subject to the EXCLSUION of the conditions associated with the terms , return 'F' along with the reason why it returned the value \\'F\\'. Do not make any assumptions or infer presence of these terms; strictly follow these rules.Include exact phrases or references from the document to support your reasoning. .Example: \\'P|{Reasoning}\\' or \\'F|{Reasoning}}.\\'",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_07_financial_guarantee",
+      "sort_order": 8
+    },
+    {
+      "description": "Search the document for the exact terms Fidelity Business, Surety Business, or Fidelity and Surety Business. If any of these terms are found, and are subject to the EXCLUSION of the conditions associated with the terms or If none of these terms are found then, return 'P' along with the reason why it returned the value \\'P\\'. If either of these terms is found, and are NOT subject to the EXCLUSION of the conditions associated with these terms , return 'F' along with the reason why it returned the value \\'F\\' . Apply this logic strictly without making any assumptions or inferring context beyond the explicit presence of these terms. Include exact phrases or references from the document to support your reasoning. .Example: \\'P|{Reasoning}\\' or \\'F|{Reasoning}}.\\'",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_08_fidelity_business",
+      "sort_order": 9
+    },
+    {
+      "description": "Search the document for the terms Casualty business or Casualty. If either of these terms is found, and are subject to the EXCLUSION of the conditions associated with these terms or If none of these terms are found then, return 'P' along with the reason why it returned the value \\'P\\'. If either of these terms is found , and are NOT subject to the EXCLUSION of the conditions associated with these terms  then, return 'F' along with the reason why it returned the value \\'F\\'. Do not make any assumptions. Follow these instructions strictly.Include exact phrases or references from the document to support your reasoning. .Example: \\'P|{Reasoning}\\' or \\'F|{Reasoning}}.\\'",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_09_casualty_business",
+      "sort_order": 10
+    },
+    {
+      "description": "Search the document for the exact terms Hull or Hull(Coverage type). If either of these terms is found, and are subject to the EXCLUSION of the conditions associated with these terms or If none of these terms are found then, return 'P' along with the reason why it returned the value \\'P\\'. If either of these terms is found, and are NOT subject to the EXCLUSION of the conditions associated with these terms, return 'F' along with the reason why it returned the value \\'F\\'. Include exact phrases or references from the document to support your reasoning. .Example: \\'P|{Reasoning}\\' or \\'F|{Reasoning}}.\\'",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_10_hull",
+      "sort_order": 11
+    },
+    {
+      "description": "Search the document for terms related to Onshore or Offshore oil rigs, including platforms and associated equipment there on, coal mining, natural resource extraction, pipelines, refineries, and natural gas plants in the Occupation, Occupancy, Business Type sections of the document. If any such terms are found, return 'F' along with the reason why it returned the value \\'F\\'. If none of these terms are found, return: 'P' along with the reason why it returned the value \\'P\\'.Include exact phrases or references from the document to support your reasoning. .Example: \\'P|{Reasoning}\\' or \\'F|{Reasoning}}.\\'",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_11_rigs_and_gas_plants",
+      "sort_order": 12
+    },
+    {
+      "description": "Search the document for the terms Growing crops, Standing crops, or Growing or standing crops in the 'Occupation', 'Occupancy', 'Business Type' sections of the document. If any such terms are found, return 'F' along with the reason why it returned the value \\'F\\'. If none of these terms are found, return: 'P' along with the reason why it returned the value \\'P\\'. Do not make any assumptions or infer meanings; strictly follow these rules. Include exact phrases or references from the document to support your reasoning. .Example: \\'P|{Reasoning}\\' or \\'F|{Reasoning}}.\\'",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_12_standing_crops",
+      "sort_order": 13
+    },
+    {
+      "description": "Search the document for the exact terms Nuclear risks, Nuclear Incidents, Nuclear stations, Irradiation from nuclear material, Nuclear material, or Nuclear risks and incidents only within the sections titled Occupation, Occupancy, or Business Type. If any of these exact terms are found within these specified inclusion sections, return F|{Exact phrase or reference found and reason for failure}. If none of these terms are found within the inclusion sections, but the terms appear only in excluded sections, return P|Terms found only in excluded sections, so passing. If the terms are not present anywhere in the document, return P|No relevant nuclear-related terms found in the inclusion sections or elsewhere.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_13_nuclear_risks",
+      "sort_order": 14
+    },
+    {
+      "description": "First, Calculate the number of months(approximate where necessary) between the dates mentioned in the Period of Insurance field in the document: The Policy start date to The Policy end date. Now secondly, If this value calculated is LESSER than 18 months then Return the value 'P' along with the reason why it returned the value \\'P\\', if it exceeds 18 months then return the value 'F'  along with the reason why it returned the value \\'F\\'. Include exact phrases or references from the document to support your reasoning. .Example: \\'P|{Reasoning}\\' or \\'F|{Reasoning}}.\\'",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_14_maximum_policy_period",
+      "sort_order": 15
+    },
+    {
+      "description": "Search for Builders Risk/Course of Construction/CAR (Construction All Risk)/EAR (Engineers All Risk)/Renovation/Structural Renovation/Non-Structural Renovation, for any of the above searched time periods found if it is not exceeding 48 months, return 'P' along with the reason why it returned the value \\'P\\', If they exceed 48 months then return 'F' along with the reason why it returned the value \\'F\\'. If they above searched terms are not found, then return 'F' along with the reason why it returned the value \\'F\\'.Include exact phrases or references from the document to support your reasoning. .Example: \\'P|{Reasoning}\\' or \\'F|{Reasoning}}.\\'",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "rule_15_course_of_construction",
+      "sort_order": 16
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "annotationFormat": "markdown",
+      "chartFormat": "chartjs",
+      "enableFigureAnalysis": false,
+      "enableFigureDescription": false,
+      "enableFormula": false,
+      "enableLayout": true,
+      "enableOcr": true,
+      "estimateFieldSourceAndConfidence": true,
+      "returnDetails": true,
+      "tableFormat": "html"
+    }
+  }
+}

@@ -16,6 +16,6 @@
     "sirius.data-systems",
     "sirius.email-intake"
   ],
-  "summary": "Its own look (name, logo, colours and sign-in page), products, product rules and criteria, recommendations and policies, submissions (cases that move through clearance, risk, exposure and quote), the sanctions list entries screening reads, and the teams, working hours, SLAs, assignment rules and roles the work runs on, the document classifier and analyzers that read submissions, the analysis profile that sorts submission emails by line of business and request type and says what each request still misses, and the flow that hands a complete submission on. Demo data adds sample people, submissions, cases and tasks, placeholder model connections, and sample AI runs and review statistics.",
-  "version": "1.25.1"
+  "summary": "Its own look (name, logo, colours and sign-in page), products, product rules and criteria, recommendations and policies, submissions (cases that move through clearance, risk, exposure and quote), the sanctions list entries screening reads, and the teams, working hours, SLAs, assignment rules and roles the work runs on, the document classifiers and analyzers that read submissions (the intake classifier, an ACORD form classifier and one analyzer per ACORD form, certificates, statements of values, slips, surveys, loss ratios, mid-term changes, rules and binders), the analysis profile that sorts submission emails by line of business and request type and says what each request still misses, and the flow that hands a complete submission on. Demo data adds sample people, submissions, cases and tasks, placeholder model connections, and sample AI runs and review statistics.",
+  "version": "1.26.0"
 }
