@@ -1,0 +1,172 @@
+{
+  "name": "Submission ready",
+  "description": "A submission email's request is final and complete (analysis.completed with the submission intake profile: every document read, every required value found, first time or after a person's review). A duplicate ends here. Otherwise Read analysis takes the consolidated values (each field's chosen value and every source's value, email and documents) and they go to the MOCK system of record (mock.post) with the flow's correlation ID.",
+  "sample": {
+    "run_id": "00000000-0000-7000-8000-000000000011",
+    "outcome": "success",
+    "confidence": 0.93,
+    "profile": "submission_intake",
+    "profile_version": 1,
+    "source_kind": "email_message",
+    "source_id": "00000000-0000-7000-8000-000000000001",
+    "intent": "request",
+    "request_count": 1,
+    "fast_lane": false,
+    "request_index": 0,
+    "status": "complete",
+    "dimensions": {
+      "line_of_business": "property",
+      "request_type": "new"
+    },
+    "field_names": [
+      "named_insured",
+      "effective_date",
+      "property_address",
+      "total_insured_value"
+    ],
+    "missing_fields": [],
+    "lowest_confidence": 0.93,
+    "stage": "documents",
+    "final": true,
+    "documents": 2,
+    "previous_run_id": "00000000-0000-7000-8000-000000000010"
+  },
+  "design": {
+    "name": "submission-ready",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Submission ready",
+        "event_type": "analysis.completed",
+        "x": 240,
+        "y": 0
+      },
+      {
+        "id": "ready",
+        "kind": "condition",
+        "label": "A final, complete submission?",
+        "expression": "event.profile == 'submission_intake' && event.final == true && event.status == 'complete'",
+        "x": 240,
+        "y": 100
+      },
+      {
+        "id": "other",
+        "kind": "end",
+        "label": "Not a complete submission",
+        "x": 480,
+        "y": 200
+      },
+      {
+        "id": "new_request",
+        "kind": "condition",
+        "label": "Not a duplicate?",
+        "expression": "!('request_type' in event.dimensions) || event.dimensions.request_type != 'duplicate'",
+        "x": 160,
+        "y": 200
+      },
+      {
+        "id": "duplicate",
+        "kind": "end",
+        "label": "Duplicate (the earlier submission stands)",
+        "x": 400,
+        "y": 300
+      },
+      {
+        "id": "read",
+        "kind": "read_analysis",
+        "label": "Read analysis",
+        "config": {},
+        "x": 80,
+        "y": 300
+      },
+      {
+        "id": "not_read",
+        "kind": "end",
+        "label": "Analysis not read",
+        "x": 320,
+        "y": 400
+      },
+      {
+        "id": "send",
+        "kind": "connector",
+        "label": "Send to MOCK",
+        "action": "mock.post",
+        "values": {
+          "body": "{'correlation_id': event.correlation_id, 'comments': 'Submission ready', 'email_id': event.source_id, 'run_id': event.run_id, 'request_index': event.request_index, 'profile': event.profile, 'dimensions': event.dimensions, 'documents': event.documents, 'cycle': event.cycle, 'values': outputs.read.items.map(i, {'key': i.key, 'label': i.label, 'value': i.value, 'confidence': i.confidence, 'sources': i.candidates.map(c, {'source': c.source, 'document': c.document, 'value': c.value, 'confidence': c.confidence})})}"
+        },
+        "x": 0,
+        "y": 400
+      },
+      {
+        "id": "sent",
+        "kind": "end",
+        "label": "Sent",
+        "x": 0,
+        "y": 520
+      },
+      {
+        "id": "not_sent",
+        "kind": "end",
+        "label": "Not sent",
+        "x": 240,
+        "y": 520
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-ready",
+        "source": "start",
+        "target": "ready"
+      },
+      {
+        "id": "ready-new_request",
+        "source": "ready",
+        "target": "new_request",
+        "label": "Yes"
+      },
+      {
+        "id": "ready-other",
+        "source": "ready",
+        "target": "other",
+        "outcome": "failure",
+        "label": "No"
+      },
+      {
+        "id": "new_request-read",
+        "source": "new_request",
+        "target": "read",
+        "label": "Yes"
+      },
+      {
+        "id": "new_request-duplicate",
+        "source": "new_request",
+        "target": "duplicate",
+        "outcome": "failure",
+        "label": "Duplicate"
+      },
+      {
+        "id": "read-send",
+        "source": "read",
+        "target": "send"
+      },
+      {
+        "id": "read-not_read",
+        "source": "read",
+        "target": "not_read",
+        "outcome": "failure"
+      },
+      {
+        "id": "send-sent",
+        "source": "send",
+        "target": "sent"
+      },
+      {
+        "id": "send-not_sent",
+        "source": "send",
+        "target": "not_sent",
+        "outcome": "failure"
+      }
+    ]
+  }
+}

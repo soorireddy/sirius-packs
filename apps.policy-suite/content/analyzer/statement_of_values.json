@@ -26,22 +26,22 @@
       "sort_order": 2
     },
     {
-      "description": "One entry per scheduled location or building; keep missing values absent",
+      "description": "Every row of the schedule table, one entry per location or building, also rows on later pages. Skip subtotal, total and blank rows. Keep a value empty when its cell is empty.",
       "estimate_source_and_confidence": true,
       "field_type": "array",
       "items": {
         "description": "One scheduled location",
         "properties": {
           "address": {
-            "description": "Full address as stated",
+            "description": "Street address of the location as printed (columns such as Address, Location Address, Street), with city, state or region and postal code when they sit in their own columns.",
             "type": "string"
           },
           "building_value": {
-            "description": "Building value",
+            "description": "Building value column (Building, Bldg, Buildings Limit, Building Replacement Cost). Write the amount as a plain number: no currency symbol, no thousands separators; apply a scale only when the schedule states one (for example 'in thousands').",
             "type": "number"
           },
           "business_interruption_value": {
-            "description": "Business interruption or rental income value",
+            "description": "Business interruption column (BI, Business Income, Time Element, Rental Income, Loss of Rents). Write the amount as a plain number: no currency symbol, no thousands separators; apply a scale only when the schedule states one (for example 'in thousands').",
             "type": "number"
           },
           "construction": {
@@ -49,7 +49,7 @@
             "type": "string"
           },
           "contents_value": {
-            "description": "Contents value",
+            "description": "Contents value column (Contents, BPP, Business Personal Property, Equipment). Write the amount as a plain number: no currency symbol, no thousands separators; apply a scale only when the schedule states one (for example 'in thousands').",
             "type": "number"
           },
           "country": {
@@ -69,7 +69,7 @@
             "type": "string"
           },
           "stock_value": {
-            "description": "Stock value",
+            "description": "Stock value column (Stock, Inventory, Merchandise). Write the amount as a plain number: no currency symbol, no thousands separators; apply a scale only when the schedule states one (for example 'in thousands').",
             "type": "number"
           },
           "stories": {
@@ -77,7 +77,7 @@
             "type": "number"
           },
           "total_insured_value": {
-            "description": "Total insured value stated for the location",
+            "description": "Total value of the row (Total, TIV, Total Insured Value, Total Values); when the row has no total column, leave it empty rather than adding the columns. Write the amount as a plain number: no currency symbol, no thousands separators; apply a scale only when the schedule states one (for example 'in thousands').",
             "type": "number"
           },
           "valuation_basis": {
@@ -96,7 +96,7 @@
       "sort_order": 3
     },
     {
-      "description": "Number of locations stated in the schedule",
+      "description": "Number of locations the schedule states (for example 'Number of locations: 12'); leave empty when it is not printed.",
       "estimate_source_and_confidence": true,
       "field_type": "number",
       "method": "extract",
@@ -104,21 +104,11 @@
       "sort_order": 4
     },
     {
-      "description": "Total insured value stated for the whole schedule",
+      "description": "Grand total insured value printed on the schedule (the Total or Grand Total row of the total column), not a sum you calculate. Write the amount as a plain number: no currency symbol, no thousands separators; apply a scale only when the schedule states one (for example 'in thousands').",
       "estimate_source_and_confidence": true,
-      "field_type": "object",
+      "field_type": "number",
       "method": "extract",
       "name": "stated_total_insured_value",
-      "properties": {
-        "amount": {
-          "description": "Amount as stated, applying only an explicitly stated scale such as thousands",
-          "type": "number"
-        },
-        "currency": {
-          "description": "ISO 4217 currency code only when unambiguous; otherwise the printed symbol",
-          "type": "string"
-        }
-      },
       "sort_order": 5
     },
     {

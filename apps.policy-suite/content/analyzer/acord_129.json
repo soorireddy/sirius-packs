@@ -56,61 +56,61 @@
       "items": {
         "method": "generate",
         "properties": {
-          "ai_2_2_Vehicle_Details_DrivingRadius": {
+          "driving_radius": {
             "description": "Extract the driving radius for each scheduled vehicle row.",
             "estimateSourceAndConfidence": true,
             "method": "generate",
             "type": "string"
           },
-          "ai_2_2_Vehicle_Details_Garagingaddress": {
+          "garaging_address": {
             "description": "Extract the garaging city, state, and zipcode for each scheduled vehicle row.",
             "estimateSourceAndConfidence": true,
             "method": "generate",
             "type": "string"
           },
-          "ai_2_2_Vehicle_Details_GrossVehicleWeight": {
+          "gross_vehicle_weight": {
             "description": "Extract the GVW or GCW value for each scheduled vehicle row.",
             "estimateSourceAndConfidence": true,
             "method": "generate",
             "type": "string"
           },
-          "ai_2_2_Vehicle_Details_Make": {
+          "make": {
             "description": "Extract the vehicle make or manufacturer for each scheduled vehicle row.",
             "estimateSourceAndConfidence": true,
             "method": "generate",
             "type": "string"
           },
-          "ai_2_2_Vehicle_Details_Model": {
+          "model": {
             "description": "Extract the vehicle model for each scheduled vehicle row.",
             "estimateSourceAndConfidence": true,
             "method": "generate",
             "type": "string"
           },
-          "ai_2_2_Vehicle_Details_Sno": {
+          "line_number": {
             "description": "Extract the vehicle sequence number for each scheduled vehicle row.",
             "estimateSourceAndConfidence": true,
             "method": "generate",
             "type": "string"
           },
-          "ai_2_2_Vehicle_Details_VIN": {
+          "vin": {
             "description": "Extract the VIN for each scheduled vehicle row.",
             "estimateSourceAndConfidence": true,
             "method": "generate",
             "type": "string"
           },
-          "ai_2_2_Vehicle_Details_VehicleType": {
+          "vehicle_type": {
             "description": "Extract the body type or vehicle type for each scheduled vehicle row.",
             "estimateSourceAndConfidence": true,
             "method": "generate",
             "type": "string"
           },
-          "ai_2_2_Vehicle_Details_Vehicleuse": {
+          "vehicle_use": {
             "description": "Extract the vehicle use or primary use for each scheduled vehicle row.",
             "estimateSourceAndConfidence": true,
             "method": "generate",
             "type": "string"
           },
-          "ai_2_2_Vehicle_Details_Year": {
+          "year": {
             "description": "Extract the vehicle year for each scheduled vehicle row.",
             "estimateSourceAndConfidence": true,
             "method": "generate",

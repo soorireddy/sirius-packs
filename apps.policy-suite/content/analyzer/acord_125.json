@@ -112,12 +112,12 @@
       "items": {
         "method": "extract",
         "properties": {
-          "ai_2_1_Common_Info_NumberofEmployees": {
+          "employee_count": {
             "description": "Add the number of full-time employees and part-time employees and return the value for the respective row.",
             "method": "generate",
             "type": "string"
           },
-          "ai_2_2_Property_Information_SqFootage": {
+          "square_footage": {
             "description": "From the table 'Premises Information, extract the value of 'Occupied Area' and return the value.",
             "estimateSourceAndConfidence": true,
             "method": "extract",
@@ -147,7 +147,7 @@
       "sort_order": 15
     },
     {
-      "description": "From ai_1_2_Broker_Details_BrokerAddress, extract only the first address line containing apartment number, building number, suite number, unit number, floor number, wing, or building name. Extract from the first part of the ai_1_2_Broker_Details_BrokerAddress and not from the middle of the address. Scan each word individually — if any word matches a City, State, State abbreviation (e.g., NY, CA, TX), Zip Code strip it immediately with zero tolerance. Do not include street-level info (Address Line 2) or landmarks/near-opposite details/district/area/country names (Address Line 3). Re-scan output to confirm no City/State/Zip leakage. If nothing valid remains, return empty string. Plain text only.  Example:  Input: Apt 5B, Lincoln Towers, 123 Main Street, New York, NY 10023, USA Output: Apt 5B, Lincoln Towers.",
+      "description": "From 'broker_address', extract only the first address line containing apartment number, building number, suite number, unit number, floor number, wing, or building name. Extract from the first part of the 'broker_address' and not from the middle of the address. Scan each word individually — if any word matches a City, State, State abbreviation (e.g., NY, CA, TX), Zip Code strip it immediately with zero tolerance. Do not include street-level info (Address Line 2) or landmarks/near-opposite details/district/area/country names (Address Line 3). Re-scan output to confirm no City/State/Zip leakage. If nothing valid remains, return empty string. Plain text only.  Example:  Input: Apt 5B, Lincoln Towers, 123 Main Street, New York, NY 10023, USA Output: Apt 5B, Lincoln Towers.",
       "estimate_source_and_confidence": false,
       "field_type": "string",
       "method": "generate",
@@ -155,7 +155,7 @@
       "sort_order": 16
     },
     {
-      "description": "From ai_1_2_Broker_Details_BrokerAddress, extract only the second address line. Extract the part that comes after whatever is extracted under the field ai_1_2_Broker_Details_Address1. After ignoring segments used in Address Line 1 (apt/suite/unit/floor/building name), return the next remaining locality-level segment such as area, locality, colony, nagar, village, sector, block, phase, layout, park, enclave, township, scheme, pocket, or road/street name with number. Scan each word individually — if any word matches a City, State, State abbreviation (e.g., NY, CA, TX), Zip Code, PIN code, or postal code, strip it immediately with zero tolerance. Do not include landmarks/near-opposite details/district/country names (Address Line 3). Re-scan output to confirm no City/State/Zip leakage. If nothing valid remains, return empty string.Example: Apt 5B, Lincoln Towers, Sector 15, Near Central Park, New York, NY 10023, USA Output: Sector 15.",
+      "description": "From 'broker_address', extract only the second address line. Extract the part that comes after whatever is extracted under the field 'broker_address1'. After ignoring segments used in Address Line 1 (apt/suite/unit/floor/building name), return the next remaining locality-level segment such as area, locality, colony, nagar, village, sector, block, phase, layout, park, enclave, township, scheme, pocket, or road/street name with number. Scan each word individually — if any word matches a City, State, State abbreviation (e.g., NY, CA, TX), Zip Code, PIN code, or postal code, strip it immediately with zero tolerance. Do not include landmarks/near-opposite details/district/country names (Address Line 3). Re-scan output to confirm no City/State/Zip leakage. If nothing valid remains, return empty string.Example: Apt 5B, Lincoln Towers, Sector 15, Near Central Park, New York, NY 10023, USA Output: Sector 15.",
       "estimate_source_and_confidence": false,
       "field_type": "string",
       "method": "generate",
@@ -163,7 +163,7 @@
       "sort_order": 17
     },
     {
-      "description": "From ai_1_2_Broker_Details_BrokerAddress, extract the third address line. First exclude City, State, Zip Code, PIN code, postal code, and all related abbreviations with zero tolerance. Then ignore segments used in Address Line 1 and Address Line 2. Return the next remaining segment: landmarks, near/opposite info, neighborhood, district, area. Extract the part that comes after the ai_1_2_Broker_Details_Address2 and before whatever is extracted in the field ai_1_2_Broker_Details_City. Scan each word — strip any City/State/Zip match forcefully. Re-scan to confirm no leakage. If nothing valid remains, return empty string. Plain text only. Example:  Input: Apt 5B, Lincoln Towers, 123 Main Street, Near Central Park, New York, NY 10023, USA Output: Near Central Park.",
+      "description": "From 'broker_address', extract the third address line. First exclude City, State, Zip Code, PIN code, postal code, and all related abbreviations with zero tolerance. Then ignore segments used in Address Line 1 and Address Line 2. Return the next remaining segment: landmarks, near/opposite info, neighborhood, district, area. Extract the part that comes after the 'broker_address2' and before whatever is extracted in the field 'broker_city'. Scan each word — strip any City/State/Zip match forcefully. Re-scan to confirm no leakage. If nothing valid remains, return empty string. Plain text only. Example:  Input: Apt 5B, Lincoln Towers, 123 Main Street, Near Central Park, New York, NY 10023, USA Output: Near Central Park.",
       "estimate_source_and_confidence": false,
       "field_type": "string",
       "method": "generate",
@@ -171,7 +171,7 @@
       "sort_order": 18
     },
     {
-      "description": "Extract the city from the field 'ai_1_2_Broker_Details_BrokerAddress'. Only return the city name and no commas or any other irrelevant information.",
+      "description": "Extract the city from the field 'broker_address'. Only return the city name and no commas or any other irrelevant information.",
       "estimate_source_and_confidence": false,
       "field_type": "string",
       "method": "generate",
@@ -179,7 +179,7 @@
       "sort_order": 19
     },
     {
-      "description": "Extract the state from the field 'ai_1_2_Broker_Details_BrokerAddress'.",
+      "description": "Extract the state from the field 'broker_address'.",
       "estimate_source_and_confidence": true,
       "field_type": "string",
       "method": "extract",
@@ -187,7 +187,7 @@
       "sort_order": 20
     },
     {
-      "description": "Extract the county from the field 'ai_1_2_Broker_Details_BrokerAddress'.",
+      "description": "Extract the county from the field 'broker_address'.",
       "estimate_source_and_confidence": true,
       "field_type": "string",
       "method": "extract",
@@ -195,7 +195,7 @@
       "sort_order": 21
     },
     {
-      "description": "Extract the zipcode from the field 'ai_1_2_Broker_Details_BrokerAddress'.",
+      "description": "Extract the zipcode from the field 'broker_address'.",
       "estimate_source_and_confidence": true,
       "field_type": "string",
       "method": "extract",
@@ -203,7 +203,7 @@
       "sort_order": 22
     },
     {
-      "description": "From ai_1_2_Broker_Details_BrokerAddress, extract only the country. Scan each word individually - if any word matches a country or country abbreviation, extract and return only that. If there is no such country mentioned in the field ai_1_2_Broker_Details_BrokerAddress, return blank. Example: Input: Apt 5B, Lincoln Towers, 123 Main Street, New York, NY 10023, USA Output: USA.  Example Input 2: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 (City=Kabupaten Serang, State=N/A, Zip=42182) Output: blank",
+      "description": "From 'broker_address', extract only the country. Scan each word individually - if any word matches a country or country abbreviation, extract and return only that. If there is no such country mentioned in the field 'broker_address', return blank. Example: Input: Apt 5B, Lincoln Towers, 123 Main Street, New York, NY 10023, USA Output: USA.  Example Input 2: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 (City=Kabupaten Serang, State=N/A, Zip=42182) Output: blank",
       "estimate_source_and_confidence": false,
       "field_type": "string",
       "method": "generate",
@@ -211,7 +211,7 @@
       "sort_order": 23
     },
     {
-      "description": "From ai_1_3_Policy_Holder_Details_RegisteredAddress, extract only the first address line containing apartment number, suite number, unit number, floor number, wing, or building name. Extract from the first part of ai_1_3_Policy_Holder_Details_RegisteredAddress. Scan each word individually — if any word matches a City, State, State abbreviation (e.g., NY, CA, TX), Zip Code, PIN code, or postal code, strip it immediately with zero tolerance. Do not include street-level info (Address Line 2) or landmarks/near-opposite details/district/area/country names (Address Line 3). Re-scan output to confirm no City/State/Zip leakage. If nothing valid remains, return empty string. Plain text only.  Example:  Input: Apt 5B, Lincoln Towers, 123 Main Street, New York, NY 10023, USA Output: Apt 5B, Lincoln Towers. Example Input 2: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 (City=Kabupaten Serang, State=N/A, Zip=42182) Output: Jl. Raya Jakarta Serang KM.80",
+      "description": "From 'policy_holder_registered_address', extract only the first address line containing apartment number, suite number, unit number, floor number, wing, or building name. Extract from the first part of 'policy_holder_registered_address'. Scan each word individually — if any word matches a City, State, State abbreviation (e.g., NY, CA, TX), Zip Code, PIN code, or postal code, strip it immediately with zero tolerance. Do not include street-level info (Address Line 2) or landmarks/near-opposite details/district/area/country names (Address Line 3). Re-scan output to confirm no City/State/Zip leakage. If nothing valid remains, return empty string. Plain text only.  Example:  Input: Apt 5B, Lincoln Towers, 123 Main Street, New York, NY 10023, USA Output: Apt 5B, Lincoln Towers. Example Input 2: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 (City=Kabupaten Serang, State=N/A, Zip=42182) Output: Jl. Raya Jakarta Serang KM.80",
       "estimate_source_and_confidence": false,
       "field_type": "string",
       "method": "generate",
@@ -219,7 +219,7 @@
       "sort_order": 24
     },
     {
-      "description": "From ai_1_3_Policy_Holder_Details_RegisteredAddress, extract only the second address line. After ignoring segments used in Address Line 1 (apt/suite/unit/floor/building name), return the next remaining locality-level segment such as area, locality, colony, nagar, village, sector, block, phase, layout, park, enclave, township, scheme, pocket, or road/street name with number. Scan each word individually — if any word matches a City, State, State abbreviation (e.g., NY, CA, TX), Zip Code, PIN code, or postal code, strip it immediately with zero tolerance. Do not include landmarks/near-opposite details/district/country names (Address Line 3). Re-scan output to confirm no City/State/Zip leakage. If nothing valid remains, return empty string.Example: Apt 5B, Lincoln Towers, Sector 15, Near Central Park, New York, NY 10023, USA Output: Sector 15. Example: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 Output: Desa Kaserangan, Kecamatan Ciruas",
+      "description": "From 'policy_holder_registered_address', extract only the second address line. After ignoring segments used in Address Line 1 (apt/suite/unit/floor/building name), return the next remaining locality-level segment such as area, locality, colony, nagar, village, sector, block, phase, layout, park, enclave, township, scheme, pocket, or road/street name with number. Scan each word individually — if any word matches a City, State, State abbreviation (e.g., NY, CA, TX), Zip Code, PIN code, or postal code, strip it immediately with zero tolerance. Do not include landmarks/near-opposite details/district/country names (Address Line 3). Re-scan output to confirm no City/State/Zip leakage. If nothing valid remains, return empty string.Example: Apt 5B, Lincoln Towers, Sector 15, Near Central Park, New York, NY 10023, USA Output: Sector 15. Example: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 Output: Desa Kaserangan, Kecamatan Ciruas",
       "estimate_source_and_confidence": false,
       "field_type": "string",
       "method": "generate",
@@ -227,7 +227,7 @@
       "sort_order": 25
     },
     {
-      "description": "From ai_1_3_Policy_Holder_Details_RegisteredAddress, extract the third address line. First exclude City, State, Zip Code, PIN code, postal code, country name, and all related abbreviations with zero tolerance. Then ignore segments used in Address Line 1 and Address Line 2. Return the next remaining segment: landmarks, near/opposite info, neighborhood, district OR area. Extract the part that comes after the ai_1_3_Policy_Holder_Details_Address2 and before whatever is extracted in the field ai_1_3_Policy_Holder_Details_City. Scan each word — strip any City/State/Zip/Country match forcefully. Re-scan to confirm no leakage. If nothing valid remains, return empty string. Plain text only. Example:  Input: Apt 5B, Lincoln Towers, 123 Main Street, Near Central Park, New York, NY 10023, USA Output: Near Central Park. Example Input 2: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 (City=Kabupaten Serang, State=N/A, Zip=42182) Output: blank",
+      "description": "From 'policy_holder_registered_address', extract the third address line. First exclude City, State, Zip Code, PIN code, postal code, country name, and all related abbreviations with zero tolerance. Then ignore segments used in Address Line 1 and Address Line 2. Return the next remaining segment: landmarks, near/opposite info, neighborhood, district OR area. Extract the part that comes after the 'policy_holder_address2' and before whatever is extracted in the field 'policy_holder_city'. Scan each word — strip any City/State/Zip/Country match forcefully. Re-scan to confirm no leakage. If nothing valid remains, return empty string. Plain text only. Example:  Input: Apt 5B, Lincoln Towers, 123 Main Street, Near Central Park, New York, NY 10023, USA Output: Near Central Park. Example Input 2: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 (City=Kabupaten Serang, State=N/A, Zip=42182) Output: blank",
       "estimate_source_and_confidence": false,
       "field_type": "string",
       "method": "generate",
@@ -235,7 +235,7 @@
       "sort_order": 26
     },
     {
-      "description": "Extract the city from 'ai_1_3_Policy_Holder_Details_RegisteredAddress'.",
+      "description": "Extract the city from 'policy_holder_registered_address'.",
       "estimate_source_and_confidence": false,
       "field_type": "string",
       "method": "generate",
@@ -243,7 +243,7 @@
       "sort_order": 27
     },
     {
-      "description": "Extract the state from 'ai_1_3_Policy_Holder_Details_RegisteredAddress'.",
+      "description": "Extract the state from 'policy_holder_registered_address'.",
       "estimate_source_and_confidence": true,
       "field_type": "string",
       "method": "extract",
@@ -251,7 +251,7 @@
       "sort_order": 28
     },
     {
-      "description": "Extract the county from 'ai_1_3_Policy_Holder_Details_RegisteredAddress'.",
+      "description": "Extract the county from 'policy_holder_registered_address'.",
       "estimate_source_and_confidence": true,
       "field_type": "string",
       "method": "extract",
@@ -259,7 +259,7 @@
       "sort_order": 29
     },
     {
-      "description": "Extract the Zip Code from 'ai_1_3_Policy_Holder_Details_RegisteredAddress'.",
+      "description": "Extract the Zip Code from 'policy_holder_registered_address'.",
       "estimate_source_and_confidence": true,
       "field_type": "string",
       "method": "extract",
@@ -267,7 +267,7 @@
       "sort_order": 30
     },
     {
-      "description": "From ai_1_3_Policy_Holder_Details_RegisteredAddress, extract only the country. Scan each word individually - if any word matches a country or country abbreviation, extract and return only that. If there is no such country mentioned in the field ai_1_3_Policy_Holder_Details_RegisteredAddress, return blank. Example: Input: Apt 5B, Lincoln Towers, 123 Main Street, New York, NY 10023, USA Output: USA.  Example Input 2: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 (City=Kabupaten Serang, State=N/A, Zip=42182) Output: blank",
+      "description": "From 'policy_holder_registered_address', extract only the country. Scan each word individually - if any word matches a country or country abbreviation, extract and return only that. If there is no such country mentioned in the field 'policy_holder_registered_address', return blank. Example: Input: Apt 5B, Lincoln Towers, 123 Main Street, New York, NY 10023, USA Output: USA.  Example Input 2: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 (City=Kabupaten Serang, State=N/A, Zip=42182) Output: blank",
       "estimate_source_and_confidence": false,
       "field_type": "string",
       "method": "generate",
@@ -299,7 +299,7 @@
       "sort_order": 34
     },
     {
-      "description": "Check the Industry code from the field 'ai_1_3_Policy_Holder_Details_IndustryCode' and return the industry name.",
+      "description": "Check the Industry code from the field 'policy_holder_industry_code' and return the industry name.",
       "estimate_source_and_confidence": false,
       "field_type": "string",
       "method": "generate",
@@ -369,31 +369,31 @@
       "items": {
         "method": "generate",
         "properties": {
-          "ai_1_5_Previous_Policy_Information_PreviousEffectiveDate": {
+          "effective_date": {
             "description": "From the table 'Prior Carrier Information', extract the 'Effective Date' value and return it in the below format ONLY: yyyy-mm-dd.",
             "estimateSourceAndConfidence": true,
             "method": "extract",
             "type": "string"
           },
-          "ai_1_5_Previous_Policy_Information_PreviousExpiryDate": {
+          "expiry_date": {
             "description": "From the table 'Prior Carrier Information', extract the 'Expirate Date' value and return it in the below format ONLY: yyyy-mm-dd.",
             "estimateSourceAndConfidence": true,
             "method": "extract",
             "type": "string"
           },
-          "ai_1_5_Previous_Policy_Information_PreviousPolicyCarrier": {
+          "carrier": {
             "description": "From the table 'Prior Carrier Information', extract the carrier name. ",
             "estimateSourceAndConfidence": true,
             "method": "extract",
             "type": "string"
           },
-          "ai_1_5_Previous_Policy_Information_PreviousPolicyNo": {
+          "policy_number": {
             "description": "For the table 'Prior Carrier Information', find the policy number for the respective row. Add values in a new row for each policy number. Make sure to check for values under each column of 'General Liability', 'Property', 'Automobile', and 'Other' and if value found, extract it in a new row.",
             "estimateSourceAndConfidence": true,
             "method": "extract",
             "type": "string"
           },
-          "ai_1_5_Previous_Policy_Information_Sno": {
+          "line_number": {
             "description": "For the table 'Prior Carrier Information', return the serial number of the row",
             "method": "generate",
             "type": "string"

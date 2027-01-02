@@ -72,43 +72,43 @@
       "items": {
         "method": "extract",
         "properties": {
-          "ai_3_11_Disease_Aggregate_Limit_DiseaseAggregateLimit": {
+          "disease_aggregate_limit": {
             "description": "Locate the 'Limits' section in the Acord form table and extract the value next to Each Disease Policy Limit or any similar terms.",
             "estimateSourceAndConfidence": true,
             "method": "extract",
             "type": "string"
           },
-          "ai_3_13_Rented_Premises_DamagetoPremisesRentedtoyou": {
+          "damage_to_rented_premises": {
             "description": "Locate the 'Limits' section in the Acord form table and extract only the value next to 'Damage to Rented Premises'.",
             "estimateSourceAndConfidence": true,
             "method": "extract",
             "type": "string"
           },
-          "ai_3_14_Top_Risk_Details_AmountofPolicyLimitNewRenewal": {
+          "policy_limit": {
             "description": "Locate the “Annual Renewal Premium” column corresponding to each insurance type. Extract the premium amount and return the value exactly as it appears on the form.",
             "estimateSourceAndConfidence": true,
             "method": "extract",
             "type": "string"
           },
-          "ai_3_2_Auto_Liability_Medicalpayments": {
+          "medical_payments": {
             "description": "Locate the 'Limits' section from the Acord form table and extract only the value next to MED EXP or Medical Pay or Medical Expenditure or any other similar terms.",
             "estimateSourceAndConfidence": true,
             "method": "extract",
             "type": "string"
           },
-          "ai_3_2_Employee_Accident_coverage_EachAccidentLimit": {
+          "each_accident_limit": {
             "description": "Locate the 'Limits' section in the Acord form table and extract the value next to Each Accident Limit or any similar terms.",
             "estimateSourceAndConfidence": true,
             "method": "extract",
             "type": "string"
           },
-          "ai_3_2_Employee_Accident_coverage_EachEmployeeDiseaseLimit": {
+          "each_employee_disease_limit": {
             "description": "Locate the 'Limits' section and extract the Each Employee disease limit or find similar terms and extract it.",
             "estimateSourceAndConfidence": true,
             "method": "extract",
             "type": "string"
           },
-          "ai_3_2_Employee_Accident_coverage_PersonalAdvertisingInjury": {
+          "personal_advertising_injury": {
             "description": "Locate the 'Limits' section from the Acord form table and extract only the value next to 'Personal & Adv Injury' or Personal or Advertising Injury or any similar terms.",
             "estimateSourceAndConfidence": true,
             "method": "extract",
@@ -128,7 +128,7 @@
       "items": {
         "method": "extract",
         "properties": {
-          "ai_2_1_Common_Info_NumberofEmployees": {
+          "employee_count": {
             "description": "Locate the label “Full Time Employee” within the premises information for each location. Identify and extract the value associated with this label, returning it exactly as it appears on the form.",
             "method": "extract",
             "type": "string"
