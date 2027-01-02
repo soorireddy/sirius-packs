@@ -1,6 +1,6 @@
 {
   "name": "Documents extracted",
-  "description": "Every document of an email is done (extraction.completed, raised once per email by the document worker). When a document failed, a Fix extraction task is created and the flow goes on without waiting: a retried or replaced document is extracted again, and its extraction.completed runs this flow again. An email read in Agentic mode is then analysed again with its documents' values (Analyse documents); its run raises analysis.completed (stage documents, final), which Review request and the business flows take, and an email that cannot be analysed gets an Email not analysed task. In Text mode, when every document was extracted, the docai.extraction_review gate asks a person only when a document's confidence is low (one task per email).",
+  "description": "Every document of an email is done (extraction.completed, raised once per email by the document worker). When a document failed, a Fix extraction task is created and the flow goes on without waiting: a retried or replaced document is extracted again, and its extraction.completed runs this flow again. When every document was extracted, an email read in Agentic mode is analysed again with its documents' values (Analyse documents); its run raises analysis.completed (stage documents, final), which Review request and the business flows take, and an email that cannot be analysed gets an Email not analysed task. In Text mode, when every document was extracted, the docai.extraction_review gate asks a person only when a document's confidence is low (one task per email).",
   "sample": {
     "email_id": "00000000-0000-7000-8000-000000000001",
     "status": "failed",
@@ -219,6 +219,14 @@
         "label": "Review not opened",
         "x": 920,
         "y": 880
+      },
+      {
+        "id": "analysable",
+        "kind": "condition",
+        "label": "Every document extracted?",
+        "expression": "event.failed == 0",
+        "x": 280,
+        "y": 560
       }
     ],
     "edges": [
@@ -276,9 +284,9 @@
         "label": "Not created"
       },
       {
-        "id": "agentic-analyse",
+        "id": "agentic-analysable",
         "source": "agentic",
-        "target": "analyse",
+        "target": "analysable",
         "label": "Agentic"
       },
       {
@@ -370,6 +378,19 @@
         "source": "review_task",
         "target": "not_reviewed",
         "outcome": "failure"
+      },
+      {
+        "id": "analysable-analyse",
+        "source": "analysable",
+        "target": "analyse",
+        "label": "Yes"
+      },
+      {
+        "id": "analysable-fixing",
+        "source": "analysable",
+        "target": "fixing",
+        "outcome": "failure",
+        "label": "No"
       }
     ]
   }

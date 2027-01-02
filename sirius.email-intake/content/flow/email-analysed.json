@@ -104,8 +104,8 @@
       {
         "id": "has_docs",
         "kind": "condition",
-        "label": "Any documents?",
-        "expression": "size(outputs.docs.records) > 0",
+        "label": "Any documents to extract?",
+        "expression": "size(outputs.docs.records.filter(r, !(r.data.status in ['excluded', 'rejected', 'superseded']))) > 0",
         "x": 200,
         "y": 500
       },
@@ -134,7 +134,7 @@
         "kind": "for_each",
         "label": "Doc Extraction per document",
         "reference": "Doc Extraction",
-        "expression": "outputs.docs.records.map(r, {'id': r.id})",
+        "expression": "outputs.docs.records.filter(r, !(r.data.status in ['excluded', 'rejected', 'superseded'])).map(r, {'id': r.id})",
         "on_item_failure": "continue",
         "x": 40,
         "y": 700
@@ -186,6 +186,19 @@
         "label": "Task not created",
         "x": 440,
         "y": 920
+      },
+      {
+        "id": "reset",
+        "kind": "record",
+        "label": "Mark extraction failed",
+        "table": "email",
+        "operation": "update",
+        "record_ref": "event.source_id",
+        "values": {
+          "extraction_status": "'failed'"
+        },
+        "x": 200,
+        "y": 760
       }
     ],
     "edges": [
@@ -276,13 +289,6 @@
         "target": "done"
       },
       {
-        "id": "each-case",
-        "source": "each",
-        "target": "case",
-        "outcome": "failure",
-        "label": "Refused"
-      },
-      {
         "id": "case-not_started_task",
         "source": "case",
         "target": "not_started_task"
@@ -303,6 +309,25 @@
         "source": "not_started_task",
         "target": "task_failed",
         "outcome": "failure"
+      },
+      {
+        "id": "each-reset",
+        "source": "each",
+        "target": "reset",
+        "outcome": "failure",
+        "label": "Refused"
+      },
+      {
+        "id": "reset-case",
+        "source": "reset",
+        "target": "case"
+      },
+      {
+        "id": "reset-case-failed",
+        "source": "reset",
+        "target": "case",
+        "outcome": "failure",
+        "label": "Not marked"
       }
     ]
   }

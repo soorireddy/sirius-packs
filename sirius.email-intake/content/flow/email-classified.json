@@ -85,8 +85,8 @@
       {
         "id": "has_docs",
         "kind": "condition",
-        "label": "Any documents?",
-        "expression": "size(outputs.docs.records) > 0",
+        "label": "Any documents to extract?",
+        "expression": "size(outputs.docs.records.filter(r, !(r.data.status in ['excluded', 'rejected', 'superseded']))) > 0",
         "x": 232,
         "y": 336
       },
@@ -115,7 +115,7 @@
         "kind": "for_each",
         "label": "Doc Extraction per document",
         "reference": "Doc Extraction",
-        "expression": "outputs.docs.records",
+        "expression": "outputs.docs.records.filter(r, !(r.data.status in ['excluded', 'rejected', 'superseded']))",
         "on_item_failure": "continue",
         "x": 56,
         "y": 512
@@ -192,6 +192,19 @@
         "label": "Already being classified",
         "x": 840,
         "y": 552
+      },
+      {
+        "id": "reset",
+        "kind": "record",
+        "label": "Mark extraction failed",
+        "table": "email",
+        "operation": "update",
+        "record_ref": "event.email_id",
+        "values": {
+          "extraction_status": "'failed'"
+        },
+        "x": 216,
+        "y": 572
       }
     ],
     "edges": [
@@ -259,22 +272,9 @@
         "target": "done"
       },
       {
-        "id": "each-task",
-        "source": "each",
-        "target": "not_started_task",
-        "outcome": "failure",
-        "label": "Refused"
-      },
-      {
         "id": "progress-each",
         "source": "in_progress",
         "target": "each"
-      },
-      {
-        "id": "progress-failed",
-        "source": "in_progress",
-        "target": "not_marked",
-        "outcome": "failure"
       },
       {
         "id": "complete-read",
@@ -323,6 +323,32 @@
         "source": "classify",
         "target": "failed",
         "outcome": "failure"
+      },
+      {
+        "id": "in_progress-not_started_task",
+        "source": "in_progress",
+        "target": "not_started_task",
+        "outcome": "failure",
+        "label": "Refused"
+      },
+      {
+        "id": "each-reset",
+        "source": "each",
+        "target": "reset",
+        "outcome": "failure",
+        "label": "Refused"
+      },
+      {
+        "id": "reset-not_started_task",
+        "source": "reset",
+        "target": "not_started_task"
+      },
+      {
+        "id": "reset-not_started_task-failed",
+        "source": "reset",
+        "target": "not_started_task",
+        "outcome": "failure",
+        "label": "Not marked"
       }
     ]
   }

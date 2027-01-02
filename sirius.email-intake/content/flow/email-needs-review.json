@@ -80,8 +80,8 @@
       {
         "id": "has_docs",
         "kind": "condition",
-        "label": "Any documents?",
-        "expression": "size(outputs.docs.records) > 0",
+        "label": "Any documents to extract?",
+        "expression": "size(outputs.docs.records.filter(r, !(r.data.status in ['excluded', 'rejected', 'superseded']))) > 0",
         "x": 384,
         "y": 316
       },
@@ -110,7 +110,7 @@
         "kind": "for_each",
         "label": "Doc Extraction per document",
         "reference": "Doc Extraction",
-        "expression": "outputs.docs.records",
+        "expression": "outputs.docs.records.filter(r, !(r.data.status in ['excluded', 'rejected', 'superseded']))",
         "on_item_failure": "continue",
         "x": 330,
         "y": 377
@@ -194,6 +194,19 @@
         "label": "Not opened",
         "x": 211,
         "y": 593
+      },
+      {
+        "id": "reset",
+        "kind": "record",
+        "label": "Mark extraction failed",
+        "table": "email",
+        "operation": "update",
+        "record_ref": "event.email_id",
+        "values": {
+          "extraction_status": "'failed'"
+        },
+        "x": 490,
+        "y": 437
       }
     ],
     "edges": [
@@ -226,12 +239,6 @@
         "target": "has_docs"
       },
       {
-        "id": "has-each",
-        "source": "has_docs",
-        "target": "each",
-        "label": "Yes"
-      },
-      {
         "id": "has-none",
         "source": "has_docs",
         "target": "no_docs",
@@ -255,29 +262,6 @@
         "target": "not_started_task",
         "outcome": "failure",
         "label": "Refused"
-      },
-      {
-        "id": "each-progress",
-        "source": "each",
-        "target": "in_progress"
-      },
-      {
-        "id": "each-task",
-        "source": "each",
-        "target": "not_started_task",
-        "outcome": "failure",
-        "label": "Refused"
-      },
-      {
-        "id": "progress-done",
-        "source": "in_progress",
-        "target": "extracting"
-      },
-      {
-        "id": "progress-failed",
-        "source": "in_progress",
-        "target": "not_marked",
-        "outcome": "failure"
       },
       {
         "id": "review-read",
@@ -325,6 +309,48 @@
         "source": "classify",
         "target": "failed",
         "outcome": "failure"
+      },
+      {
+        "id": "has_docs-in_progress",
+        "source": "has_docs",
+        "target": "in_progress",
+        "label": "Yes"
+      },
+      {
+        "id": "in_progress-each",
+        "source": "in_progress",
+        "target": "each"
+      },
+      {
+        "id": "in_progress-not_started_task",
+        "source": "in_progress",
+        "target": "not_started_task",
+        "outcome": "failure",
+        "label": "Refused"
+      },
+      {
+        "id": "each-extracting",
+        "source": "each",
+        "target": "extracting"
+      },
+      {
+        "id": "each-reset",
+        "source": "each",
+        "target": "reset",
+        "outcome": "failure",
+        "label": "Refused"
+      },
+      {
+        "id": "reset-not_started_task",
+        "source": "reset",
+        "target": "not_started_task"
+      },
+      {
+        "id": "reset-not_started_task-failed",
+        "source": "reset",
+        "target": "not_started_task",
+        "outcome": "failure",
+        "label": "Not marked"
       }
     ]
   }

@@ -1,6 +1,6 @@
 {
   "name": "Extract again",
-  "description": "A reviewer sent a request's documents back (the Review analysed request task ended with Extract again). Reads the task, looks up its email's documents and asks Doc Extraction for each again; the document worker reopens the email's extraction, raises extraction.completed when they are done, and Documents extracted analyses the email again with the new values.",
+  "description": "A reviewer sent a request's documents back (the Review analysed request task ended with Extract again). Reads the task, looks up its email's documents and asks Doc Extraction again for those still extractable (the first ask sends all of the email's documents back together); the document worker reopens the email's extraction, raises extraction.completed when they are done, and Documents extracted analyses the email again with the new values. With no document to send back, or when the ask is refused, an Extraction not started task is created on the email.",
   "sample": {
     "task_id": "00000000-0000-7000-8000-000000000009",
     "number": "HT0000001",
@@ -51,35 +51,70 @@
         "y": 200
       },
       {
-        "id": "not_found",
-        "kind": "end",
-        "label": "Documents not found",
-        "x": 440,
-        "y": 300
-      },
-      {
         "id": "each",
         "kind": "for_each",
         "label": "Doc Extraction again",
         "reference": "Doc Extraction",
-        "expression": "outputs.docs.records.map(r, {'id': r.id, 'again': true})",
+        "expression": "outputs.docs.records.filter(r, !(r.data.status in ['excluded', 'rejected', 'superseded'])).map(r, {'id': r.id, 'again': true})",
         "on_item_failure": "continue",
         "x": 200,
-        "y": 300
+        "y": 400
       },
       {
         "id": "done",
         "kind": "end",
         "label": "Extraction asked again",
         "x": 120,
+        "y": 520
+      },
+      {
+        "id": "any",
+        "kind": "condition",
+        "label": "Any documents to extract?",
+        "expression": "size(outputs.docs.records.filter(r, !(r.data.status in ['excluded', 'rejected', 'superseded']))) > 0",
+        "x": 200,
+        "y": 300
+      },
+      {
+        "id": "case",
+        "kind": "record",
+        "label": "Find the email's intake case",
+        "table": "intake_case",
+        "operation": "lookup_one",
+        "values": {
+          "email_id": "outputs.task.params.email_id"
+        },
+        "x": 440,
         "y": 420
       },
       {
-        "id": "refused",
+        "id": "not_started_task",
+        "kind": "create_task",
+        "label": "Extraction not started",
+        "reference": "analysis.extraction_not_started",
+        "values": {
+          "email_id": "outputs.task.params.email_id",
+          "case_id": "outputs.case.id",
+          "reason": "'Extract again was asked, but no document could be sent back to extraction.'"
+        },
+        "record_ref": "outputs.case.id",
+        "once_per": "{'email': outputs.task.params.email_id, 'task': outputs.task.task_id}",
+        "x": 440,
+        "y": 520
+      },
+      {
+        "id": "task_created",
         "kind": "end",
-        "label": "Not asked again",
+        "label": "Task created",
         "x": 360,
-        "y": 420
+        "y": 620
+      },
+      {
+        "id": "task_failed",
+        "kind": "end",
+        "label": "Task not created",
+        "x": 600,
+        "y": 620
       }
     ],
     "edges": [
@@ -100,25 +135,62 @@
         "outcome": "failure"
       },
       {
-        "id": "docs-each",
-        "source": "docs",
-        "target": "each"
-      },
-      {
-        "id": "docs-not_found",
-        "source": "docs",
-        "target": "not_found",
-        "outcome": "failure"
-      },
-      {
         "id": "each-done",
         "source": "each",
         "target": "done"
       },
       {
-        "id": "each-refused",
+        "id": "docs-any",
+        "source": "docs",
+        "target": "any"
+      },
+      {
+        "id": "docs-case",
+        "source": "docs",
+        "target": "case",
+        "outcome": "failure",
+        "label": "Not found"
+      },
+      {
+        "id": "any-each",
+        "source": "any",
+        "target": "each",
+        "label": "Yes"
+      },
+      {
+        "id": "any-case",
+        "source": "any",
+        "target": "case",
+        "outcome": "failure",
+        "label": "None"
+      },
+      {
+        "id": "each-case",
         "source": "each",
-        "target": "refused",
+        "target": "case",
+        "outcome": "failure",
+        "label": "Refused"
+      },
+      {
+        "id": "case-not_started_task",
+        "source": "case",
+        "target": "not_started_task"
+      },
+      {
+        "id": "case-task_failed",
+        "source": "case",
+        "target": "task_failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "not_started_task-task_created",
+        "source": "not_started_task",
+        "target": "task_created"
+      },
+      {
+        "id": "not_started_task-task_failed",
+        "source": "not_started_task",
+        "target": "task_failed",
         "outcome": "failure"
       }
     ]
