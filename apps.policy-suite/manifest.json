@@ -3,11 +3,11 @@
   "id": "apps.policy-suite",
   "layer": "application",
   "modules": {
-    "ai": ">=0.0.38",
-    "builder": ">=0.0.38",
-    "connectors": ">=0.0.38",
-    "core": ">=0.0.38",
-    "intake": ">=0.0.38"
+    "ai": ">=0.0.41",
+    "builder": ">=0.0.41",
+    "connectors": ">=0.0.41",
+    "core": ">=0.0.41",
+    "intake": ">=0.0.41"
   },
   "name": "Policy Suite",
   "packs": [
@@ -16,6 +16,6 @@
     "sirius.data-systems",
     "sirius.email-intake"
   ],
-  "summary": "Its own look (name, logo, colours and sign-in page), products, product rules and criteria, recommendations and policies, submissions (cases that move through clearance, risk, exposure and quote), the sanctions list entries screening reads, and the teams, working hours, SLAs, assignment rules and roles the work runs on, the document classifier and analyzers that read submissions (one intake classifier that also knows the ACORD 25, 101, 125, 126, 127, 129, 131 and 140 forms, and one analyzer per document type it routes to), the analysis profile that sorts submission emails by line of business and request type and reads each field from the email and the documents (named insured, broker, dates, total insured value, locations, vehicles), and the Submission ready flow that sends a complete submission's consolidated values to the system of record. Demo data adds sample people, submissions, cases and tasks, placeholder model connections, and sample AI runs and review statistics.",
-  "version": "1.27.0"
+  "summary": "Its own look (name, logo, colours and sign-in page), products, product rules and criteria, recommendations and policies, submissions (cases that move through clearance, risk, exposure and quote), the sanctions list entries screening reads, and the teams, working hours, SLAs, assignment rules and roles the work runs on, the document classifier and analyzers that read submissions (one intake classifier, also for the ACORD forms, and one analyzer per document type), the analysis profile that sorts submission emails by line of business and request type and reads each field from the email and the documents (named insured, broker, dates, total insured value, locations, vehicles), and the Submission ready flow that sends a complete submission's values and AI bill of materials to the system of record. Demo data adds sample people, submissions, cases and tasks, placeholder model connections, and sample AI runs and review statistics.",
+  "version": "1.28.0"
 }
