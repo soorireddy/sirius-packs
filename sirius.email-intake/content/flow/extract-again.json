@@ -1,0 +1,126 @@
+{
+  "name": "Extract again",
+  "description": "A reviewer sent a request's documents back (the Review analysed request task ended with Extract again). Reads the task, looks up its email's documents and asks Doc Extraction for each again; the document worker reopens the email's extraction, raises extraction.completed when they are done, and Documents extracted analyses the email again with the new values.",
+  "sample": {
+    "task_id": "00000000-0000-7000-8000-000000000009",
+    "number": "HT0000001",
+    "type": "analysis.request_review",
+    "exit": "extract_again",
+    "outcome": "rewind",
+    "timed_out": false,
+    "lifecycle": "resolved",
+    "resolved_via": "web"
+  },
+  "design": {
+    "name": "extract-again",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "task_event",
+        "label": "Extract again asked",
+        "reference": "analysis.request_review",
+        "event_type": "human_task.resolved",
+        "action": "extract_again",
+        "x": 200,
+        "y": 0
+      },
+      {
+        "id": "task",
+        "kind": "read_task",
+        "label": "Read task",
+        "x": 200,
+        "y": 100
+      },
+      {
+        "id": "not_read",
+        "kind": "end",
+        "label": "Task not found",
+        "x": 440,
+        "y": 200
+      },
+      {
+        "id": "docs",
+        "kind": "record",
+        "label": "Look up the email's documents",
+        "table": "document",
+        "operation": "lookup",
+        "values": {
+          "email_id": "outputs.task.params.email_id"
+        },
+        "x": 200,
+        "y": 200
+      },
+      {
+        "id": "not_found",
+        "kind": "end",
+        "label": "Documents not found",
+        "x": 440,
+        "y": 300
+      },
+      {
+        "id": "each",
+        "kind": "for_each",
+        "label": "Doc Extraction again",
+        "reference": "Doc Extraction",
+        "expression": "outputs.docs.records.map(r, {'id': r.id, 'again': true})",
+        "on_item_failure": "continue",
+        "x": 200,
+        "y": 300
+      },
+      {
+        "id": "done",
+        "kind": "end",
+        "label": "Extraction asked again",
+        "x": 120,
+        "y": 420
+      },
+      {
+        "id": "refused",
+        "kind": "end",
+        "label": "Not asked again",
+        "x": 360,
+        "y": 420
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-task",
+        "source": "start",
+        "target": "task"
+      },
+      {
+        "id": "task-docs",
+        "source": "task",
+        "target": "docs"
+      },
+      {
+        "id": "task-not_read",
+        "source": "task",
+        "target": "not_read",
+        "outcome": "failure"
+      },
+      {
+        "id": "docs-each",
+        "source": "docs",
+        "target": "each"
+      },
+      {
+        "id": "docs-not_found",
+        "source": "docs",
+        "target": "not_found",
+        "outcome": "failure"
+      },
+      {
+        "id": "each-done",
+        "source": "each",
+        "target": "done"
+      },
+      {
+        "id": "each-refused",
+        "source": "each",
+        "target": "refused",
+        "outcome": "failure"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "Review request",
-  "description": "A request's final reading still needs a person (analysis.completed with final true and status incomplete or needs_review): values missing, unsure, or sources that disagree. A person reviews it in a Review analysed request task, seeing each source's value. Their answers are checked again (Reassess); the new run raises analysis.completed (stage review), so a complete request goes on to the business flows and one still failing comes back here. After the profile's max cycles of review, a Request needs attention task is created instead of another review.",
+  "description": "A request's final reading still needs a person (analysis.completed with final true and status incomplete or needs_review): values missing, unsure, or sources that disagree. A person reviews it in a Review analysed request task, seeing each source's value. Their answers are checked again (Reassess); the new run raises analysis.completed (stage review), so a complete request goes on to the business flows and one still failing comes back here. After the profile's max cycles of review, a Request needs attention task is created instead of another review. A person who sends the documents back (Extract again) ends the review; the Extract again flow takes it from there.",
   "sample": {
     "run_id": "00000000-0000-7000-8000-000000000011",
     "correlation_id": "00000000-0000-7000-8000-000000000003",
@@ -131,11 +131,19 @@
         "question": "Review analysed request",
         "values": {
           "items": "outputs.read.items",
-          "reason": "size(event.conflicts) > 0 ? 'The email and its documents disagree on some values. Pick the right one.' : event.status == 'incomplete' ? 'Required values are missing. Fill them in from the email or its documents.' : 'Some values are unsure, or the kind of request is unknown. Check them.'"
+          "reason": "size(event.conflicts) > 0 ? 'The email and its documents disagree on some values. Pick the right one.' : event.status == 'incomplete' ? 'Required values are missing. Fill them in from the email or its documents.' : 'Some values are unsure, or the kind of request is unknown. Check them.'",
+          "email_id": "event.source_id"
         },
         "once_per": "{'run': event.run_id, 'request': event.request_index}",
         "x": 160,
         "y": 400
+      },
+      {
+        "id": "extract_again",
+        "kind": "end",
+        "label": "Extraction asked again",
+        "x": 240,
+        "y": 620
       },
       {
         "id": "reassess",
@@ -282,6 +290,12 @@
         "source": "reassess",
         "target": "not_reassessed",
         "outcome": "failure"
+      },
+      {
+        "id": "review-extract_again",
+        "source": "review",
+        "target": "extract_again",
+        "label": "extract_again"
       }
     ]
   }
