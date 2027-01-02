@@ -298,14 +298,7 @@
           "location",
           "premises address"
         ],
-        "personal": true,
-        "documents": [
-          {
-            "analyzer": "acord_140",
-            "path": "policy_holder_registered_address",
-            "priority": 3
-          }
-        ]
+        "personal": true
       },
       {
         "name": "total_insured_value",
