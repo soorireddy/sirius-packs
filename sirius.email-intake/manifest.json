@@ -3,11 +3,11 @@
   "id": "sirius.email-intake",
   "layer": "domain",
   "modules": {
-    "ai": ">=0.0.36",
-    "builder": ">=0.0.36",
-    "connectors": ">=0.0.36",
-    "core": ">=0.0.36",
-    "intake": ">=0.0.36"
+    "ai": ">=0.0.37",
+    "builder": ">=0.0.37",
+    "connectors": ">=0.0.37",
+    "core": ">=0.0.37",
+    "intake": ">=0.0.37"
   },
   "name": "Email intake",
   "packs": [
@@ -16,6 +16,6 @@
     "sirius.connectors-starter",
     "sirius.intake-starter"
   ],
-  "summary": "Flows for an intake mailbox. Text mode: classify, review, extract documents, and a task when extraction fails. Agentic mode: the Email analyzer agent reads the email; the Email analysed flow extracts a complete request's documents, sends an incomplete one to Human review, and creates a task when the email is not analysed or extraction does not start. Also: the MOCK sample system, the Email analyzer tool, skill and agent, and the task types. Demo data: an IMAP mailbox and its Password credential (the mailbox stays off until the password is set).",
-  "version": "1.7.0"
+  "summary": "Flows for an intake mailbox. Text mode: classify, review, extract documents, and a task when extraction fails. Agentic mode: the Email analyzer agent reads the email; Email analysed extracts the documents of an email with a request; Documents extracted (once per email) creates a Fix extraction task for failed documents and analyses the email again with its documents' values; Review request sends a final reading that is still incomplete, unsure or conflicting to a person, and their answers are checked again, up to the profile's max cycles. Also: the MOCK sample system, the Email analyzer tool, skill and agent, and the task types. Demo data: an IMAP mailbox and its Password credential (the mailbox stays off until the password is set).",
+  "version": "1.8.0"
 }

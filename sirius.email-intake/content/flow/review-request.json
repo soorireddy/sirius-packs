@@ -1,0 +1,288 @@
+{
+  "name": "Review request",
+  "description": "A request's final reading still needs a person (analysis.completed with final true and status incomplete or needs_review): values missing, unsure, or sources that disagree. A person reviews it in a Review analysed request task, seeing each source's value. Their answers are checked again (Reassess); the new run raises analysis.completed (stage review), so a complete request goes on to the business flows and one still failing comes back here. After the profile's max cycles of review, a Request needs attention task is created instead of another review.",
+  "sample": {
+    "run_id": "00000000-0000-7000-8000-000000000011",
+    "correlation_id": "00000000-0000-7000-8000-000000000003",
+    "outcome": "failure",
+    "confidence": 0.62,
+    "profile": "service_requests",
+    "profile_version": 1,
+    "source_kind": "email_message",
+    "source_id": "00000000-0000-7000-8000-000000000001",
+    "intent": "request",
+    "request_count": 1,
+    "fast_lane": false,
+    "request_index": 0,
+    "status": "incomplete",
+    "dimensions": {
+      "kind": "order"
+    },
+    "field_names": [
+      "quantity"
+    ],
+    "missing_fields": [
+      "delivery_date"
+    ],
+    "conflicts": [],
+    "lowest_confidence": 0.62,
+    "stage": "documents",
+    "final": true,
+    "cycle": 0,
+    "max_cycles": 3,
+    "previous_run_id": null,
+    "documents": 1
+  },
+  "design": {
+    "name": "review-request",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Request needs a person",
+        "event_type": "analysis.completed",
+        "x": 400,
+        "y": 0
+      },
+      {
+        "id": "needs_person",
+        "kind": "condition",
+        "label": "Final and not complete?",
+        "expression": "event.final == true && event.status in ['incomplete', 'needs_review']",
+        "x": 400,
+        "y": 100
+      },
+      {
+        "id": "not_needed",
+        "kind": "end",
+        "label": "Nothing to review",
+        "x": 640,
+        "y": 200
+      },
+      {
+        "id": "cycles_left",
+        "kind": "condition",
+        "label": "Reviews left?",
+        "expression": "event.cycle < event.max_cycles",
+        "x": 320,
+        "y": 200
+      },
+      {
+        "id": "case",
+        "kind": "record",
+        "label": "Find the intake case",
+        "table": "intake_case",
+        "operation": "lookup_one",
+        "values": {
+          "email_id": "event.source_id"
+        },
+        "x": 600,
+        "y": 300
+      },
+      {
+        "id": "attention_task",
+        "kind": "create_task",
+        "label": "Request needs attention",
+        "reference": "analysis.email_not_analysed",
+        "values": {
+          "email_id": "event.source_id",
+          "case_id": "outputs.case.id",
+          "reason": "'Reviewed ' + string(int(event.cycle)) + ' times and still not complete. Complete the request by hand.'"
+        },
+        "record_ref": "outputs.case.id",
+        "once_per": "{'run': event.run_id, 'request': event.request_index}",
+        "x": 600,
+        "y": 400
+      },
+      {
+        "id": "attention_created",
+        "kind": "end",
+        "label": "Task created",
+        "x": 520,
+        "y": 500
+      },
+      {
+        "id": "attention_failed",
+        "kind": "end",
+        "label": "Task not created",
+        "x": 760,
+        "y": 500
+      },
+      {
+        "id": "read",
+        "kind": "read_analysis",
+        "label": "Read analysis",
+        "config": {},
+        "x": 240,
+        "y": 300
+      },
+      {
+        "id": "not_read",
+        "kind": "end",
+        "label": "Analysis not readable",
+        "x": 440,
+        "y": 400
+      },
+      {
+        "id": "review",
+        "kind": "human_task",
+        "label": "Review analysed request",
+        "reference": "analysis.request_review",
+        "question": "Review analysed request",
+        "values": {
+          "items": "outputs.read.items",
+          "reason": "size(event.conflicts) > 0 ? 'The email and its documents disagree on some values. Pick the right one.' : event.status == 'incomplete' ? 'Required values are missing. Fill them in from the email or its documents.' : 'Some values are unsure, or the kind of request is unknown. Check them.'"
+        },
+        "once_per": "{'run': event.run_id, 'request': event.request_index}",
+        "x": 160,
+        "y": 400
+      },
+      {
+        "id": "reassess",
+        "kind": "reassess_analysis",
+        "label": "Reassess analysis",
+        "config": {
+          "values": "outputs.review.output.items"
+        },
+        "x": 80,
+        "y": 520
+      },
+      {
+        "id": "reassessed",
+        "kind": "end",
+        "label": "Reassessed (analysis.completed follows)",
+        "x": 0,
+        "y": 640
+      },
+      {
+        "id": "not_reassessed",
+        "kind": "end",
+        "label": "Not reassessed",
+        "x": 200,
+        "y": 640
+      },
+      {
+        "id": "dismissed",
+        "kind": "end",
+        "label": "Not a request",
+        "x": 280,
+        "y": 540
+      },
+      {
+        "id": "expired",
+        "kind": "end",
+        "label": "Not reviewed in time",
+        "x": 360,
+        "y": 520
+      },
+      {
+        "id": "not_opened",
+        "kind": "end",
+        "label": "Task not opened",
+        "x": 400,
+        "y": 480
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-needs_person",
+        "source": "start",
+        "target": "needs_person"
+      },
+      {
+        "id": "needs_person-cycles_left",
+        "source": "needs_person",
+        "target": "cycles_left",
+        "label": "Yes"
+      },
+      {
+        "id": "needs_person-not_needed",
+        "source": "needs_person",
+        "target": "not_needed",
+        "outcome": "failure",
+        "label": "No"
+      },
+      {
+        "id": "cycles_left-read",
+        "source": "cycles_left",
+        "target": "read",
+        "label": "Yes"
+      },
+      {
+        "id": "cycles_left-case",
+        "source": "cycles_left",
+        "target": "case",
+        "outcome": "failure",
+        "label": "No"
+      },
+      {
+        "id": "case-attention_task",
+        "source": "case",
+        "target": "attention_task"
+      },
+      {
+        "id": "case-attention_failed",
+        "source": "case",
+        "target": "attention_failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "attention_task-attention_created",
+        "source": "attention_task",
+        "target": "attention_created"
+      },
+      {
+        "id": "attention_task-attention_failed",
+        "source": "attention_task",
+        "target": "attention_failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "read-review",
+        "source": "read",
+        "target": "review"
+      },
+      {
+        "id": "read-not_read",
+        "source": "read",
+        "target": "not_read",
+        "outcome": "failure"
+      },
+      {
+        "id": "review-reassess",
+        "source": "review",
+        "target": "reassess",
+        "label": "confirmed"
+      },
+      {
+        "id": "review-dismissed",
+        "source": "review",
+        "target": "dismissed",
+        "label": "dismissed"
+      },
+      {
+        "id": "review-expired",
+        "source": "review",
+        "target": "expired",
+        "label": "expired"
+      },
+      {
+        "id": "review-not_opened",
+        "source": "review",
+        "target": "not_opened",
+        "outcome": "failure"
+      },
+      {
+        "id": "reassess-reassessed",
+        "source": "reassess",
+        "target": "reassessed"
+      },
+      {
+        "id": "reassess-not_reassessed",
+        "source": "reassess",
+        "target": "not_reassessed",
+        "outcome": "failure"
+      }
+    ]
+  }
+}

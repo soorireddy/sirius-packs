@@ -1,14 +1,11 @@
 {
   "name": "Doc Extraction",
   "kind": "subflow",
-  "description": "For each item: request one document's extraction (the document worker extracts it and the document's record.updated reports the result).",
+  "description": "For each item: request one document's extraction. The document worker extracts it (an identical file already extracted is reused) and raises extraction.completed once every document of the email is done. An item with again true sends an extracted or failed document back to be extracted again.",
   "sample": {
     "item": {
       "id": "00000000-0000-7000-8000-000000000004",
-      "table": "document",
-      "data": {
-        "email_id": "00000000-0000-7000-8000-000000000001"
-      }
+      "again": false
     },
     "index": 0
   },
@@ -27,6 +24,7 @@
         "id": "request",
         "kind": "doc_extraction",
         "label": "Doc Extraction",
+        "expression": "'again' in event.item && event.item.again == true",
         "x": 300,
         "y": 160
       },

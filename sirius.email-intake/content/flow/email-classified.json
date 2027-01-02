@@ -1,6 +1,6 @@
 {
   "name": "Email classified",
-  "description": "The email is classified: start document extraction when every required field was found, otherwise a Classify email task asks a person for the missing fields (the flow waits); their confirmation classifies the email again and extraction starts.",
+  "description": "The email is classified: start document extraction when every required field was found (the email's extraction is marked in progress first, so the document worker's extraction.completed closes it), otherwise a Classify email task asks a person for the missing fields (the flow waits); their confirmation classifies the email again and extraction starts.",
   "sample": {
     "request_type": "new",
     "classification_status": "classified",
@@ -117,8 +117,8 @@
         "reference": "Doc Extraction",
         "expression": "outputs.docs.records",
         "on_item_failure": "continue",
-        "x": 144,
-        "y": 384
+        "x": 56,
+        "y": 512
       },
       {
         "id": "in_progress",
@@ -130,8 +130,8 @@
         "values": {
           "extraction_status": "'in_progress'"
         },
-        "x": 56,
-        "y": 512
+        "x": 144,
+        "y": 384
       },
       {
         "id": "not_marked",
@@ -223,9 +223,9 @@
         "target": "has_docs"
       },
       {
-        "id": "has-each",
+        "id": "has-progress",
         "source": "has_docs",
-        "target": "each",
+        "target": "in_progress",
         "label": "Yes"
       },
       {
@@ -254,9 +254,9 @@
         "label": "Refused"
       },
       {
-        "id": "each-progress",
+        "id": "each-done",
         "source": "each",
-        "target": "in_progress"
+        "target": "done"
       },
       {
         "id": "each-task",
@@ -266,9 +266,9 @@
         "label": "Refused"
       },
       {
-        "id": "progress-done",
+        "id": "progress-each",
         "source": "in_progress",
-        "target": "done"
+        "target": "each"
       },
       {
         "id": "progress-failed",

@@ -1,6 +1,6 @@
 {
   "name": "Review analysed request",
-  "description": "A message analysis left a request incomplete or unsure. Confirm the values that are right, correct the wrong ones, fill in what is missing, then confirm: the request is checked again.",
+  "description": "A request read from an email and its documents is still incomplete, unsure or conflicting (its sources disagree). Confirm the values that are right, correct the wrong ones (each source's value is shown), fill in what is missing, then confirm: the request is checked again.",
   "area": "analysis",
   "template": "verify",
   "ui_template": "generic",

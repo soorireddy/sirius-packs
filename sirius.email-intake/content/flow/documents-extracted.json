@@ -1,0 +1,376 @@
+{
+  "name": "Documents extracted",
+  "description": "Every document of an email is done (extraction.completed, raised once per email by the document worker). When a document failed, a Fix extraction task is created and the flow goes on without waiting: a retried or replaced document is extracted again, and its extraction.completed runs this flow again. An email read in Agentic mode is then analysed again with its documents' values (Analyse documents); its run raises analysis.completed (stage documents, final), which Review request and the business flows take, and an email that cannot be analysed gets an Email not analysed task. In Text mode, when every document was extracted, the docai.extraction_review gate asks a person only when a document's confidence is low (one task per email).",
+  "sample": {
+    "email_id": "00000000-0000-7000-8000-000000000001",
+    "status": "failed",
+    "documents": 2,
+    "extracted": 1,
+    "failed": 1,
+    "document_ids": [
+      "00000000-0000-7000-8000-000000000004",
+      "00000000-0000-7000-8000-000000000005"
+    ],
+    "failed_document_ids": [
+      "00000000-0000-7000-8000-000000000005"
+    ]
+  },
+  "design": {
+    "name": "documents-extracted",
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "trigger",
+        "label": "Documents extracted",
+        "event_type": "extraction.completed",
+        "x": 400,
+        "y": 0
+      },
+      {
+        "id": "read_email",
+        "kind": "record",
+        "label": "Read the email",
+        "table": "email",
+        "operation": "read",
+        "record_ref": "event.email_id",
+        "x": 400,
+        "y": 100
+      },
+      {
+        "id": "no_email",
+        "kind": "end",
+        "label": "Email not found",
+        "x": 640,
+        "y": 180
+      },
+      {
+        "id": "docs",
+        "kind": "record",
+        "label": "Look up the email's documents",
+        "table": "document",
+        "operation": "lookup",
+        "values": {
+          "email_id": "event.email_id"
+        },
+        "x": 400,
+        "y": 200
+      },
+      {
+        "id": "any_failed",
+        "kind": "condition",
+        "label": "Any document failed?",
+        "expression": "event.failed > 0",
+        "x": 400,
+        "y": 300
+      },
+      {
+        "id": "fix_task",
+        "kind": "create_task",
+        "label": "Fix extraction",
+        "reference": "docai.extraction_failed",
+        "values": {
+          "documents": "outputs.docs.records.map(r, {'id': r.id, 'name': r.data.file_name, 'version': r.version, 'status': r.data.status, 'acceptable': false, 'lowest_confidence': r.data.lowest_confidence, 'top': type(r.data.document_type) == string ? [{'category': r.data.document_type}] : [], 'reason_label': r.data.status != 'failed' ? 'Extracted' : r.data.classification_status != 'classified' ? 'Could not classify the document' : 'Could not extract the data'})",
+          "email_id": "event.email_id",
+          "reason": "'A document could not be classified or extracted. Retry, replace or ignore it, or add the right one, then send it back to extraction.'"
+        },
+        "once_per": "event.email_id",
+        "x": 200,
+        "y": 380
+      },
+      {
+        "id": "agentic",
+        "kind": "condition",
+        "label": "Agentic mode?",
+        "expression": "outputs.read_email.data.analysis_mode == 'agentic'",
+        "x": 400,
+        "y": 480
+      },
+      {
+        "id": "analyse",
+        "kind": "analyse_documents",
+        "label": "Analyse documents",
+        "config": {
+          "email_ref": "event.email_id"
+        },
+        "x": 240,
+        "y": 580
+      },
+      {
+        "id": "analysed",
+        "kind": "end",
+        "label": "Analysed (analysis.completed follows)",
+        "x": 160,
+        "y": 700
+      },
+      {
+        "id": "case",
+        "kind": "record",
+        "label": "Find the email's intake case",
+        "table": "intake_case",
+        "operation": "lookup_one",
+        "values": {
+          "email_id": "event.email_id"
+        },
+        "x": 360,
+        "y": 680
+      },
+      {
+        "id": "not_analysed_task",
+        "kind": "create_task",
+        "label": "Email not analysed",
+        "reference": "analysis.email_not_analysed",
+        "values": {
+          "email_id": "event.email_id",
+          "case_id": "outputs.case.id",
+          "reason": "'The email could not be analysed with its documents.'"
+        },
+        "record_ref": "outputs.case.id",
+        "once_per": "event.email_id",
+        "x": 360,
+        "y": 780
+      },
+      {
+        "id": "task_created",
+        "kind": "end",
+        "label": "Task created",
+        "x": 280,
+        "y": 880
+      },
+      {
+        "id": "task_failed",
+        "kind": "end",
+        "label": "Task not created",
+        "x": 480,
+        "y": 880
+      },
+      {
+        "id": "all_extracted",
+        "kind": "condition",
+        "label": "Every document extracted?",
+        "expression": "event.failed == 0",
+        "x": 640,
+        "y": 580
+      },
+      {
+        "id": "fixing",
+        "kind": "end",
+        "label": "A person fixes the documents",
+        "x": 880,
+        "y": 680
+      },
+      {
+        "id": "review_task",
+        "kind": "human_task",
+        "label": "Review extracted data",
+        "reference": "docai.extraction_review",
+        "question": "Review extracted data",
+        "values": {
+          "documents": "outputs.docs.records.map(r, {'id': r.id, 'name': r.data.file_name, 'version': r.version, 'status': r.data.status, 'acceptable': r.data.status == 'extracted', 'lowest_confidence': r.data.lowest_confidence, 'top': type(r.data.document_type) == string ? [{'category': r.data.document_type}] : [], 'reason_label': type(r.data.lowest_confidence) != double ? 'No confidence reported' : 'Lowest field confidence ' + string(int(r.data.lowest_confidence * 100.0)) + '%'})",
+          "reason": "'A document has low-confidence fields. Check them against the file, then approve or send documents back.'"
+        },
+        "gate_policy": "docai.extraction_review",
+        "gate_signals": {
+          "documents": "outputs.docs.records.map(r, {'id': r.id, 'lowest_confidence': r.data.lowest_confidence, 'low_confidence_count': r.data.low_confidence_count, 'field_count': r.data.field_count})",
+          "document_count": "outputs.docs.count"
+        },
+        "gate_off": "continue",
+        "once_per": "{'email': event.email_id, 'documents': outputs.docs.records.map(r, [r.id, r.version])}",
+        "x": 640,
+        "y": 680
+      },
+      {
+        "id": "approved",
+        "kind": "end",
+        "label": "Approved",
+        "x": 560,
+        "y": 800
+      },
+      {
+        "id": "no_review",
+        "kind": "end",
+        "label": "No review needed",
+        "x": 680,
+        "y": 840
+      },
+      {
+        "id": "sent_back",
+        "kind": "end",
+        "label": "Sent back for rework",
+        "x": 800,
+        "y": 800
+      },
+      {
+        "id": "already_open",
+        "kind": "end",
+        "label": "Review already open",
+        "x": 880,
+        "y": 760
+      },
+      {
+        "id": "declined",
+        "kind": "end",
+        "label": "Declined",
+        "x": 760,
+        "y": 900
+      },
+      {
+        "id": "not_reviewed",
+        "kind": "end",
+        "label": "Review not opened",
+        "x": 920,
+        "y": 880
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-read_email",
+        "source": "start",
+        "target": "read_email"
+      },
+      {
+        "id": "read_email-docs",
+        "source": "read_email",
+        "target": "docs"
+      },
+      {
+        "id": "read_email-no_email",
+        "source": "read_email",
+        "target": "no_email",
+        "outcome": "failure"
+      },
+      {
+        "id": "docs-any_failed",
+        "source": "docs",
+        "target": "any_failed"
+      },
+      {
+        "id": "docs-agentic",
+        "source": "docs",
+        "target": "agentic",
+        "outcome": "failure",
+        "label": "Not found"
+      },
+      {
+        "id": "any_failed-fix_task",
+        "source": "any_failed",
+        "target": "fix_task",
+        "label": "Yes"
+      },
+      {
+        "id": "any_failed-agentic",
+        "source": "any_failed",
+        "target": "agentic",
+        "outcome": "failure",
+        "label": "No"
+      },
+      {
+        "id": "fix_task-agentic",
+        "source": "fix_task",
+        "target": "agentic"
+      },
+      {
+        "id": "fix_task-agentic-failed",
+        "source": "fix_task",
+        "target": "agentic",
+        "outcome": "failure",
+        "label": "Not created"
+      },
+      {
+        "id": "agentic-analyse",
+        "source": "agentic",
+        "target": "analyse",
+        "label": "Agentic"
+      },
+      {
+        "id": "agentic-all_extracted",
+        "source": "agentic",
+        "target": "all_extracted",
+        "outcome": "failure",
+        "label": "Text"
+      },
+      {
+        "id": "analyse-analysed",
+        "source": "analyse",
+        "target": "analysed"
+      },
+      {
+        "id": "analyse-case",
+        "source": "analyse",
+        "target": "case",
+        "outcome": "failure",
+        "label": "Not analysed"
+      },
+      {
+        "id": "case-not_analysed_task",
+        "source": "case",
+        "target": "not_analysed_task"
+      },
+      {
+        "id": "case-task_failed",
+        "source": "case",
+        "target": "task_failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "not_analysed_task-task_created",
+        "source": "not_analysed_task",
+        "target": "task_created"
+      },
+      {
+        "id": "not_analysed_task-task_failed",
+        "source": "not_analysed_task",
+        "target": "task_failed",
+        "outcome": "failure"
+      },
+      {
+        "id": "all_extracted-review_task",
+        "source": "all_extracted",
+        "target": "review_task",
+        "label": "Yes"
+      },
+      {
+        "id": "all_extracted-fixing",
+        "source": "all_extracted",
+        "target": "fixing",
+        "outcome": "failure",
+        "label": "No"
+      },
+      {
+        "id": "review_task-approved",
+        "source": "review_task",
+        "target": "approved",
+        "label": "approved"
+      },
+      {
+        "id": "review_task-sent_back",
+        "source": "review_task",
+        "target": "sent_back",
+        "label": "sent_back"
+      },
+      {
+        "id": "review_task-no_review",
+        "source": "review_task",
+        "target": "no_review",
+        "label": "auto"
+      },
+      {
+        "id": "review_task-already_open",
+        "source": "review_task",
+        "target": "already_open",
+        "label": "already_open"
+      },
+      {
+        "id": "review_task-declined",
+        "source": "review_task",
+        "target": "declined",
+        "label": "declined"
+      },
+      {
+        "id": "review_task-not_reviewed",
+        "source": "review_task",
+        "target": "not_reviewed",
+        "outcome": "failure"
+      }
+    ]
+  }
+}
