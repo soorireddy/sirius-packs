@@ -36,7 +36,17 @@
               "Please add the new van to the fleet policy from Monday.",
               "We need motor fleet terms for 14 vehicles."
             ],
-            "keywords": ["motor", "fleet", "vehicle", "vehicles", "auto", "car", "van", "truck", "driver schedule"]
+            "keywords": [
+              "motor",
+              "fleet",
+              "vehicle",
+              "vehicles",
+              "auto",
+              "car",
+              "van",
+              "truck",
+              "driver schedule"
+            ]
           }
         ]
       },
@@ -53,7 +63,14 @@
               "Could you provide a quotation for a new client?",
               "Please find attached a new submission for ABC Logistics."
             ],
-            "keywords": ["new business", "new submission", "new client", "quotation", "quote request", "new risk"]
+            "keywords": [
+              "new business",
+              "new submission",
+              "new client",
+              "quotation",
+              "quote request",
+              "new risk"
+            ]
           },
           {
             "code": "renewal",
@@ -63,7 +80,13 @@
               "The policy expires on 1 March; please send renewal terms.",
               "Please renew the fleet policy on the same basis."
             ],
-            "keywords": ["renewal", "renew", "expiring policy", "renewal terms", "due for renewal"]
+            "keywords": [
+              "renewal",
+              "renew",
+              "expiring policy",
+              "renewal terms",
+              "due for renewal"
+            ]
           },
           {
             "code": "update",
@@ -115,46 +138,166 @@
         "name": "named_insured",
         "label": "Named insured",
         "description": "The insured (client company or person) exactly as written; never the sender or the broker.",
-        "hints": ["named insured", "insured", "client", "assured", "insured name"],
-        "personal": true
+        "hints": [
+          "named insured",
+          "insured",
+          "client",
+          "assured",
+          "insured name"
+        ],
+        "personal": true,
+        "documents": [
+          {
+            "analyzer": "acord_125",
+            "path": "policy_holder_client_name",
+            "priority": 3
+          },
+          {
+            "analyzer": "acord_140",
+            "path": "policy_holder_client_name",
+            "priority": 3
+          },
+          {
+            "analyzer": "placement_slip",
+            "path": "named_insured",
+            "priority": 3
+          },
+          {
+            "analyzer": "statement_of_values",
+            "path": "named_insured",
+            "priority": 2
+          },
+          {
+            "analyzer": "loss_run",
+            "path": "named_insured",
+            "priority": 2
+          },
+          {
+            "analyzer": "vehicle_schedule",
+            "path": "named_insured",
+            "priority": 2
+          },
+          {
+            "analyzer": "acord_25",
+            "path": "policy_holder_client_name",
+            "priority": 2
+          }
+        ],
+        "pick": "agree"
       },
       {
         "name": "broker",
         "label": "Broker",
         "description": "The broker or intermediary sending the request.",
-        "hints": ["broker", "intermediary", "agent"]
+        "hints": [
+          "broker",
+          "intermediary",
+          "agent"
+        ],
+        "documents": [
+          {
+            "analyzer": "acord_125",
+            "path": "broker_name",
+            "priority": 3
+          },
+          {
+            "analyzer": "placement_slip",
+            "path": "broker",
+            "priority": 3
+          },
+          {
+            "analyzer": "acord_25",
+            "path": "broker_name",
+            "priority": 2
+          }
+        ]
       },
       {
         "name": "policy_number",
         "label": "Policy number",
         "description": "The existing policy or certificate number as printed.",
-        "hints": ["policy number", "policy no", "policy ref", "certificate number", "our ref"]
+        "hints": [
+          "policy number",
+          "policy no",
+          "policy ref",
+          "certificate number",
+          "our ref"
+        ],
+        "documents": [
+          {
+            "analyzer": "placement_slip",
+            "path": "market_reference",
+            "priority": 2
+          },
+          {
+            "analyzer": "loss_run",
+            "path": "policy_number",
+            "priority": 2
+          },
+          {
+            "analyzer": "vehicle_schedule",
+            "path": "policy_number",
+            "priority": 2
+          }
+        ]
       },
       {
         "name": "effective_date",
         "label": "Effective date",
         "type": "date",
         "description": "When the new or renewed cover starts.",
-        "hints": ["inception date", "effective date", "start date", "renewal date", "inception"]
+        "hints": [
+          "inception date",
+          "effective date",
+          "start date",
+          "renewal date",
+          "inception"
+        ],
+        "documents": [
+          {
+            "analyzer": "acord_125",
+            "path": "common_info_policy_period_from",
+            "priority": 3
+          },
+          {
+            "analyzer": "placement_slip",
+            "path": "policy_start_date",
+            "priority": 3
+          }
+        ],
+        "pick": "agree"
       },
       {
         "name": "change_date",
         "label": "Change date",
         "type": "date",
         "description": "When the update takes effect.",
-        "hints": ["effective from", "with effect from", "change date", "from"]
+        "hints": [
+          "effective from",
+          "with effect from",
+          "change date",
+          "from"
+        ]
       },
       {
         "name": "change_description",
         "label": "Change",
         "description": "What changes on the policy, in the sender's words.",
-        "sources": ["subject", "body"]
+        "sources": [
+          "subject",
+          "body"
+        ]
       },
       {
         "name": "property_address",
         "label": "Property address",
         "description": "The insured location's full address.",
-        "hints": ["risk address", "property address", "location", "premises address"],
+        "hints": [
+          "risk address",
+          "property address",
+          "location",
+          "premises address"
+        ],
         "personal": true
       },
       {
@@ -162,90 +305,318 @@
         "label": "Total insured value",
         "type": "number",
         "description": "The total sum insured (TIV) across locations, in the stated currency.",
-        "hints": ["total insured value", "TIV", "sum insured", "total sum insured"]
+        "hints": [
+          "total insured value",
+          "TIV",
+          "sum insured",
+          "total sum insured"
+        ],
+        "documents": [
+          {
+            "analyzer": "statement_of_values",
+            "path": "stated_total_insured_value",
+            "priority": 3
+          }
+        ],
+        "pick": "agree"
       },
       {
         "name": "vehicle_count",
         "label": "Number of vehicles",
         "type": "number",
         "description": "How many vehicles are to be insured.",
-        "hints": ["number of vehicles", "fleet size", "vehicles"]
+        "hints": [
+          "number of vehicles",
+          "fleet size",
+          "vehicles"
+        ],
+        "documents": [
+          {
+            "analyzer": "vehicle_schedule",
+            "path": "stated_vehicle_count",
+            "priority": 3
+          }
+        ],
+        "pick": "agree"
       },
       {
-        "name": "vehicle_registration",
-        "label": "Vehicle registration",
-        "description": "The registration (plate) of the vehicle the update is about.",
-        "hints": ["registration", "reg no", "reg", "plate"],
-        "personal": true
+        "name": "locations",
+        "label": "Locations",
+        "type": "list",
+        "description": "The insured locations of a statement of values, one item per location.",
+        "sources": [
+          "document"
+        ],
+        "documents": [
+          {
+            "analyzer": "statement_of_values",
+            "path": "locations",
+            "priority": 3
+          }
+        ],
+        "pick": "all",
+        "key": "address",
+        "items": [
+          {
+            "name": "address",
+            "label": "Address"
+          },
+          {
+            "name": "building_value",
+            "label": "Building",
+            "type": "number"
+          },
+          {
+            "name": "contents_value",
+            "label": "Contents",
+            "type": "number"
+          },
+          {
+            "name": "stock_value",
+            "label": "Stock",
+            "type": "number"
+          },
+          {
+            "name": "bi_value",
+            "label": "Business interruption",
+            "type": "number",
+            "path": "business_interruption_value"
+          },
+          {
+            "name": "total_insured_value",
+            "label": "Total insured value",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "name": "vehicles",
+        "label": "Vehicles",
+        "type": "list",
+        "description": "The vehicles of a fleet schedule or an ACORD vehicle section, one item per vehicle.",
+        "sources": [
+          "document"
+        ],
+        "personal": true,
+        "documents": [
+          {
+            "analyzer": "vehicle_schedule",
+            "path": "vehicles",
+            "priority": 3
+          },
+          {
+            "analyzer": "acord_129",
+            "path": "vehicle",
+            "priority": 2
+          },
+          {
+            "analyzer": "acord_127",
+            "path": "vehicle",
+            "priority": 2
+          }
+        ],
+        "pick": "all",
+        "key": "vin",
+        "items": [
+          {
+            "name": "vin",
+            "label": "VIN"
+          },
+          {
+            "name": "registration",
+            "label": "Registration"
+          },
+          {
+            "name": "make",
+            "label": "Make"
+          },
+          {
+            "name": "model",
+            "label": "Model"
+          },
+          {
+            "name": "year",
+            "label": "Year",
+            "type": "number"
+          }
+        ]
       }
     ],
     "requirements": [
-      { "when": {}, "fields": ["named_insured"] },
-      { "when": {}, "fields": ["broker"], "level": "optional" },
-
-      { "when": { "request_type": "new" }, "fields": ["effective_date"] },
       {
-        "when": { "request_type": "new" },
-        "fields": ["policy_number", "change_date", "change_description"],
-        "level": "not_asked"
-      },
-
-      { "when": { "request_type": "renewal" }, "fields": ["policy_number", "effective_date"] },
-      {
-        "when": { "request_type": "renewal" },
-        "fields": ["change_date", "change_description"],
-        "level": "not_asked"
-      },
-
-      { "when": { "request_type": "update" }, "fields": ["policy_number", "change_description", "change_date"] },
-      { "when": { "request_type": "update" }, "fields": ["effective_date"], "level": "not_asked" },
-
-      {
-        "when": { "request_type": "duplicate" },
-        "fields": ["effective_date", "change_date", "change_description"],
-        "level": "not_asked"
-      },
-
-      {
-        "when": { "line_of_business": "property", "request_type": "new" },
-        "fields": ["property_address", "total_insured_value"]
+        "when": {},
+        "fields": [
+          "named_insured"
+        ]
       },
       {
-        "when": { "line_of_business": "property", "request_type": "renewal" },
-        "fields": ["total_insured_value"]
+        "when": {},
+        "fields": [
+          "broker"
+        ],
+        "level": "optional"
       },
       {
-        "when": { "line_of_business": "property", "request_type": "duplicate" },
-        "fields": ["property_address", "total_insured_value"],
-        "level": "not_asked"
+        "when": {
+          "request_type": "new"
+        },
+        "fields": [
+          "effective_date"
+        ]
       },
-      { "when": { "line_of_business": "auto", "request_type": "new" }, "fields": ["vehicle_count"] },
-      { "when": { "line_of_business": "auto", "request_type": "update" }, "fields": ["vehicle_registration"] },
       {
-        "when": { "line_of_business": "auto", "request_type": "duplicate" },
-        "fields": ["vehicle_count", "vehicle_registration"],
-        "level": "not_asked"
-      },
-
-      {
-        "when": { "line_of_business": "auto" },
-        "fields": ["property_address", "total_insured_value"],
+        "when": {
+          "request_type": "new"
+        },
+        "fields": [
+          "policy_number",
+          "change_date",
+          "change_description"
+        ],
         "level": "not_asked"
       },
       {
-        "when": { "line_of_business": "property" },
-        "fields": ["vehicle_count", "vehicle_registration"],
+        "when": {
+          "request_type": "renewal"
+        },
+        "fields": [
+          "policy_number",
+          "effective_date"
+        ]
+      },
+      {
+        "when": {
+          "request_type": "renewal"
+        },
+        "fields": [
+          "change_date",
+          "change_description"
+        ],
+        "level": "not_asked"
+      },
+      {
+        "when": {
+          "request_type": "update"
+        },
+        "fields": [
+          "policy_number",
+          "change_description",
+          "change_date"
+        ]
+      },
+      {
+        "when": {
+          "request_type": "update"
+        },
+        "fields": [
+          "effective_date"
+        ],
+        "level": "not_asked"
+      },
+      {
+        "when": {
+          "request_type": "duplicate"
+        },
+        "fields": [
+          "effective_date",
+          "change_date",
+          "change_description"
+        ],
+        "level": "not_asked"
+      },
+      {
+        "when": {
+          "line_of_business": "property",
+          "request_type": "new"
+        },
+        "fields": [
+          "property_address",
+          "total_insured_value"
+        ]
+      },
+      {
+        "when": {
+          "line_of_business": "property",
+          "request_type": "renewal"
+        },
+        "fields": [
+          "total_insured_value"
+        ]
+      },
+      {
+        "when": {
+          "line_of_business": "property",
+          "request_type": "duplicate"
+        },
+        "fields": [
+          "property_address",
+          "total_insured_value"
+        ],
+        "level": "not_asked"
+      },
+      {
+        "when": {
+          "line_of_business": "auto",
+          "request_type": "new"
+        },
+        "fields": [
+          "vehicle_count"
+        ]
+      },
+      {
+        "when": {
+          "line_of_business": "auto",
+          "request_type": "duplicate"
+        },
+        "fields": [
+          "vehicle_count"
+        ],
+        "level": "not_asked"
+      },
+      {
+        "when": {
+          "line_of_business": "auto"
+        },
+        "fields": [
+          "property_address",
+          "total_insured_value"
+        ],
+        "level": "not_asked"
+      },
+      {
+        "when": {
+          "line_of_business": "property"
+        },
+        "fields": [
+          "vehicle_count"
+        ],
         "level": "not_asked"
       }
     ],
     "analyzers": [
-      { "kind": "rules", "label": "Rules and keywords", "threshold": 0.85 },
-      { "kind": "agent", "label": "Message reader agent", "threshold": 0.75, "settings": { "agent": "message-reader" } }
+      {
+        "kind": "rules",
+        "label": "Rules and keywords",
+        "threshold": 0.85
+      },
+      {
+        "kind": "agent",
+        "label": "Message reader agent",
+        "threshold": 0.75,
+        "settings": {
+          "agent": "message-reader"
+        }
+      }
     ],
     "detect_intent": true,
     "multiple_requests": true,
     "max_requests": 5,
     "review_below": 0.6,
-    "budget": { "max_model_calls": 2, "timeout_seconds": 60 }
+    "budget": {
+      "max_model_calls": 2,
+      "timeout_seconds": 60
+    },
+    "request_key": "policy_number",
+    "max_cycles": 3
   }
 }

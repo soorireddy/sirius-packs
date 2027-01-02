@@ -1,0 +1,441 @@
+{
+  "description": "ACORD 125 (commercial insurance application) extraction",
+  "fields": [
+    {
+      "description": "Extract the full name of the insurance agency or producer . This is typically found under the 'PRODUCER NAME, CONTACT PERSON AND ADDRESS' heading. Return the exact agency or producer name.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_name",
+      "sort_order": 0
+    },
+    {
+      "description": "Locate the label 'PHONE' or 'AGENCY PHONE NO.' field in the Producer section. Extract the phone number listed for the insurance agency, indicating the primary contact number for communication.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_phone",
+      "sort_order": 1
+    },
+    {
+      "description": "Locate the label 'PRODUCER NAME AND ADDRESS' or 'AGENCY ADDRESS' section. Extract the full address listed for the insurance agency, including street, city, state, and ZIP code, indicating the business location of the insurance agency. Do not extract any additional symbols like slashes or strings like '\\n'.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_address",
+      "sort_order": 2
+    },
+    {
+      "description": "Locate Insured Person Name or Applicant Name and return the Full Name",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_client_name",
+      "sort_order": 3
+    },
+    {
+      "description": "Locate the label 'NAMED INSURED AND ADDRESS' or the section titled 'Additional Information'. Extract the full mailing address following the insured name (street, suite, city, state, ZIP). Do not extract or return the insured's name itself. If no separate address is present, don't return anything",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_registered_address",
+      "sort_order": 4
+    },
+    {
+      "description": "Locate the label 'COMPANY NAME AND ADDRESS' section. Extract the company name listed under this heading, identifying the insurance company providing the coverage.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_leader_company",
+      "sort_order": 5
+    },
+    {
+      "description": "Locate the label 'NAIC NO.' on the form. Extract the alphanumeric code immediately following it as the NAIC Number representing the insurance company’s NAICS code.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_industry_code",
+      "sort_order": 6
+    },
+    {
+      "description": "Locate the label 'EFFECTIVE DATE' field under the policy details. Extract the date mentioned as the Effective Date only, indicating when the insurance coverage begins. Do not extract wrong details under any circumstance and extract only based on the details mentioned. Format: yyyy-mm-dd.",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "common_info_policy_period_from",
+      "sort_order": 7
+    },
+    {
+      "description": "Locate the label 'EXPIRATION DATE' field in the same policy section. Extract the date provided as the Expiration Date only, which marks when the insurance coverage ends. Do not extract wrong details under any circumstance and extract only based on the details mentioned. Format: yyyy-mm-dd.",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "common_info_policy_period_to",
+      "sort_order": 8
+    },
+    {
+      "description": "Locate the label 'AGENCY CUSTOMER ID'. Extract the identifier that follows this label. Ensure the value is captured exactly as written in the form, maintaining its original format.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_id",
+      "sort_order": 9
+    },
+    {
+      "description": "Locate the section titled 'APPLICANT INFORMATION' Extract the Business Phone Number mentioned in this section.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_phone",
+      "sort_order": 10
+    },
+    {
+      "description": "Locate the section labeled “Applicant Information” on the form. Identify and extract the SIC code mentioned within this section. Return the value exactly as it appears on the form.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_standard_industrial_classification",
+      "sort_order": 11
+    },
+    {
+      "description": "Locate the section labeled “Nature Of Business” on the form. Examine all checkboxes listed in this section and identify those that contain an “X” or any visible mark. Return the names of marked option exactly as it appear on the form.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_natureof_business",
+      "sort_order": 12
+    },
+    {
+      "description": "Premises Information",
+      "estimate_source_and_confidence": false,
+      "field_type": "array",
+      "items": {
+        "method": "extract",
+        "properties": {
+          "employee_count": {
+            "description": "Add the number of full-time employees and part-time employees and return the value for the respective row.",
+            "method": "generate",
+            "type": "string"
+          },
+          "square_footage": {
+            "description": "From the table 'Premises Information, extract the value of 'Occupied Area' and return the value.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "method": "generate",
+      "name": "property_information_premises_information",
+      "sort_order": 13
+    },
+    {
+      "description": "Find the applicant information section and extract the number present in the FEIN section.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_federal_employer_identification_number",
+      "sort_order": 14
+    },
+    {
+      "description": "Extract the Agency Name or the Broker Organization name from the Agency section of the form.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_organization_name",
+      "sort_order": 15
+    },
+    {
+      "description": "From 'broker_address', extract only the first address line containing apartment number, building number, suite number, unit number, floor number, wing, or building name. Extract from the first part of the 'broker_address' and not from the middle of the address. Scan each word individually — if any word matches a City, State, State abbreviation (e.g., NY, CA, TX), Zip Code strip it immediately with zero tolerance. Do not include street-level info (Address Line 2) or landmarks/near-opposite details/district/area/country names (Address Line 3). Re-scan output to confirm no City/State/Zip leakage. If nothing valid remains, return empty string. Plain text only.  Example:  Input: Apt 5B, Lincoln Towers, 123 Main Street, New York, NY 10023, USA Output: Apt 5B, Lincoln Towers.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "broker_address1",
+      "sort_order": 16
+    },
+    {
+      "description": "From 'broker_address', extract only the second address line. Extract the part that comes after whatever is extracted under the field 'broker_address1'. After ignoring segments used in Address Line 1 (apt/suite/unit/floor/building name), return the next remaining locality-level segment such as area, locality, colony, nagar, village, sector, block, phase, layout, park, enclave, township, scheme, pocket, or road/street name with number. Scan each word individually — if any word matches a City, State, State abbreviation (e.g., NY, CA, TX), Zip Code, PIN code, or postal code, strip it immediately with zero tolerance. Do not include landmarks/near-opposite details/district/country names (Address Line 3). Re-scan output to confirm no City/State/Zip leakage. If nothing valid remains, return empty string.Example: Apt 5B, Lincoln Towers, Sector 15, Near Central Park, New York, NY 10023, USA Output: Sector 15.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "broker_address2",
+      "sort_order": 17
+    },
+    {
+      "description": "From 'broker_address', extract the third address line. First exclude City, State, Zip Code, PIN code, postal code, and all related abbreviations with zero tolerance. Then ignore segments used in Address Line 1 and Address Line 2. Return the next remaining segment: landmarks, near/opposite info, neighborhood, district, area. Extract the part that comes after the 'broker_address2' and before whatever is extracted in the field 'broker_city'. Scan each word — strip any City/State/Zip match forcefully. Re-scan to confirm no leakage. If nothing valid remains, return empty string. Plain text only. Example:  Input: Apt 5B, Lincoln Towers, 123 Main Street, Near Central Park, New York, NY 10023, USA Output: Near Central Park.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "broker_address3",
+      "sort_order": 18
+    },
+    {
+      "description": "Extract the city from the field 'broker_address'. Only return the city name and no commas or any other irrelevant information.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "broker_city",
+      "sort_order": 19
+    },
+    {
+      "description": "Extract the state from the field 'broker_address'.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_state",
+      "sort_order": 20
+    },
+    {
+      "description": "Extract the county from the field 'broker_address'.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_county",
+      "sort_order": 21
+    },
+    {
+      "description": "Extract the zipcode from the field 'broker_address'.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_zip_code",
+      "sort_order": 22
+    },
+    {
+      "description": "From 'broker_address', extract only the country. Scan each word individually - if any word matches a country or country abbreviation, extract and return only that. If there is no such country mentioned in the field 'broker_address', return blank. Example: Input: Apt 5B, Lincoln Towers, 123 Main Street, New York, NY 10023, USA Output: USA.  Example Input 2: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 (City=Kabupaten Serang, State=N/A, Zip=42182) Output: blank",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "broker_country",
+      "sort_order": 23
+    },
+    {
+      "description": "From 'policy_holder_registered_address', extract only the first address line containing apartment number, suite number, unit number, floor number, wing, or building name. Extract from the first part of 'policy_holder_registered_address'. Scan each word individually — if any word matches a City, State, State abbreviation (e.g., NY, CA, TX), Zip Code, PIN code, or postal code, strip it immediately with zero tolerance. Do not include street-level info (Address Line 2) or landmarks/near-opposite details/district/area/country names (Address Line 3). Re-scan output to confirm no City/State/Zip leakage. If nothing valid remains, return empty string. Plain text only.  Example:  Input: Apt 5B, Lincoln Towers, 123 Main Street, New York, NY 10023, USA Output: Apt 5B, Lincoln Towers. Example Input 2: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 (City=Kabupaten Serang, State=N/A, Zip=42182) Output: Jl. Raya Jakarta Serang KM.80",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "policy_holder_address1",
+      "sort_order": 24
+    },
+    {
+      "description": "From 'policy_holder_registered_address', extract only the second address line. After ignoring segments used in Address Line 1 (apt/suite/unit/floor/building name), return the next remaining locality-level segment such as area, locality, colony, nagar, village, sector, block, phase, layout, park, enclave, township, scheme, pocket, or road/street name with number. Scan each word individually — if any word matches a City, State, State abbreviation (e.g., NY, CA, TX), Zip Code, PIN code, or postal code, strip it immediately with zero tolerance. Do not include landmarks/near-opposite details/district/country names (Address Line 3). Re-scan output to confirm no City/State/Zip leakage. If nothing valid remains, return empty string.Example: Apt 5B, Lincoln Towers, Sector 15, Near Central Park, New York, NY 10023, USA Output: Sector 15. Example: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 Output: Desa Kaserangan, Kecamatan Ciruas",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "policy_holder_address2",
+      "sort_order": 25
+    },
+    {
+      "description": "From 'policy_holder_registered_address', extract the third address line. First exclude City, State, Zip Code, PIN code, postal code, country name, and all related abbreviations with zero tolerance. Then ignore segments used in Address Line 1 and Address Line 2. Return the next remaining segment: landmarks, near/opposite info, neighborhood, district OR area. Extract the part that comes after the 'policy_holder_address2' and before whatever is extracted in the field 'policy_holder_city'. Scan each word — strip any City/State/Zip/Country match forcefully. Re-scan to confirm no leakage. If nothing valid remains, return empty string. Plain text only. Example:  Input: Apt 5B, Lincoln Towers, 123 Main Street, Near Central Park, New York, NY 10023, USA Output: Near Central Park. Example Input 2: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 (City=Kabupaten Serang, State=N/A, Zip=42182) Output: blank",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "policy_holder_address3",
+      "sort_order": 26
+    },
+    {
+      "description": "Extract the city from 'policy_holder_registered_address'.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "policy_holder_city",
+      "sort_order": 27
+    },
+    {
+      "description": "Extract the state from 'policy_holder_registered_address'.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_state",
+      "sort_order": 28
+    },
+    {
+      "description": "Extract the county from 'policy_holder_registered_address'.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_county",
+      "sort_order": 29
+    },
+    {
+      "description": "Extract the Zip Code from 'policy_holder_registered_address'.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_zip_code",
+      "sort_order": 30
+    },
+    {
+      "description": "From 'policy_holder_registered_address', extract only the country. Scan each word individually - if any word matches a country or country abbreviation, extract and return only that. If there is no such country mentioned in the field 'policy_holder_registered_address', return blank. Example: Input: Apt 5B, Lincoln Towers, 123 Main Street, New York, NY 10023, USA Output: USA.  Example Input 2: Jl. Raya Jakarta Serang KM.80 Desa Kaserangan, Kecamatan Ciruas, Kabupaten Serang, 42182 (City=Kabupaten Serang, State=N/A, Zip=42182) Output: blank",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "policy_holder_country",
+      "sort_order": 31
+    },
+    {
+      "description": "Locate the label 'NAMED INSURED AND ADDRESS' or the section titled 'Additional Information'. Return the two-character code for U.S. states.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_predominant_state",
+      "sort_order": 32
+    },
+    {
+      "description": "Locate the label 'E-MAIL' or 'E-MAIL ADDRESS' field in the Producer section. Extract the email address listed for the insurance agency, indicating the primary email address for communication.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_email_address",
+      "sort_order": 33
+    },
+    {
+      "description": "Locate the section titled 'APPLICANT INFORMATION' Extract the Business Email Address mentioned in this section.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_email_address",
+      "sort_order": 34
+    },
+    {
+      "description": "Check the Industry code from the field 'policy_holder_industry_code' and return the industry name.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "policy_holder_industry",
+      "sort_order": 35
+    },
+    {
+      "description": "Locate the label 'Nature of Business' and find the title 'Date Business Started'. Return the date mentioned with the output format: yyyy-mm-dd.",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "policy_holder_yearbusinessestablished",
+      "sort_order": 36
+    },
+    {
+      "description": "From the 'Applicant Information' section, find the applicant's address and return the US state abbreviation. If no US state name is found, categorize it into the following 'Global', 'US', 'UK', 'Europe'.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "common_info_policy_territory",
+      "sort_order": 37
+    },
+    {
+      "description": "Find the 'Agency Customer ID' from the Acord Form and extract it.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_client_id",
+      "sort_order": 38
+    },
+    {
+      "description": "Locate the 'Applicant Information' section. Extract the full mailing address or communication address (street, suite, city, state, ZIP) listed there. Do not extract or return the applicant's name itself. If no address is present, don't return anything.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_communication_address",
+      "sort_order": 39
+    },
+    {
+      "description": "From the 'Premises Information' Table, count the number of premises listed and return the value.",
+      "estimate_source_and_confidence": false,
+      "field_type": "string",
+      "method": "generate",
+      "name": "number_of_properties_numberof_properties",
+      "sort_order": 40
+    },
+    {
+      "description": "Under 'Lines of Business', find all the values that are marked with a cross and return them as they appear in the form. Do not miss any value and check all the rows.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_lineof_business",
+      "sort_order": 41
+    },
+    {
+      "description": "Find the currency used by the Policy Holder and return it.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "holder_policy_currency",
+      "sort_order": 42
+    },
+    {
+      "description": "Prior Carrier Information table",
+      "estimate_source_and_confidence": false,
+      "field_type": "array",
+      "items": {
+        "method": "generate",
+        "properties": {
+          "effective_date": {
+            "description": "From the table 'Prior Carrier Information', extract the 'Effective Date' value and return it in the below format ONLY: yyyy-mm-dd.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "expiry_date": {
+            "description": "From the table 'Prior Carrier Information', extract the 'Expirate Date' value and return it in the below format ONLY: yyyy-mm-dd.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "carrier": {
+            "description": "From the table 'Prior Carrier Information', extract the carrier name. ",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "policy_number": {
+            "description": "For the table 'Prior Carrier Information', find the policy number for the respective row. Add values in a new row for each policy number. Make sure to check for values under each column of 'General Liability', 'Property', 'Automobile', and 'Other' and if value found, extract it in a new row.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "line_number": {
+            "description": "For the table 'Prior Carrier Information', return the serial number of the row",
+            "method": "generate",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "method": "generate",
+      "name": "previous_policy_information_prior_carrier",
+      "sort_order": 43
+    },
+    {
+      "description": "In the Acord Form, search if exposures are covered for employees",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "employee_benefit_coverage_exposures",
+      "sort_order": 44
+    },
+    {
+      "description": "Locate the 'DESCRIPTION OF PRIMARY OPERATIONS' area within the 'Nature Of Business' section of the form. Extract the full free-text describing the applicant's primary business operations / occupancy exactly as written, preserving all wording. If the area is blank, return an empty string.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "common_info_description_of_primary_operations",
+      "sort_order": 45
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "annotationFormat": "markdown",
+      "chartFormat": "chartjs",
+      "enableFigureAnalysis": false,
+      "enableFigureDescription": false,
+      "enableFormula": true,
+      "enableLayout": true,
+      "enableOcr": true,
+      "returnDetails": false,
+      "tableFormat": "html"
+    }
+  }
+}

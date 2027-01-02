@@ -1,0 +1,216 @@
+{
+  "description": "ACORD 131 (umbrella / excess section) extraction",
+  "fields": [
+    {
+      "description": "Extract the full name of the insurance agency or producer . This is typically found under the 'PRODUCER NAME, CONTACT PERSON AND ADDRESS' heading. Return the exact agency or producer name.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_name",
+      "sort_order": 0
+    },
+    {
+      "description": "Locate Insured Person Name or Applicant Name and return the Full Name",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_client_name",
+      "sort_order": 1
+    },
+    {
+      "description": "Locate the label 'COMPANY NAME AND ADDRESS' section. Extract the company name listed under this heading, identifying the insurance company providing the coverage.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_leader_company",
+      "sort_order": 2
+    },
+    {
+      "description": "Locate the label 'NAIC NO.' on the form. Extract the alphanumeric code immediately following it as the NAIC Number representing the insurance company’s NAICS code.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_industry_code",
+      "sort_order": 3
+    },
+    {
+      "description": "Locate the label 'EFFECTIVE DATE' field under the policy details. Extract the date mentioned as the Effective Date only, indicating when the insurance coverage begins. Do not extract wrong details under any circumstance and extract only based on the details mentioned. Format: yyyy-mm-dd.",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "common_info_policy_period_from",
+      "sort_order": 4
+    },
+    {
+      "description": "Locate the label 'EXPIRATION DATE' field in the same policy section. Extract the date provided as the Expiration Date only, which marks when the insurance coverage ends. Do not extract wrong details under any circumstance and extract only based on the details mentioned. Format: yyyy-mm-dd.",
+      "estimate_source_and_confidence": true,
+      "field_type": "date",
+      "method": "extract",
+      "name": "common_info_policy_period_to",
+      "sort_order": 5
+    },
+    {
+      "description": "Locate the label 'AGENCY CUSTOMER ID'. Extract the identifier that follows this label. Ensure the value is captured exactly as written in the form, maintaining its original format.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_id",
+      "sort_order": 6
+    },
+    {
+      "description": "Locate the Employee Benefits Liability or any similar section related to Employee Benfits and search for the value next to limit of insurance per employee.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "benefit_coverage_each_employee_limit",
+      "sort_order": 7
+    },
+    {
+      "description": "Underlying Insurance Table",
+      "estimate_source_and_confidence": false,
+      "field_type": "array",
+      "items": {
+        "method": "extract",
+        "properties": {
+          "disease_aggregate_limit": {
+            "description": "Locate the 'Limits' section in the Acord form table and extract the value next to Each Disease Policy Limit or any similar terms.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "damage_to_rented_premises": {
+            "description": "Locate the 'Limits' section in the Acord form table and extract only the value next to 'Damage to Rented Premises'.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "policy_limit": {
+            "description": "Locate the “Annual Renewal Premium” column corresponding to each insurance type. Extract the premium amount and return the value exactly as it appears on the form.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "medical_payments": {
+            "description": "Locate the 'Limits' section from the Acord form table and extract only the value next to MED EXP or Medical Pay or Medical Expenditure or any other similar terms.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "each_accident_limit": {
+            "description": "Locate the 'Limits' section in the Acord form table and extract the value next to Each Accident Limit or any similar terms.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "each_employee_disease_limit": {
+            "description": "Locate the 'Limits' section and extract the Each Employee disease limit or find similar terms and extract it.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          },
+          "personal_advertising_injury": {
+            "description": "Locate the 'Limits' section from the Acord form table and extract only the value next to 'Personal & Adv Injury' or Personal or Advertising Injury or any similar terms.",
+            "estimateSourceAndConfidence": true,
+            "method": "extract",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "method": "generate",
+      "name": "underlying_insurance_table",
+      "sort_order": 8
+    },
+    {
+      "description": "Premises Information",
+      "estimate_source_and_confidence": false,
+      "field_type": "array",
+      "items": {
+        "method": "extract",
+        "properties": {
+          "employee_count": {
+            "description": "Locate the label “Full Time Employee” within the premises information for each location. Identify and extract the value associated with this label, returning it exactly as it appears on the form.",
+            "method": "extract",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "method": "generate",
+      "name": "premises_information_table",
+      "sort_order": 9
+    },
+    {
+      "description": "Find the applicant information section and extract the number present in the FEIN section.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "policy_holder_federal_employer_identification_number",
+      "sort_order": 10
+    },
+    {
+      "description": "Extract the Agency Name or the Broker Organization name from the Agency section of the form.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "broker_organization_name",
+      "sort_order": 11
+    },
+    {
+      "description": "In the Acord form, locate the coverages provided under the agency's policy and return the value.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "deductibles_additional_coverages",
+      "sort_order": 12
+    },
+    {
+      "description": "Locate the term Employee Benefit Liability or any similar terms meaning the same, and check for a checkbox next to it. If it is marked or a cross is present, return 'checked'.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "employee_benefit_coverage_employeebenefitcoverage",
+      "sort_order": 13
+    },
+    {
+      "description": "Locate the term Garagekeepers Liability or any similar terms meaning the same, and check for a checkbox next to it. If it is marked or a cross is present, return 'checked'.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "garage_keepers_for_garagekeepers",
+      "sort_order": 14
+    },
+    {
+      "description": "Locate the term Foreign Liability or Foreign Travel or any similar terms meaning the same and check for a checkbox next to it. If it is marked or a cross is present, return 'checked'.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "liability_foreign_liability",
+      "sort_order": 15
+    },
+    {
+      "description": "Under Watercraft Liability section, check if the applicant owns any watercrafts. If owned return false, else return true.",
+      "estimate_source_and_confidence": true,
+      "field_type": "string",
+      "method": "extract",
+      "name": "owned_watercraft_non_owned_watercraft",
+      "sort_order": 16
+    }
+  ],
+  "kind": "extractor",
+  "model_role": "extraction_accurate",
+  "provider_config": {
+    "baseAnalyzerId": "prebuilt-document",
+    "config": {
+      "annotationFormat": "markdown",
+      "chartFormat": "chartjs",
+      "enableFigureAnalysis": false,
+      "enableFigureDescription": false,
+      "enableFormula": true,
+      "enableLayout": true,
+      "enableOcr": true,
+      "returnDetails": false,
+      "tableFormat": "html"
+    }
+  }
+}
